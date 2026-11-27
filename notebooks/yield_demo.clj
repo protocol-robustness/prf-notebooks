@@ -17,23 +17,24 @@
 ;;
 ;; Unlike basic simulation models that use hardcoded "if/then" logic, our framework uses a **fully data-driven yield engine**. This means the behavior of the yield source—including its interest rates, liquidity constraints, and withdrawal policies—is injected via external data artifacts (like market schedules or risk monitors) rather than fixed in code.
 ;;
-;; A yield shortfall occurs when a position has accrued yield, but the yield source cannot immediately return all expected funds. This can happen because of market stress, partial liquidity, delayed withdrawals, insolvency, integration failure, or risk controls.
+;; In this model, a yield shortfall means the modeled available liquidity is below the modeled withdrawal amount. The replay does not establish the state of an external yield source or whether funds were transferred.
 ;;
-;; The goal of this demonstration is to make the outcome inspectable: **what was expected, what was available, what was paid now, what was deferred, and what evidence was recorded.**
+;; The goal of this demonstration is to make the replay inspectable: **what the model expected, what it modeled as available, what it modeled as fulfilled or deferred, and what evidence was recorded.** Actual transfers remain unknown unless a transfer receipt is present.
 
 ;; ## 1. What to look for
 ;;
 ;; Use this guide to understand the key concepts presented in the scenarios below.
 
 (clerk/table
- {"Concept" ["Principal" "Accrued yield" "Available liquidity" "Paid now" "Deferred" "Shortfall affected" "Evidence output"]
+  {"Concept" ["Principal" "Accrued yield" "Available liquidity" "Transfer paid" "Model fulfilled" "Deferred" "Shortfall affected" "Evidence output"]
   "Meaning" ["Original amount deposited or protected"
              "Yield expected from the data-driven engine"
-             "Amount the yield source can actually return (data-driven)"
-             "Amount successfully returned or claimable immediately"
-             "Amount not currently available, but tracked for later recovery"
-             "Position or transfer touched by insufficient liquidity"
-             "Structured trace / summary proving the outcome"]})
+             "Amount the model records as available under its configured data"
+             "Observed transfer amount when a receipt is present; otherwise unknown"
+             "Amount the replay model records as fulfilled; this does not establish a transfer"
+             "Modeled amount not fulfilled immediately; later recovery is not inferred"
+             "Whether the position records a shortfall state"
+             "Structured trace / summary showing the replay outcome"]})
 
 ;; --- Mechanism Diagram ---
 
@@ -52,13 +53,13 @@
    [:div "↓"]
    [:div {:style {:display "grid" :gridTemplateColumns "1fr 1fr 1fr" :gap "15px" :width "100%"}}
     [:div {:style {:border "1px solid #10b981" :padding "10px" :borderRadius "4px" :background "#ecfdf5" :fontSize "12px"}}
-     [:strong "Full liquidity"] [:br] "Pay full amount" [:br] "No shortfall flag" [:br] "No deferred balance"]
+     [:strong "Full modeled liquidity"] [:br] "Model fulfills full amount" [:br] "No shortfall state recorded" [:br] "No deferred amount recorded"]
     [:div {:style {:border "1px solid #f59e0b" :padding "10px" :borderRadius "4px" :background "#fffbeb" :fontSize "12px"}}
-     [:strong "Partial liquidity"] [:br] "Pay available amount" [:br] "Mark shortfall" [:br] "Track deferred amount"]
+     [:strong "Partial modeled liquidity"] [:br] "Model records partial fulfillment" [:br] "Record shortfall state" [:br] "Track modeled deferred amount"]
     [:div {:style {:border "1px solid #ef4444" :padding "10px" :borderRadius "4px" :background "#fff1f2" :fontSize "12px"}}
-     [:strong "No liquidity"] [:br] "Pay nothing now" [:br] "Mark shortfall" [:br] "Track deferred amount"]]
+     [:strong "No modeled liquidity"] [:br] "Model records no fulfillment" [:br] "Record shortfall state" [:br] "Track modeled deferred amount"]]
    [:div "↓"]
-   [:div {:style {:border "1px solid #3b82f6" :padding "8px 20px" :borderRadius "4px" :background "#eff6ff" :fontWeight "bold"}} "Evidence bundle records what happened"]]])
+   [:div {:style {:border "1px solid #3b82f6" :padding "8px 20px" :borderRadius "4px" :background "#eff6ff" :fontWeight "bold"}} "Replay trace records modeled transitions; no transfer receipt is shown"]]])
 
 ;; --- Data Transformation (View Model) ---
 
@@ -238,7 +239,7 @@
              {:seq 1 :time 31537000 :agent "user-1" :action "yield_accrue" :params {:token "USDC" :dt 31536000}}
              {:seq 2 :time 31538000 :agent "user-1" :action "yield_withdraw" :params {:token "USDC"}}] }
    "Healthy yield withdrawal"
-   "In the healthy case, expected yield and available liquidity match. Full withdrawal succeeded."))
+   "The replay records a healthy withdrawal transition. No transfer receipt is present, so the amount actually paid is unknown."))
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :show}}
 (outcome-box vm-a)
@@ -261,9 +262,9 @@
 
 ;; --- 2. Scenario B — Yield shortfall ---
 ;;
-;; **Purpose:** Demonstrate how the framework tracks unpaid obligations.
+;; **Purpose:** Demonstrate how the replay represents a modeled deferred amount.
 ;;
-;; A shortfall is a liquidity issue, not automatically a final loss. The framework does not collapse shortfall into a vague failure; it marks the position and tracks the deferred amount based on data-driven policy rules.
+;; A modeled shortfall is not by itself a final loss. This replay records position fields according to its configured policy; it does not verify an external obligation or transfer.
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
 (def vm-b
@@ -277,7 +278,7 @@
              {:seq 1 :time 31537000 :agent "user-1" :action "yield_accrue" :params {:token "USDC" :dt 31536000}}
              {:seq 2 :time 31538000 :agent "user-1" :action "yield_withdraw" :params {:token "USDC"}}] }
    "Yield shortfall"
-   "Shortfall: Full yield is deferred due to zero available liquidity. The unpaid amount is preserved as evidence and may be recoverable if liquidity returns."))
+   "The replay models zero available liquidity and a deferred amount. This does not establish whether a transfer occurred or whether the deferred amount can later be recovered."))
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :show}}
 (outcome-box vm-b)
@@ -302,7 +303,7 @@
 ;;
 ;; **Purpose:** Show that the model can handle non-binary outcomes.
 ;;
-;; What happens when only part of the requested amount can be filled? The framework records the immediate fill and preserves the remaining obligation, driven by the module's configurable withdrawal policy.
+;; What happens when the replay model records only part of the requested amount as fulfilled? The position view may record a deferred amount, but this replay has no transfer receipt; it does not establish that funds were actually paid or that the deferred amount is recoverable.
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
 (def vm-c
@@ -317,7 +318,7 @@
              {:seq 1 :time 31537000 :agent "user-1" :action "yield_accrue" :params {:token "USDC" :dt 31536000}}
              {:seq 2 :time 31538000 :agent "user-1" :action "yield_withdraw" :params {:token "USDC"}}] }
    "Partial-fill withdrawal"
-   "Partial liquidity available: user receives available funds now; unpaid amount is tracked as deferred. The framework distinguishes between fully paid, partially paid, and blocked."))
+   "The replay models partial fulfillment and records its position fields. No transfer receipt is present, so actual payout is unknown; deferred value alone does not establish recoverability."))
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :show}}
 (outcome-box vm-c)
@@ -338,20 +339,20 @@
 
 ;; ## 2. Outcome Comparison
 ;;
-;; The comparison below highlights the framework's high-fidelity tracking of economic states across different market conditions.
+;; The comparison below shows reported replay fields. Unknown values remain unknown; transfer amounts are shown only when an observed receipt exists.
 
 (clerk/table
  (map (fn [vm]
         {"Scenario" (:demo/title vm)
-         "Expected total" (format-usd (:amount/expected-total vm))
-         "Paid now" (format-usd (:outcome/paid-now vm))
+         "Model position total" (format-usd (:amount/expected-total vm))
+         "Transfer paid (receipt)" (format-usd (:outcome/paid-now vm))
          "Deferred" (format-usd (:outcome/deferred vm))
-         "Shortfall affected" (if (:outcome/shortfall-affected vm) "Yes" "No")
-         "Final loss" (if (:outcome/final-loss vm) "Yes" "No")})
+         "Shortfall affected" (status-label (:outcome/shortfall-affected vm))
+         "Final loss" (status-label (:outcome/final-loss vm))})
       [vm-a vm-b vm-c]))
 
 ;; ## 3. Conclusion
 ;;
-;; The framework generates structured evidence for how yield-bearing protocol mechanisms behave when expected liquidity is unavailable.
+;; The replay trace and position view show the model's recorded behavior when liquidity is constrained. They do not establish external transfers or future recovery.
 ;;
-;; **The core demo value:** The framework does not collapse shortfall into a vague failure. It classifies the outcome: paid now, deferred, shortfall-affected, recoverable, or final loss depending on the modeled rules.
+;; **Scope:** This page reports replay outcome, position status, model fulfillment, deferred amount, haircut, and any reclaimed amount present in the replay. Missing values remain unknown. Actual transfer payment and future recoverability require separate evidence not present here.
