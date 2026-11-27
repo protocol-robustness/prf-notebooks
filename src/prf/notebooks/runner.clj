@@ -353,6 +353,25 @@
         bytes (Files/readAllBytes path)]
     (apply str (map #(format "%02x" (bit-and 0xff %)) (.digest digest bytes)))))
 
+(defn source-tree-sha256 []
+  (let [excluded? (fn [relative]
+                    (some #(str/starts-with? relative %)
+                          [".git/" ".jj/" ".cache/" ".clerk/" ".cpcache/"
+                           "target/" "qualifications/"]))
+        files (->> (file-seq (.toFile repo-root))
+                   (filter #(.isFile ^java.io.File %))
+                   (map (fn [^java.io.File file]
+                          (let [relative (str/replace
+                                          (str (.relativize repo-root (.toPath file)))
+                                          "\\" "/")]
+                            [relative (.toLowerCase (sha256-file (.toPath file)))])))
+                   (remove (comp excluded? first))
+                   (sort-by first)
+                   vec)
+        digest (MessageDigest/getInstance "SHA-256")]
+    (apply str (map #(format "%02x" (bit-and 0xff %))
+                    (.digest digest (.getBytes (pr-str files) "UTF-8"))))))
+
 (defn normalized-classpath-entry [entry]
   (let [path (Paths/get entry (make-array String 0))
         absolute (if (.isAbsolute path) path (.resolve repo-root path))
@@ -384,8 +403,7 @@
 (defn source-revision [^Path root]
   (try
     (command-output ["git" "rev-parse" "HEAD"] root)
-    (catch Exception _
-      (command-output ["jj" "-R" (str root) "log" "--no-graph" "-r" "@-" "-T" "commit_id"] root))))
+    (catch Exception _ nil)))
 
 (declare local-deps-sdeps)
 
@@ -447,6 +465,8 @@
                            :portable-canonical-package ["Portable canonical package example"]
                            :report ["Evidence Control Panel" "s04-dispute-timeout-autocancel"]
                            :canonical-framing ["Consecutive Concatenation, Made Visible"]
+                           :yield-shortfall-partial-withdrawal-fills
+                           ["Illustrative sequential model; not an observed protocol settlement"]
                            [])
         expected-root (get-in config [:qualification-roots id])
         html-files (filter #(.endsWith (.getName %) ".html") files)
@@ -502,6 +522,8 @@
                     :notebook/class category
                     :notebook/path (:path entry)
                     :source/revision (source-revision repo-root)
+                    :source/tree-sha256 (source-tree-sha256)
+                    :source/file-sha256 (sha256-file (.resolve repo-root (:path entry)))
                     :prf-host/revision (when (= category :prf-hosted)
                                          (command-output ["git" "rev-parse" "HEAD"] (host-path)))
                     :resource/root (normalized-classpath-entry (str resource-root))
@@ -512,6 +534,14 @@
                                           (verified-fixtures!))
                     :evaluation/status :passed
                     :evaluation/output result
+                    :evaluation/semantic
+                    {:expected-markers (:expected-markers result)
+                     :markers-found? (:markers-found? result)}
+                    :evaluation/rendered-output-sha256 (:sha256 result)
+                    :reproduction/command
+                    (str "bin/prf-notebooks run " (name id)
+                         (when (:prf-host flags) " --with-prf-host")
+                         (when (:packages flags) " --with-packages"))
                     :dependency/source-pins
                     (cond-> {}
                       (:prf-host flags)

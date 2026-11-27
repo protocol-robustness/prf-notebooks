@@ -33,9 +33,8 @@
 ;; ```sh
 ;; export PRF_NETWORK_DAG_ROOT=/path/to/prf-network-dag-learning
 ;; export PRF_CHECKPOINT_SOURCE_ROOT=/path/to/protocol-robustness-framework
-;; # If the PRF checkout uses jj:
-;; export PRF_CHECKPOINT_SOURCE_REVISION="$(jj --repository "$PRF_CHECKPOINT_SOURCE_ROOT" log -r @ --no-graph -T 'commit_id')"
-;; # For a Git checkout instead, use: git -C "$PRF_CHECKPOINT_SOURCE_ROOT" rev-parse HEAD
+;; # For a Git checkout, record its immutable commit identity:
+;; export PRF_CHECKPOINT_SOURCE_REVISION="$(git -C "$PRF_CHECKPOINT_SOURCE_ROOT" rev-parse HEAD)"
 ;; export PRF_CHECKPOINT_SOURCE_DIRTY=unknown
 ;; export PRF_NETWORK_DEMO_EVIDENCE="$PRF_NETWORK_DAG_ROOT/target/head-observation-$(date -u +%Y%m%dT%H%M%SZ)-$$.edn"
 ;; mkdir -p "$PRF_NETWORK_DAG_ROOT/target"
@@ -46,8 +45,8 @@
 ;; ```
 ;;
 ;; Keep the PRF source identity and dirty flag with the bundle. If using Git,
-;; record whether the worktree is dirty and retain the exact patch. A Jujutsu
-;; commit ID identifies its snapshotted tree; still retain any later changes.
+;; record whether the worktree is dirty and retain the exact patch. Without Git
+;; metadata, retain a source-file hash inventory with the bundle.
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
 (def evidence-path (System/getenv "PRF_NETWORK_DEMO_EVIDENCE"))

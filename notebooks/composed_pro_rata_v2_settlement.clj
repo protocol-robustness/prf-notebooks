@@ -14,7 +14,7 @@
 ;; This notebook reads the retained `prf-evm/evidence/composed-pro-rata-v2-settlement`
 ;; fixture and runs its read-only validator. It does not calculate authoritative
 ;; status itself. Set `PRF_EVM_ROOT` to the root of the matching `prf-evm`
-;; checkout if it is not found at `../../prf-evm` or `../prf-evm`.
+;; checkout. This external checkout is never discovered from sibling paths.
 ;;
 ;; **Qualification boundary:** the SP1 proof and public-values profile are V1;
 ;; the allocator and operation-preparation components are V2; the reserve
@@ -29,15 +29,14 @@
 ;; The separate 10-unit restricted refund is shown outside the 70-unit claimant
 ;; allocation and is never added to Carol's 14-unit entitlement.
 
-(defn- candidate-evm-roots []
-  (let [env-root (System/getenv "PRF_EVM_ROOT")]
-    (->> (concat (when (seq env-root) [env-root]) ["../../prf-evm" "../prf-evm"])
-         (map #(-> (Paths/get % (make-array String 0)) .toAbsolutePath .normalize))
-         (filter #(.exists (.toFile (.resolve ^Path % "scripts/verify-composed-pro-rata-v2.py")))))))
-
 (def evm-root
-  (or (first (candidate-evm-roots))
-      (throw (ex-info "Set PRF_EVM_ROOT to the prf-evm checkout containing the retained composed fixture" {}))))
+  (if-let [configured-root (System/getenv "PRF_EVM_ROOT")]
+    (let [root (-> (Paths/get configured-root (make-array String 0))
+                   .toAbsolutePath .normalize)]
+      (when-not (.isFile (.toFile (.resolve root "scripts/verify-composed-pro-rata-v2.py")))
+        (throw (ex-info "Configured PRF_EVM_ROOT has no composed-fixture validator" {})))
+      root)
+    (throw (ex-info "Set PRF_EVM_ROOT explicitly to opt in to the prf-evm checkout containing the retained fixture" {}))))
 
 (def evidence-dir (.resolve ^Path evm-root "evidence/composed-pro-rata-v2-settlement"))
 (def manifest (with-open [r (io/reader (.toFile (.resolve evidence-dir "manifest.json")))]

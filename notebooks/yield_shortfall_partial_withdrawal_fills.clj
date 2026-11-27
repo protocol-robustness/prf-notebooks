@@ -385,9 +385,10 @@
               (recur))))))
     (apply str (map #(format "%02x" (bit-and 0xff %)) (.digest digest)))))
 
-(defn- jj-output [& args]
-  (let [{:keys [exit out err]} (apply shell/sh "jj" args)]
-    (if (zero? exit) (str/trim out) (str "unavailable: " (str/trim err)))))
+(defn- git-revision []
+  (let [root (or (System/getenv "PRF_NOTEBOOKS_REPO") ".")
+        {:keys [exit out]} (shell/sh "git" "-C" root "rev-parse" "HEAD")]
+    (when (zero? exit) (str/trim out))))
 
 (def forensic-source-files
   ["notebooks/yield_shortfall_partial_withdrawal_fills.clj"
@@ -404,8 +405,7 @@
         deferred (reduce + 0 (map :deferred outcomes))]
     {:forensic-schema "forensic-record.v1"
      :classification "Illustrative sequential model; not an observed protocol settlement"
-     :jj-change-id (jj-output "log" "--no-graph" "-r" "@-" "-T" "change_id.short()")
-     :jj-working-copy-status (jj-output "status")
+     :source/git-commit (git-revision)
      :source-sha256 (into (sorted-map)
                           (map (fn [path] [path (file-sha256 path)]) forensic-source-files))
      :implementation-boundary
@@ -422,8 +422,8 @@
      :final-model-state (select-keys (:final-state result)
                                      [:total-principal :available-liquidity :fulfilled-total
                                       :deferred-total :shortfall?])
-     :reproduction {:render "bb demo:public-lab --nb notebooks/yield_shortfall_partial_withdrawal_fills.clj --out site/out/lab"
-                    :interactive "clojure -M:with-sew -m notebooks.serve"
+     :reproduction {:render "bin/prf-notebooks run yield-shortfall-partial-withdrawal-fills --with-prf-host"
+                    :interactive "clojure -M:prf-host:serve"
                     :url "http://localhost:7777/notebooks/yield_shortfall_partial_withdrawal_fills"}}))
 
 (clerk/html
@@ -438,6 +438,6 @@
                    :fontFamily "monospace" :fontSize "12px"}}
      (pr-str forensic-record)]
     [:p {:style {:color "#cbd5e1" :fontSize "13px"}}
-     "To reproduce, run the render or interactive command recorded above from the repository root. Check the reported Git working-tree state and source fingerprints against the files used for the run."]]])
+     "To reproduce, run the render or interactive command recorded above from the repository root. The optional Git commit and source fingerprints identify the recorded source; file fingerprints remain available when Git metadata is absent."]]])
 
 

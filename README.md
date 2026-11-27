@@ -79,7 +79,17 @@ Before proposing source changes, validate the registry and runner:
 
 Sources are cached under ~/.cache/prf-notebooks, or under PRF_NOTEBOOKS_CACHE. The runner only creates and checks out directories inside this managed cache. It does not change an existing PRF checkout. Its PRF Git alias and checkout URL/revision are cross-checked against data/notebook-runtime.edn before setup or evaluation.
 
-The runner passes the managed PRF root as the JVM user.dir for hosted notebooks. Relative reads of PRF-owned data/, etc/, results/, and scenarios/ therefore resolve against that explicit root regardless of the caller's directory. Qualification records include the actual source revision, fixture tree identities, normalized resolved classpath, output marker checks, and output hashes.
+The runner passes the managed PRF root as the JVM user.dir for hosted notebooks. Relative reads of PRF-owned data/, etc/, results/, and scenarios/ therefore resolve against that explicit root regardless of the caller's directory. Qualification records include the Git source revision when available, the exact notebook source-file SHA-256, fixture Git blob identities, normalized resolved classpath, stable semantic marker checks, and separate rendered HTML/EDN file hashes. A missing Git revision does not imply a clean or qualified checkout; the file hash still identifies the evaluated notebook source bytes.
+
+The composed EVM settlement notebook reads an external checkout only when
+`PRF_EVM_ROOT` is explicitly set. It does not search neighboring directories.
+For example, set `PRF_EVM_ROOT` to the reviewed `prf-evm` checkout before
+running `bin/prf-notebooks run composed-pro-rata-v2-settlement --with-prf-host`.
+The repository currently pins the PRF host and the portable canonical and
+allocation packages in `data/notebook-runtime.edn`; it does not yet record an
+immutable `prf-evm` superproject revision. That external fixture therefore
+remains outside the reproducible managed dependency set until its source pin
+is recorded.
 
 portable-canonical-package imports the pinned prf-canonical package directly. The runner checks for duplicate prf.canonical source namespaces on the resolved classpath. The example uses its own domain tag and does not change any PRF canonical identities.
 

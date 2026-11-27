@@ -1,21 +1,28 @@
-{:evaluation/output
+{:reproduction/command
+ "bin/prf-notebooks run yield-shortfall-partial-withdrawal-fills --with-prf-host",
+ :evaluation/output
  {:html-files ["index.html"],
   :edn-output-files ["index.edn"],
-  :expected-markers [],
+  :expected-markers
+  ["Illustrative sequential model; not an observed protocol settlement"],
   :markers-found? true,
   :canonical/example-root nil,
   :sha256
   {"index.html"
-   "76ef9df8aaf450c94cf7bb5d6f583717268c303d04957613adf8fa74b0830b06",
+   "9585fec9c888c0409e4368213bef9e11e4a8c0f4cc115351254a2ac333e834e1",
    "index.edn"
-   "23b62e9239bf455583aa68b1fa72c0adfb8a4fb2a70c2db16528b9b1aeef452c"}},
+   "8cedabd2ff64fd21a4ddabf40d326a1c88f5793f93c0faf7658014783ace2b7a"}},
  :resource/root
  "managed:prf-host/0c0134c4b34f121c8b2201657270198425f89f28",
+ :source/tree-sha256
+ "9bca6c77d99d4adae712c82d45bfe1c28e357e1a48129c5859080060e7236b8c",
  :fixture/identities
  {"data/notebooks.edn" "90f243007ccc803a4e4cd965e7d6dd3ed80b16c9",
   "data/fixtures/traces" "e550acdeb979f5d3ff6005a98919f9de5469b6cd",
   "data/fixtures/golden" "9445d7b4a01be4037472e5fa073260eaf91d341f",
   "data/fixtures/suites" "560de15cfb10af9b682d86bacfab94a2e81f23f1"},
+ :source/file-sha256
+ "abfc8e853f5f27f41d8c0741fbb2f2ccee89f268b2865fa26b61c312b85b995f",
  :dependency/classpath
  ["repo:"
   "repo:src"
@@ -140,12 +147,21 @@
   "maven:org/nibor/autolink/autolink/0.11.0/autolink-0.11.0.jar"
   "maven:org/clojure/core.cache/1.1.234/core.cache-1.1.234.jar"
   "maven:org/clojure/data.priority-map/1.2.0/data.priority-map-1.2.0.jar"],
- :source/revision "db6291c35bbffcd6a10fd23b98537fb074dbcad8",
+ :source/revision nil,
+ :evaluation/semantic
+ {:expected-markers
+  ["Illustrative sequential model; not an observed protocol settlement"],
+  :markers-found? true},
  :resource/root-source-revision
  "0c0134c4b34f121c8b2201657270198425f89f28",
  :namespace-check nil,
  :notebook/class :prf-hosted,
  :prf-host/revision "0c0134c4b34f121c8b2201657270198425f89f28",
+ :evaluation/rendered-output-sha256
+ {"index.html"
+  "9585fec9c888c0409e4368213bef9e11e4a8c0f4cc115351254a2ac333e834e1",
+  "index.edn"
+  "8cedabd2ff64fd21a4ddabf40d326a1c88f5793f93c0faf7658014783ace2b7a"},
  :notebook/id :yield-shortfall-partial-withdrawal-fills,
  :notebook/path
  "notebooks/yield_shortfall_partial_withdrawal_fills.clj",
