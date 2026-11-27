@@ -5,7 +5,12 @@ evaluation record. It does not publish a site or change `RELEASE.edn`.
 
 The gate ignores status labels stored in the evaluation artifact. It recomputes
 the current notebook source hash, rendered output hashes, configured semantic
-markers, and dependency pins. The render directory must be supplied explicitly
+markers, dependency pins, and (for PRF-hosted notebooks) fixture blob identities.
+Fixture identities are checked against `data/notebook-runtime.edn`, the managed
+host's pinned Git revision, its `HEAD:<path>` blob or tree IDs, and a clean
+working-tree status scoped to each fixture file or directory. Missing fixture
+records, changed host revisions, or dirty fixture paths deny even illustrative
+export. The render directory must be supplied explicitly
 so the hashes are checked against the exact rendered files:
 
 ```sh
@@ -32,6 +37,15 @@ semantic verification, source authentication, contract execution, researcher
 ratification, operational qualification, and publication. Source and rendered
 hashes establish identity under their assumptions; they do not establish
 economic truth, source authority, researcher acceptance, or publication.
+
+The current projection can independently recompute local source/output and
+configured identity checks. It does not have trusted evidence adapters for the
+other nine dimensions; those remain `not-run`. Therefore qualified export is
+currently impossible with the available evidence. A scoped illustrative
+manifest may be emitted only when required identity checks do not fail and, for
+hosted notebooks, fixture identities are verified. This is an intentionally
+unqualified candidate record, not qualification evidence. Dependency pins and
+the pinned PRF-host revision must also be verified before either export scope.
 
 The runner now records the notebook source file SHA-256. Older evaluation
 records without that binding remain blocked until rerun. The current repository

@@ -97,7 +97,9 @@
   "Recompute source/output identity and semantic marker checks from local bytes.
   Stored status fields are never consulted. Missing identity data is blocked."
   [artifact {:keys [source-path output-root current-source-revision expected-pins
-                    source-label]}]
+                    source-label expected-fixtures current-fixtures
+                    expected-host-revision current-host-revision fixture-applicable?
+                    dirty-fixtures]}]
   (let [source (Paths/get (str source-path) (make-array String 0))
         output (Paths/get (str output-root) (make-array String 0))
         source-hash (:source/file-sha256 artifact)
@@ -146,26 +148,45 @@
         pins-check (cond
                      (nil? expected-pins) (check :blocked "No trusted dependency pin set was supplied." "Dependency identity is unknown." [])
                      (not= expected-pins actual-pins) (check :fail "Artifact dependency pins differ from trusted runtime configuration." "Only configured pins are in scope." [])
-                     :else (check :pass "Artifact dependency pins match trusted runtime configuration." "Dependency identity only." []))]
+                     :else (check :pass "Artifact dependency pins match trusted runtime configuration." "Dependency identity only." []))
+        host-check (cond
+                     (not fixture-applicable?) (check :not-applicable "Notebook does not use the managed PRF host." "No PRF host is claimed." [])
+                     (nil? expected-host-revision) (check :blocked "No trusted PRF-host revision is configured." "Host revision is unknown." [])
+                     (nil? current-host-revision) (check :blocked "The managed PRF-host revision is unavailable." "Host revision is unverified." [])
+                     (not= expected-host-revision current-host-revision) (check :fail "Managed PRF-host revision differs from the trusted pin." "Only the configured host revision is in scope." [])
+                     (not= expected-host-revision (:prf-host/revision artifact)) (check :fail "Artifact PRF-host revision differs from the trusted pin." "Only the configured host revision is in scope." [])
+                     :else (check :pass "Artifact and managed PRF-host revisions match the trusted pin." "Host revision identity only." []))
+        fixtures-check (cond
+                         (not fixture-applicable?) (check :not-applicable "Notebook does not depend on PRF-host fixtures." "No host fixture claim is made." [])
+                         (nil? expected-fixtures) (check :blocked "No trusted fixture blob identities are configured." "Fixture identity is unknown." [])
+                         (nil? current-fixtures) (check :blocked "Managed PRF-host fixture blobs could not be read." "Fixture identity is unverified." [])
+                         (seq dirty-fixtures) (check :fail "Managed PRF-host fixture paths have working-tree changes." "Only clean committed fixture paths are in scope." dirty-fixtures)
+                         (nil? (:fixture/identities artifact)) (check :blocked "Artifact has no retained fixture identities." "No fixture identity claim is accepted." [])
+                         (not= expected-fixtures current-fixtures) (check :fail "Current managed PRF-host fixture blobs differ from trusted configuration." "Only configured fixture blobs are in scope." (keys expected-fixtures))
+                         (not= expected-fixtures (:fixture/identities artifact)) (check :fail "Artifact fixture identities differ from trusted configuration." "Only configured fixture blobs are in scope." (keys expected-fixtures))
+                         :else (check :pass "Artifact and current managed PRF-host fixture blobs match trusted configuration." "Fixture identity only." (keys expected-fixtures)))]
     {:source-binding source-bound
      :rendered-integrity output-bound
      :semantic-markers markers-check
-     :dependency-pins pins-check}))
+     :dependency-pins pins-check
+     :prf-host-revision host-check
+     :fixture-identities fixtures-check}))
 
 (defn- project-artifact
   "Project dimensions from recomputed checks, not status labels stored in artifact."
   [artifact checks claim-bound]
   (let [identity-checks (select-keys checks [:source-binding :rendered-integrity
-                                             :semantic-markers :dependency-pins])
+                                             :semantic-markers :dependency-pins
+                                             :prf-host-revision :fixture-identities])
         check-values (vals identity-checks)
         identity-status (cond
                           (some #(= :fail (:status %)) check-values) :fail
-                          (some #(not= :pass (:status %)) check-values) :blocked
+                          (some #(not (contains? #{:pass :not-applicable} (:status %))) check-values) :blocked
                           :else :pass)
         identity-reason (case identity-status
                           :fail "One or more recomputed identity checks failed."
                           :blocked "One or more required identity checks are missing or incomplete."
-                          "Recomputed source, output, marker and dependency identity checks passed.")
+                          "Recomputed applicable source, output, marker, dependency and fixture identity checks passed.")
         not-run (fn [dimension]
                   (check :not-run
                          (str "No independent evidence was supplied for " (name dimension) ".")
@@ -183,6 +204,8 @@
      :evidence/checks identity-checks
      :source/revision (:source/revision artifact)
      :source/file-sha256 (:source/file-sha256 artifact)
+     :prf-host/revision (:prf-host/revision artifact)
+     :fixture/identities (:fixture/identities artifact)
      :dependency/source-pins (:dependency/source-pins artifact)
      :rendered/output-sha256 (get-in artifact [:evaluation/output :sha256])
      :notebook/id (:notebook/id artifact)}))
@@ -209,9 +232,27 @@
          :projection projection})
 
       (= scope :illustrative)
-      (if (some #(= :fail (:status %)) (vals checks))
+      (cond
+        (some #(= :fail (:status %)) (vals checks))
         {:allowed? false :status :blocked :reason :artifact-integrity-failed
          :projection projection}
+
+        (not (contains? #{:pass :not-applicable}
+                        (:status (:fixture-identities checks))))
+        {:allowed? false :status :blocked :reason :fixture-identities-unverified
+         :projection projection}
+
+        (not (contains? #{:pass :not-applicable}
+                        (:status (:prf-host-revision checks))))
+        {:allowed? false :status :blocked :reason :prf-host-revision-unverified
+         :projection projection}
+
+        (not (contains? #{:pass :not-applicable}
+                        (:status (:dependency-pins checks))))
+        {:allowed? false :status :blocked :reason :dependency-pins-unverified
+         :projection projection}
+
+        :else
         (if (and (string? claim-bound) (not (str/blank? claim-bound))
                (string? classification) (not (str/blank? classification)))
           {:allowed? true :status :illustrative-not-qualified

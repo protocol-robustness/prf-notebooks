@@ -382,6 +382,29 @@
                  [path actual])))
         (get-in config [:prf-host :fixture-blobs])))
 
+(defn fixture-git-state [^Path root fixture-paths]
+  {:revision (command-output ["git" "rev-parse" "HEAD"] root)
+   :fixtures (into {}
+                   (map (fn [path] [path (git-blob root path)]))
+                   fixture-paths)
+   :dirty-fixtures
+   (->> fixture-paths
+        (filter (fn [path]
+                  (not (str/blank?
+                        (command-output ["git" "status" "--porcelain=v1"
+                                         "--untracked-files=all" "--ignored=matching"
+                                         "--" path]
+                                        root)))))
+        vec)})
+
+(defn- current-host-fixture-context [id]
+  (when (= :prf-hosted (get-in config [:notebooks id]))
+    (let [root (host-path)]
+      (when (Files/isDirectory root (make-array LinkOption 0))
+        (try
+          (fixture-git-state root (keys (get-in config [:prf-host :fixture-blobs])))
+          (catch Exception _ nil))))))
+
 (defn source-revision [^Path root]
   (try
     (command-output ["git" "rev-parse" "HEAD"] root)
@@ -573,6 +596,8 @@
 
 (defn export-notebook! [id options]
   (let [entry (or (get by-id id) (fail! (str "Unknown notebook id: " id)))
+        fixture-context (current-host-fixture-context id)
+        fixture-applicable? (= :prf-hosted (get-in config [:notebooks id]))
         record-path (.resolve repo-root (str "qualifications/" (name id) ".edn"))
         _ (when-not (Files/isRegularFile record-path (make-array LinkOption 0))
             (fail! (str "No qualification artifact exists for " (name id))))
@@ -585,7 +610,15 @@
                    :context {:source-path (.resolve repo-root (:path entry))
                              :source-label (:path entry)
                              :output-root output-root
-                             :expected-pins (expected-source-pins id)}
+                             :expected-pins (expected-source-pins id)
+                             :fixture-applicable? fixture-applicable?
+                             :expected-fixtures (when fixture-applicable?
+                                                  (get-in config [:prf-host :fixture-blobs]))
+                             :current-fixtures (:fixtures fixture-context)
+                             :dirty-fixtures (:dirty-fixtures fixture-context)
+                             :expected-host-revision (when fixture-applicable?
+                                                       (get-in config [:prf-host :git/sha]))
+                             :current-host-revision (:revision fixture-context)}
                    :scope (:scope options)
                    :claim-bound (:claim-bound options)
                    :classification (:classification options)})

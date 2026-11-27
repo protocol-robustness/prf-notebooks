@@ -1,8 +1,10 @@
 (ns prf.notebooks.qualification-test
   (:require [clojure.test :refer [deftest is]]
+            [clojure.java.shell :as shell]
+            [clojure.string :as str]
             [prf.notebooks.qualification :as qualification]
             [prf.notebooks.runner :as runner])
-  (:import [java.nio.file Files]
+  (:import [java.nio.file Files Path]
            [java.nio.file.attribute FileAttribute]))
 
 (defn- temp-dir []
@@ -86,26 +88,29 @@
     (spit (.toFile source) "(ns fixture)\n")
     (spit (.toFile html) "<p>Illustrative sequential model; not an observed protocol settlement</p>")
     (spit (.toFile edn-file) "{:rendered true}")
-    (let [artifact {:notebook/id :yield-shortfall-partial-withdrawal-fills
+    (let [fixture-blobs {"data/fixtures/example.edn" "fixture-blob"}
+          context {:source-path source :source-label "fixture.clj"
+                   :output-root output :expected-pins {:prf-host "host-sha"}
+                   :fixture-applicable? true
+                   :expected-fixtures fixture-blobs :current-fixtures fixture-blobs
+                   :dirty-fixtures []
+                   :expected-host-revision "host-sha" :current-host-revision "host-sha"}
+          artifact {:notebook/id :yield-shortfall-partial-withdrawal-fills
                     :source/file-sha256 (runner/sha256-file source)
+                    :prf-host/revision "host-sha"
+                    :fixture/identities fixture-blobs
                     :dependency/source-pins {:prf-host "host-sha"}
                     :evaluation/output {:sha256 {"index.html" (runner/sha256-file html)
                                                  "index.edn" (runner/sha256-file edn-file)}
                                         :expected-markers ["Illustrative sequential model; not an observed protocol settlement"]}}
-          checks (qualification/recompute-artifact-checks
-                  artifact {:source-path source :source-label "fixture.clj"
-                            :output-root output :expected-pins {:prf-host "host-sha"}})]
-      (is (every? #(= :pass (:status %)) (vals checks)))
+          checks (qualification/recompute-artifact-checks artifact context)]
+      (is (every? #(contains? #{:pass :not-applicable} (:status %)) (vals checks)))
       (spit (.toFile html) "tampered")
       (let [tampered-checks (qualification/recompute-artifact-checks
-                             artifact {:source-path source :source-label "fixture.clj"
-                                       :output-root output
-                                       :expected-pins {:prf-host "host-sha"}})
+                             artifact context)
             decision (qualification/export-decision
                       {:artifact artifact
-                       :context {:source-path source :source-label "fixture.clj"
-                                 :output-root output
-                                 :expected-pins {:prf-host "host-sha"}}
+                       :context context
                        :scope :illustrative
                        :classification "bounded fixture"
                        :claim-bound "Rendered example only."})]
@@ -138,3 +143,76 @@
           (is (= :rejected symlink)))
         (catch UnsupportedOperationException _
           (is true "symbolic links are unavailable on this platform"))))))
+
+(deftest missing-or-substituted-host-fixtures-deny-illustrative-export
+  (let [fixtures {"data/fixtures/golden" "trusted-git-blob"}
+        base-context {:source-path "/missing/source.clj"
+                      :output-root "/missing/render"
+                      :expected-pins {:prf-host "host-revision"}
+                      :fixture-applicable? true
+                      :expected-fixtures fixtures
+                      :current-fixtures fixtures
+                      :dirty-fixtures []
+                      :expected-host-revision "host-revision"
+                      :current-host-revision "host-revision"}
+        base-artifact {:notebook/id :yield-demo
+                       :dependency/source-pins {:prf-host "host-revision"}
+                       :prf-host/revision "host-revision"}
+        export-args {:scope :illustrative
+                     :classification "synthetic teaching model"
+                     :claim-bound "No observed settlement."}
+        missing (qualification/export-decision
+                 (merge export-args {:artifact base-artifact :context base-context}))
+        substituted (qualification/export-decision
+                     (merge export-args
+                            {:artifact (assoc base-artifact :fixture/identities
+                                              {"data/fixtures/golden" "substituted-git-blob"})
+                             :context base-context}))
+        changed-worktree (qualification/export-decision
+                          (merge export-args
+                                 {:artifact (assoc base-artifact :fixture/identities fixtures)
+                                  :context (assoc base-context :current-fixtures
+                                                  {"data/fixtures/golden" "changed-working-tree-blob"})}))
+        missing-host (qualification/export-decision
+                      (merge export-args
+                             {:artifact (assoc base-artifact :fixture/identities fixtures)
+                              :context (assoc base-context :current-host-revision nil)}))]
+    (is (false? (:allowed? missing)))
+    (is (= :fixture-identities-unverified (:reason missing)))
+    (is (false? (:allowed? substituted)))
+    (is (= :fail (get-in substituted
+                         [:projection :evidence/checks :fixture-identities :status])))
+    (is (false? (:allowed? changed-worktree)))
+    (is (= :fail (get-in changed-worktree
+                         [:projection :evidence/checks :fixture-identities :status])))
+    (is (false? (:allowed? missing-host)))
+    (is (= :prf-host-revision-unverified (:reason missing-host)))))
+
+(defn- git! [^Path root & args]
+  (let [{:keys [exit out err]} (apply shell/sh (concat ["git"] args [:dir (str root)]))]
+    (when-not (zero? exit)
+      (throw (ex-info "Fixture test Git command failed" {:args args :err err})))
+    (str/trim out)))
+
+(deftest fixture-git-state-supports-directory-trees-and-detects-dirty-paths
+  (let [root (temp-dir)
+        tracked-file (.resolve root "data/notebooks.edn")
+        fixture-file (.resolve root "data/fixtures/golden/fixture.edn")]
+    (Files/createDirectories (.getParent tracked-file) (make-array FileAttribute 0))
+    (Files/createDirectories (.getParent fixture-file) (make-array FileAttribute 0))
+    (spit (.toFile tracked-file) "{}\n")
+    (spit (.toFile fixture-file) "{:fixture 1}\n")
+    (git! root "init")
+    (git! root "config" "user.email" "fixture@example.invalid")
+    (git! root "config" "user.name" "Fixture Test")
+    (git! root "add" "data/notebooks.edn" "data/fixtures/golden")
+    (git! root "commit" "-m" "fixture baseline")
+    (let [paths ["data/notebooks.edn" "data/fixtures/golden"]
+          clean-state (runner/fixture-git-state root paths)]
+      (is (= #{} (set (:dirty-fixtures clean-state))))
+      (is (= 2 (count (:fixtures clean-state))))
+      (is (string? (get-in clean-state [:fixtures "data/fixtures/golden"])))
+      (spit (.toFile fixture-file) "{:fixture 2}\n")
+      (let [dirty-state (runner/fixture-git-state root paths)]
+        (is (contains? (set (:dirty-fixtures dirty-state)) "data/fixtures/golden"))
+        (is (= (:fixtures clean-state) (:fixtures dirty-state)))))))
