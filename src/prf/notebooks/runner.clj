@@ -2,10 +2,11 @@
   (:require [clojure.edn :as edn]
             [clojure.java.io :as io]
             [clojure.java.shell :as shell]
+            [prf.notebooks.qualification :as qualification]
             [clojure.set :as set]
             [clojure.pprint :as pprint]
             [clojure.string :as str])
-  (:import [java.nio.file Files Path Paths LinkOption CopyOption StandardCopyOption]
+  (:import [java.nio.file Files Path Paths LinkOption CopyOption StandardCopyOption StandardOpenOption]
            [java.util.jar JarFile]
            [java.security MessageDigest]))
 
@@ -442,12 +443,7 @@
                    (filter #(and (.isFile %)
                                  (or (.endsWith (.getName %) ".html")
                                      (.endsWith (.getName %) ".edn")))))
-        expected-markers (case id
-                           :hardening-artifact ["HARDENING EVIDENCE"]
-                           :portable-canonical-package ["Portable canonical package example"]
-                           :report ["Evidence Control Panel" "s04-dispute-timeout-autocancel"]
-                           :canonical-framing ["Consecutive Concatenation, Made Visible"]
-                           [])
+        expected-markers (qualification/expected-markers id)
         expected-root (get-in config [:qualification-roots id])
         html-files (filter #(.endsWith (.getName %) ".html") files)
         edn-files (filter #(.endsWith (.getName %) ".edn") files)
@@ -502,6 +498,7 @@
                     :notebook/class category
                     :notebook/path (:path entry)
                     :source/revision (source-revision repo-root)
+                    :source/file-sha256 (sha256-file (.resolve repo-root (:path entry)))
                     :prf-host/revision (when (= category :prf-hosted)
                                          (command-output ["git" "rev-parse" "HEAD"] (host-path)))
                     :resource/root (normalized-classpath-entry (str resource-root))
@@ -532,6 +529,99 @@
         (println (str "Notebook evaluation passed: " (name id)
                       "; record: qualifications/" (name id) ".edn"))))))
 
+(defn export-options [args]
+  (loop [remaining args out {}]
+    (if-let [arg (first remaining)]
+      (case arg
+        "--scope" (if-let [value (second remaining)]
+                    (recur (nnext remaining) (assoc out :scope (keyword value)))
+                    {:error :scope-required})
+        "--claim-bound" (if-let [value (second remaining)]
+                          (recur (nnext remaining) (assoc out :claim-bound value))
+                          {:error :claim-bound-required})
+        "--classification" (if-let [value (second remaining)]
+                              (recur (nnext remaining) (assoc out :classification value))
+                              {:error :classification-required})
+        "--output-root" (if-let [value (second remaining)]
+                           (recur (nnext remaining) (assoc out :output-root value))
+                           {:error :output-root-required})
+        "--output" (if-let [value (second remaining)]
+                     (recur (nnext remaining) (assoc out :output value))
+                     {:error :output-required})
+        {:error :unknown-option :option arg})
+      (cond
+        (nil? (:scope out)) {:error :scope-required}
+        (nil? (:output-root out)) {:error :output-root-required}
+        (nil? (:claim-bound out)) {:error :claim-bound-required}
+        (nil? (:classification out)) {:error :classification-required}
+        :else out))))
+
+(defn expected-source-pins [id]
+  (case (get-in config [:notebooks id])
+    :prf-hosted {:prf-host (get-in config [:prf-host :git/sha])}
+    :package-dependent {:canonical (get-in config [:packages :canonical :git/sha])
+                        :allocation (get-in config [:packages :allocation :git/sha])}
+    :standalone {}
+    nil))
+
+(defn- path-has-symlink-component? [^Path path]
+  (loop [current (.toAbsolutePath (.normalize path))]
+    (cond
+      (nil? current) false
+      (Files/isSymbolicLink current) true
+      :else (recur (.getParent current)))))
+
+(defn export-notebook! [id options]
+  (let [entry (or (get by-id id) (fail! (str "Unknown notebook id: " id)))
+        record-path (.resolve repo-root (str "qualifications/" (name id) ".edn"))
+        _ (when-not (Files/isRegularFile record-path (make-array LinkOption 0))
+            (fail! (str "No qualification artifact exists for " (name id))))
+        artifact (edn/read-string (slurp (.toFile record-path)))
+        output-root (Paths/get (or (:output-root options)
+                                   (str (.resolve repo-root (str ".cache/notebooks/" (name id)))))
+                               (make-array String 0))
+        decision (qualification/export-decision
+                  {:artifact artifact
+                   :context {:source-path (.resolve repo-root (:path entry))
+                             :source-label (:path entry)
+                             :output-root output-root
+                             :expected-pins (expected-source-pins id)}
+                   :scope (:scope options)
+                   :claim-bound (:claim-bound options)
+                   :classification (:classification options)})
+        output (-> (Paths/get (or (:output options)
+                                  (str (.resolve repo-root (str ".cache/exports/" (name id) ".edn"))))
+                              (make-array String 0))
+                   .toAbsolutePath .normalize)]
+    (when-not (:allowed? decision)
+      (fail! (str "Export denied for " (name id) ": " (pr-str decision))))
+    (when (or (not (.startsWith output repo-root))
+              (path-has-symlink-component? output))
+      (fail! "Export destination must be inside the repository and have no symlinked path components."))
+    (when (Files/exists output (make-array LinkOption 0))
+      (fail! (str "Export destination already exists; choose a new output path: " output)))
+    (Files/createDirectories (.getParent output)
+                             (make-array java.nio.file.attribute.FileAttribute 0))
+    (when (or (not (.startsWith output repo-root))
+              (path-has-symlink-component? output))
+      (fail! "Export destination changed to an unsafe path during preparation."))
+    (let [manifest (with-out-str
+                     (pprint/pprint {:export/schema "prf-notebook-export.v1"
+                                     :export/scope (:scope options)
+                                     :export/status (:status decision)
+                                     :notebook/id id
+                                     :claim/bound (:claim-bound options)
+                                     :claim/classification (:classification options)
+                                     :projection (:projection decision)}))]
+      (with-open [stream (Files/newOutputStream
+                          output
+                          (into-array java.nio.file.OpenOption
+                                      [StandardOpenOption/CREATE_NEW
+                                       StandardOpenOption/WRITE]))]
+        (.write stream (.getBytes manifest "UTF-8"))))
+    (println (str "Export written: " (.relativize repo-root output)
+                  " (" (name (:status decision)) ")"))))
+
 (defn -main [& args]
   (validate-config!)
   (let [[command & tail] args]
@@ -546,5 +636,12 @@
         "run" (let [[id & options] tail]
                 (when-not id (fail! "Use run <notebook-id> [--with-prf-host] [--with-packages]."))
                 (run-notebook! (keyword id) (parse-flags options)))
-      (fail! "Usage: prf-notebooks list | setup --standalone|--prf-host|--packages|--all | run <id> [opt-ins]"))
+        "export" (let [[id & options] tail]
+                   (when-not id
+                     (fail! "Use export <notebook-id> --scope illustrative|qualified [scope details]."))
+                   (let [parsed (export-options options)]
+                     (when (:error parsed)
+                       (fail! (str "Invalid export options: " (pr-str parsed))))
+                     (export-notebook! (keyword id) parsed)))
+      (fail! "Usage: prf-notebooks list | setup --standalone|--prf-host|--packages|--all | run <id> [opt-ins] | export <id> --scope illustrative|qualified --output-root <render-dir>"))
       (finally (shutdown-agents)))))
