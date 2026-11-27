@@ -250,7 +250,7 @@
       [:div.metric-panel [:div.label "Validation Run"] [:div.value run-id]]
       [:div.metric-panel [:div.label "Invariant Status"] [:div.value (str/upper-case (or (:overall_status summary) "FAIL"))]]
       [:div.metric-panel [:div.label "Replay Match"] [:div.value (or replay-match-label "—")]]
-      [:div.metric-panel [:div.label "Scenario Count"] [:div.value (str (or scenario-count 0))]]]
+        [:div.metric-panel [:div.label "Scenario Count"] [:div.value (if (number? scenario-count) (str scenario-count) "unknown")]]]
 
      ;; 2. Observable Sections
      [:div.grid-layout
@@ -374,26 +374,31 @@
        [:div.card-title "Yield Position Metrics"]
        (let [golden-reports (:golden-reports artifacts)
              yield-rows (keep (fn [[sid report]]
-                                (let [m (:metrics report)]
-                                  (when (some #(pos? (long (get m % 0)))
-                                              [:yield/position-principal :yield/position-realized
-                                               :yield/position-unrealized :yield/position-deferred
-                                               :yield/position-haircut :yield/principal])
+                                (let [m (:metrics report)
+                                      yield-keys [:yield/position-principal :yield/position-realized
+                                                  :yield/position-unrealized :yield/position-deferred
+                                                  :yield/position-haircut :yield/position-reclaimed
+                                                  :yield/position-status :yield/principal]]
+                                  (when (some #(contains? m %) yield-keys)
                                     {:scenario sid
-                                     :status (or (:yield/status m) (:yield/position-status m) "n/a")
-                                     :principal (or (:yield/position-principal m) (:yield/principal m) 0)
-                                     :realized (or (:yield/position-realized m) (:yield/realized m) 0)
-                                     :unrealized (or (:yield/position-unrealized m) (:yield/unrealized m) 0)
-                                     :deferred (or (:yield/position-deferred m) (:yield/deferred m) 0)
-                                     :haircut (or (:yield/position-haircut m) (:yield/haircut m) 0)
-                                     :current-value (or (:yield/position-current-value m) (:yield/current-value m) 0)
+                                     :status (or (:yield/status m) (:yield/position-status m))
+                                     :principal (or (:yield/position-principal m) (:yield/principal m))
+                                     :realized (or (:yield/position-realized m) (:yield/realized m))
+                                     :unrealized (or (:yield/position-unrealized m) (:yield/unrealized m))
+                                     :deferred (or (:yield/position-deferred m) (:yield/deferred m))
+                                     :haircut (or (:yield/position-haircut m) (:yield/haircut m))
+                                     :reclaimed (or (:yield/position-reclaimed m) (:yield/reclaimed m))
+                                     :current-value (or (:yield/position-current-value m) (:yield/current-value m))
                                      :available-ratio (:yield/available-ratio m)})))
                               golden-reports)
-             sorted-rows (sort-by :principal > yield-rows)]
+             sorted-rows (sort-by (juxt #(if (number? (:principal %)) 0 1)
+                                        #(if (number? (:principal %)) (- (:principal %)) 0))
+                                  yield-rows)]
          (if (seq sorted-rows)
            [:div
             [:div {:style {:fontSize "11px" :opacity 0.85 :marginBottom "14px" :color "#cbd5e1"}}
-             "Yield position data from golden replay reports. Scenarios without yield activity are omitted."]
+             (str "Yield fields present in " (count sorted-rows) " of " (count golden-reports)
+                  " golden reports. Missing metrics are unknown; displayed zeros require an explicit zero in the report.")]
             [:table {:style {:width "100%" :borderCollapse "collapse" :fontSize "11px"}}
              [:thead
               [:tr
@@ -403,6 +408,7 @@
                [:th {:style {:textAlign "right" :padding "6px" :borderBottom "1px solid #134e4a"}} "Realized"]
                [:th {:style {:textAlign "right" :padding "6px" :borderBottom "1px solid #134e4a"}} "Unrealized"]
                [:th {:style {:textAlign "right" :padding "6px" :borderBottom "1px solid #134e4a"}} "Deferred"]
+               [:th {:style {:textAlign "right" :padding "6px" :borderBottom "1px solid #134e4a"}} "Reclaimed"]
                [:th {:style {:textAlign "right" :padding "6px" :borderBottom "1px solid #134e4a"}} "Haircut"]
                [:th {:style {:textAlign "right" :padding "6px" :borderBottom "1px solid #134e4a"}} "Value"]
                [:th {:style {:textAlign "right" :padding "6px" :borderBottom "1px solid #134e4a"}} "Ratio"]]]
@@ -413,14 +419,15 @@
                   [:code {:style {:fontSize "10px"}} (:scenario r)]]
                  [:td {:style {:padding "6px" :borderBottom "1px solid #0b1220"}
                        :color (if (= (:status r) "active") "#03DAC6" "#cbd5e1")}
-                  (name (:status r))]
-                 [:td {:style {:padding "6px" :borderBottom "1px solid #0b1220" :textAlign "right" :color "#e2e8f0"}} (str (:principal r))]
-                 [:td {:style {:padding "6px" :borderBottom "1px solid #0b1220" :textAlign "right" :color (if (pos? (:realized r)) "#03DAC6" "#64748b")}} (str (:realized r))]
-                 [:td {:style {:padding "6px" :borderBottom "1px solid #0b1220" :textAlign "right" :color (if (pos? (:unrealized r)) "#7ADDDC" "#64748b")}} (str (:unrealized r))]
-                 [:td {:style {:padding "6px" :borderBottom "1px solid #0b1220" :textAlign "right" :color (if (pos? (:deferred r)) "#fbbf24" "#64748b")}} (str (:deferred r))]
-                 [:td {:style {:padding "6px" :borderBottom "1px solid #0b1220" :textAlign "right" :color (if (pos? (:haircut r)) "#ef4444" "#64748b")}} (str (:haircut r))]
-                 [:td {:style {:padding "6px" :borderBottom "1px solid #0b1220" :textAlign "right" :color "#e2e8f0"}} (str (:current-value r))]
-                 [:td {:style {:padding "6px" :borderBottom "1px solid #0b1220" :textAlign "right" :color "#cbd5e1"}} (if (:available-ratio r) (str (:available-ratio r)) "—")]])]]
+                  (if (some? (:status r)) (str (:status r)) "unknown")]
+                 [:td {:style {:padding "6px" :borderBottom "1px solid #0b1220" :textAlign "right" :color "#e2e8f0"}} (if (some? (:principal r)) (str (:principal r)) "unknown")]
+                 [:td {:style {:padding "6px" :borderBottom "1px solid #0b1220" :textAlign "right" :color (if (pos? (or (:realized r) 0)) "#03DAC6" "#64748b")}} (if (some? (:realized r)) (str (:realized r)) "unknown")]
+                 [:td {:style {:padding "6px" :borderBottom "1px solid #0b1220" :textAlign "right" :color (if (pos? (or (:unrealized r) 0)) "#7ADDDC" "#64748b")}} (if (some? (:unrealized r)) (str (:unrealized r)) "unknown")]
+                 [:td {:style {:padding "6px" :borderBottom "1px solid #0b1220" :textAlign "right" :color (if (pos? (or (:deferred r) 0)) "#fbbf24" "#64748b")}} (if (some? (:deferred r)) (str (:deferred r)) "unknown")]
+                 [:td {:style {:padding "6px" :borderBottom "1px solid #0b1220" :textAlign "right" :color "#fbbf24"}} (if (some? (:reclaimed r)) (str (:reclaimed r)) "unknown")]
+                 [:td {:style {:padding "6px" :borderBottom "1px solid #0b1220" :textAlign "right" :color (if (pos? (or (:haircut r) 0)) "#ef4444" "#64748b")}} (if (some? (:haircut r)) (str (:haircut r)) "unknown")]
+                 [:td {:style {:padding "6px" :borderBottom "1px solid #0b1220" :textAlign "right" :color "#e2e8f0"}} (if (some? (:current-value r)) (str (:current-value r)) "unknown")]
+                  [:td {:style {:padding "6px" :borderBottom "1px solid #0b1220" :textAlign "right" :color "#cbd5e1"}} (if (some? (:available-ratio r)) (str (:available-ratio r)) "unknown")]])]]
             [:div {:style {:fontSize "10px" :marginTop "10px" :color "#64748b"}}
              (str (count sorted-rows) " scenarios with yield position data")]]
            [:div {:style {:fontSize "12px" :color "#fbbf24"}}
