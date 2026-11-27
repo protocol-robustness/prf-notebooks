@@ -93,6 +93,7 @@
                    :output-root output :expected-pins {:prf-host "host-sha"}
                    :fixture-applicable? true
                    :expected-fixtures fixture-blobs :current-fixtures fixture-blobs
+                   :dirty-host []
                    :dirty-fixtures []
                    :expected-host-revision "host-sha" :current-host-revision "host-sha"}
           artifact {:notebook/id :yield-shortfall-partial-withdrawal-fills
@@ -152,6 +153,7 @@
                       :fixture-applicable? true
                       :expected-fixtures fixtures
                       :current-fixtures fixtures
+                      :dirty-host []
                       :dirty-fixtures []
                       :expected-host-revision "host-revision"
                       :current-host-revision "host-revision"}
@@ -176,7 +178,12 @@
         missing-host (qualification/export-decision
                       (merge export-args
                              {:artifact (assoc base-artifact :fixture/identities fixtures)
-                              :context (assoc base-context :current-host-revision nil)}))]
+                              :context (assoc base-context :current-host-revision nil)}))
+        dirty-implementation (qualification/export-decision
+                              (merge export-args
+                                     {:artifact (assoc base-artifact :fixture/identities fixtures)
+                                      :context (assoc base-context :dirty-host
+                                                      [" M src/resolver_sim/host_impl.clj"])}))]
     (is (false? (:allowed? missing)))
     (is (= :fixture-identities-unverified (:reason missing)))
     (is (false? (:allowed? substituted)))
@@ -186,7 +193,10 @@
     (is (= :fail (get-in changed-worktree
                          [:projection :evidence/checks :fixture-identities :status])))
     (is (false? (:allowed? missing-host)))
-    (is (= :prf-host-revision-unverified (:reason missing-host)))))
+    (is (= :prf-host-revision-unverified (:reason missing-host)))
+    (is (false? (:allowed? dirty-implementation)))
+    (is (= :fail (get-in dirty-implementation
+                         [:projection :evidence/checks :prf-host-working-tree :status])))))
 
 (defn- git! [^Path root & args]
   (let [{:keys [exit out err]} (apply shell/sh (concat ["git"] args [:dir (str root)]))]
@@ -197,21 +207,31 @@
 (deftest fixture-git-state-supports-directory-trees-and-detects-dirty-paths
   (let [root (temp-dir)
         tracked-file (.resolve root "data/notebooks.edn")
-        fixture-file (.resolve root "data/fixtures/golden/fixture.edn")]
+        fixture-file (.resolve root "data/fixtures/golden/fixture.edn")
+        implementation-file (.resolve root "src/resolver_sim/host_impl.clj")]
     (Files/createDirectories (.getParent tracked-file) (make-array FileAttribute 0))
     (Files/createDirectories (.getParent fixture-file) (make-array FileAttribute 0))
+    (Files/createDirectories (.getParent implementation-file) (make-array FileAttribute 0))
     (spit (.toFile tracked-file) "{}\n")
     (spit (.toFile fixture-file) "{:fixture 1}\n")
+    (spit (.toFile implementation-file) "(ns resolver-sim.host-impl)\n")
     (git! root "init")
     (git! root "config" "user.email" "fixture@example.invalid")
     (git! root "config" "user.name" "Fixture Test")
-    (git! root "add" "data/notebooks.edn" "data/fixtures/golden")
+    (git! root "add" "data/notebooks.edn" "data/fixtures/golden" "src/resolver_sim/host_impl.clj")
     (git! root "commit" "-m" "fixture baseline")
     (let [paths ["data/notebooks.edn" "data/fixtures/golden"]
           clean-state (runner/fixture-git-state root paths)]
       (is (= #{} (set (:dirty-fixtures clean-state))))
+      (is (= [] (:dirty-host clean-state)))
       (is (= 2 (count (:fixtures clean-state))))
       (is (string? (get-in clean-state [:fixtures "data/fixtures/golden"])))
+      (spit (.toFile implementation-file) "(ns resolver-sim.host-impl)\n(def changed true)\n")
+      (let [dirty-host-state (runner/fixture-git-state root paths)]
+        (is (some #(str/includes? % "src/resolver_sim/host_impl.clj")
+                  (:dirty-host dirty-host-state)))
+        (is (= [] (:dirty-fixtures dirty-host-state))))
+      (spit (.toFile implementation-file) "(ns resolver-sim.host-impl)\n")
       (spit (.toFile fixture-file) "{:fixture 2}\n")
       (let [dirty-state (runner/fixture-git-state root paths)]
         (is (contains? (set (:dirty-fixtures dirty-state)) "data/fixtures/golden"))

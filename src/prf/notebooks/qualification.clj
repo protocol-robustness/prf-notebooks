@@ -99,7 +99,7 @@
   [artifact {:keys [source-path output-root current-source-revision expected-pins
                     source-label expected-fixtures current-fixtures
                     expected-host-revision current-host-revision fixture-applicable?
-                    dirty-fixtures]}]
+                    dirty-fixtures dirty-host]}]
   (let [source (Paths/get (str source-path) (make-array String 0))
         output (Paths/get (str output-root) (make-array String 0))
         source-hash (:source/file-sha256 artifact)
@@ -156,6 +156,11 @@
                      (not= expected-host-revision current-host-revision) (check :fail "Managed PRF-host revision differs from the trusted pin." "Only the configured host revision is in scope." [])
                      (not= expected-host-revision (:prf-host/revision artifact)) (check :fail "Artifact PRF-host revision differs from the trusted pin." "Only the configured host revision is in scope." [])
                      :else (check :pass "Artifact and managed PRF-host revisions match the trusted pin." "Host revision identity only." []))
+        host-tree-check (cond
+                          (not fixture-applicable?) (check :not-applicable "Notebook does not use the managed PRF host." "No PRF host working tree is claimed." [])
+                          (nil? dirty-host) (check :blocked "Managed PRF-host working-tree status is unavailable." "Host checkout cleanliness is unverified." [])
+                          (seq dirty-host) (check :fail "Managed PRF-host has tracked or untracked nonignored changes." "Only a clean pinned host checkout is in scope." dirty-host)
+                          :else (check :pass "Managed PRF-host has no tracked or untracked nonignored changes." "Host checkout cleanliness only." []))
         fixtures-check (cond
                          (not fixture-applicable?) (check :not-applicable "Notebook does not depend on PRF-host fixtures." "No host fixture claim is made." [])
                          (nil? expected-fixtures) (check :blocked "No trusted fixture blob identities are configured." "Fixture identity is unknown." [])
@@ -170,6 +175,7 @@
      :semantic-markers markers-check
      :dependency-pins pins-check
      :prf-host-revision host-check
+     :prf-host-working-tree host-tree-check
      :fixture-identities fixtures-check}))
 
 (defn- project-artifact
@@ -177,7 +183,8 @@
   [artifact checks claim-bound]
   (let [identity-checks (select-keys checks [:source-binding :rendered-integrity
                                              :semantic-markers :dependency-pins
-                                             :prf-host-revision :fixture-identities])
+                                             :prf-host-revision :prf-host-working-tree
+                                             :fixture-identities])
         check-values (vals identity-checks)
         identity-status (cond
                           (some #(= :fail (:status %)) check-values) :fail
@@ -245,6 +252,11 @@
         (not (contains? #{:pass :not-applicable}
                         (:status (:prf-host-revision checks))))
         {:allowed? false :status :blocked :reason :prf-host-revision-unverified
+         :projection projection}
+
+        (not (contains? #{:pass :not-applicable}
+                        (:status (:prf-host-working-tree checks))))
+        {:allowed? false :status :blocked :reason :prf-host-working-tree-not-clean
          :projection projection}
 
         (not (contains? #{:pass :not-applicable}

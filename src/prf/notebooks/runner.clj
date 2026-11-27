@@ -387,6 +387,11 @@
    :fixtures (into {}
                    (map (fn [path] [path (git-blob root path)]))
                    fixture-paths)
+   :dirty-host (->> (command-output ["git" "status" "--porcelain=v1"
+                                    "--untracked-files=all"] root)
+                    str/split-lines
+                    (remove str/blank?)
+                    vec)
    :dirty-fixtures
    (->> fixture-paths
         (filter (fn [path]
@@ -615,6 +620,7 @@
                              :expected-fixtures (when fixture-applicable?
                                                   (get-in config [:prf-host :fixture-blobs]))
                              :current-fixtures (:fixtures fixture-context)
+                             :dirty-host (:dirty-host fixture-context)
                              :dirty-fixtures (:dirty-fixtures fixture-context)
                              :expected-host-revision (when fixture-applicable?
                                                        (get-in config [:prf-host :git/sha]))

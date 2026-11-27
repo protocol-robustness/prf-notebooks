@@ -8,9 +8,11 @@ the current notebook source hash, rendered output hashes, configured semantic
 markers, dependency pins, and (for PRF-hosted notebooks) fixture blob identities.
 Fixture identities are checked against `data/notebook-runtime.edn`, the managed
 host's pinned Git revision, its `HEAD:<path>` blob or tree IDs, and a clean
-working-tree status scoped to each fixture file or directory. Missing fixture
-records, changed host revisions, or dirty fixture paths deny even illustrative
-export. The render directory must be supplied explicitly
+working-tree status for the entire managed host checkout. It also checks status
+scoped to each fixture file or directory so directory tree pins are verified
+and dirty, untracked, or ignored fixture content is detected. Missing fixture
+records, changed host revisions, or any tracked/untracked nonignored host
+change deny even illustrative export. The render directory must be supplied explicitly
 so the hashes are checked against the exact rendered files:
 
 ```sh
