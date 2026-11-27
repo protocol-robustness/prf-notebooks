@@ -856,6 +856,51 @@
                     :audience-level :intermediate}}
 
   ]
+ :curated-collections
+ {:shortfall-v1
+  {:title "Shortfall research path"
+   :summary "Five bounded entry points from opening liquidity through allocation, settlement, recovery, and evidence review."
+   :entries
+   [{:id :shortfall-fundamentals
+     :title "Shortfall Fundamentals"
+     :question "What was requested, what was available, and what remains outstanding?"
+     :takeaway "The linked notebook derives opening demand, model payments, outstanding requested rights, and unrequested principal from its synthetic sequential adapter."
+     :classification "Illustrative sequential teaching model; not canonical allocation or observed settlement."
+     :statement "Opening and current figures are derived in the linked notebook; no canonical or source-authenticated statement is established."
+     :reproduction "bin/prf-notebooks run yield-shortfall-partial-withdrawal-fills --with-prf-host"
+     :members [:yield-shortfall-partial-withdrawal-fills]}
+    {:id :shortfall-allocation-fairness
+     :title "Shortfall Allocation & Fairness"
+     :question "How do allocation rules change who receives funds under scarcity?"
+     :takeaway "The repository has allocator and sequential examples, but no pinned same-input canonical comparison in this slice."
+     :classification "Comparison unavailable; linked examples have distinct scopes and must not be read as a fairness qualification."
+     :statement "Same-input canonical opening and realized comparison: unavailable; the linked examples do not form one reconciled statement."
+     :reproduction "bin/prf-notebooks run evaluate-pro-rata-allocation --with-prf-host"
+     :members [:evaluate-pro-rata-allocation :yield-shortfall-partial-withdrawal-fills]}
+    {:id :protected-shortfall-settlement
+     :title "Protected Shortfall Settlement"
+     :question "How does an allocation become a bounded, locally verified settlement?"
+     :takeaway "The retained fixture provides its request and allocation amounts in the linked validator output; the restricted refund remains separate from claimant entitlement."
+     :classification "Retained local Foundry fixture observation; not a mined public-chain receipt or externally authenticated authority."
+     :statement "See the fixture-derived statement in the linked notebook; later recovery/current position is not established."
+     :reproduction "PRF_EVM_ROOT=<reviewed-checkout> bin/prf-notebooks run composed-pro-rata-v2-settlement --with-prf-host"
+     :members [:composed-pro-rata-v2-settlement]}
+    {:id :shortfall-progression-recovery
+     :title "Shortfall Progression & Recovery"
+     :question "What changes when liquidity returns and users retry or open a new request?"
+     :takeaway "The teaching adapter derives its unique rights and reconciliation; the linked output is a model result, not a transfer record."
+     :classification "Synthetic sequential teaching model; no transfer is executed or observed."
+     :statement "Canonical recovery opening is unavailable; the linked notebook shows the model-derived current statement."
+     :reproduction "bin/prf-notebooks run partial-liquidity-recovery --with-prf-host"
+     :members [:partial-liquidity-recovery :yield-shortfall-partial-withdrawal-fills]}
+    {:id :shortfall-forensics-qualification
+     :title "Shortfall Forensics & Qualification"
+     :question "Which checks ran, which failed, and what evidence supports each claim?"
+     :takeaway "Retained Y04/Y05 expectation mismatches remain failures; the workbench render does not qualify them."
+     :classification "Local replay/report audit with unresolved host behavior; no independent review or qualification."
+     :statement "See the linked retained-fixture audit for exact Y04/Y05 failures; economic opening/current statement is not established by these checks."
+     :reproduction "bin/prf-notebooks run yield-scenarios-workbench --with-prf-host"
+     :members [:yield-scenarios-workbench :yield-shortfall-partial-withdrawal-fills]}]}}
  :archived-notebooks
  [{:id :workbench-production
    :replaced-by :workbench-v2
