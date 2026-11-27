@@ -12,7 +12,10 @@ working-tree status for the entire managed host checkout. It also checks status
 scoped to each fixture file or directory so directory tree pins are verified
 and dirty, untracked, or ignored fixture content is detected. Missing fixture
 records, changed host revisions, or any tracked/untracked nonignored host
-change deny even illustrative export. The render directory must be supplied explicitly
+change deny even illustrative export. It separately checks all source projection
+roots derived from the pinned host's `deps.edn` (`:paths`, `protocols_src`, and
+local dependency roots) with ignored-file reporting enabled, so an ignored `.clj`
+source file also blocks export. The render directory must be supplied explicitly
 so the hashes are checked against the exact rendered files:
 
 ```sh

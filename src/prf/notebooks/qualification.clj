@@ -99,7 +99,7 @@
   [artifact {:keys [source-path output-root current-source-revision expected-pins
                     source-label expected-fixtures current-fixtures
                     expected-host-revision current-host-revision fixture-applicable?
-                    dirty-fixtures dirty-host]}]
+                    dirty-fixtures dirty-host dirty-projection]}]
   (let [source (Paths/get (str source-path) (make-array String 0))
         output (Paths/get (str output-root) (make-array String 0))
         source-hash (:source/file-sha256 artifact)
@@ -161,6 +161,11 @@
                           (nil? dirty-host) (check :blocked "Managed PRF-host working-tree status is unavailable." "Host checkout cleanliness is unverified." [])
                           (seq dirty-host) (check :fail "Managed PRF-host has tracked or untracked nonignored changes." "Only a clean pinned host checkout is in scope." dirty-host)
                           :else (check :pass "Managed PRF-host has no tracked or untracked nonignored changes." "Host checkout cleanliness only." []))
+        source-projection-check (cond
+                                  (not fixture-applicable?) (check :not-applicable "Notebook does not use the managed PRF host source projection." "No PRF host source is claimed." [])
+                                  (nil? dirty-projection) (check :blocked "Managed PRF-host source projection status is unavailable." "Projected source cleanliness is unverified." [])
+                                  (seq dirty-projection) (check :fail "Managed PRF-host source projection has modified, untracked, or ignored inputs." "Only clean pinned source projection roots are in scope." dirty-projection)
+                                  :else (check :pass "Managed PRF-host source projection has no modified, untracked, or ignored inputs." "Projected source cleanliness only." []))
         fixtures-check (cond
                          (not fixture-applicable?) (check :not-applicable "Notebook does not depend on PRF-host fixtures." "No host fixture claim is made." [])
                          (nil? expected-fixtures) (check :blocked "No trusted fixture blob identities are configured." "Fixture identity is unknown." [])
@@ -176,6 +181,7 @@
      :dependency-pins pins-check
      :prf-host-revision host-check
      :prf-host-working-tree host-tree-check
+     :prf-host-source-projection source-projection-check
      :fixture-identities fixtures-check}))
 
 (defn- project-artifact
@@ -184,7 +190,7 @@
   (let [identity-checks (select-keys checks [:source-binding :rendered-integrity
                                              :semantic-markers :dependency-pins
                                              :prf-host-revision :prf-host-working-tree
-                                             :fixture-identities])
+                                             :prf-host-source-projection :fixture-identities])
         check-values (vals identity-checks)
         identity-status (cond
                           (some #(= :fail (:status %)) check-values) :fail
@@ -257,6 +263,11 @@
         (not (contains? #{:pass :not-applicable}
                         (:status (:prf-host-working-tree checks))))
         {:allowed? false :status :blocked :reason :prf-host-working-tree-not-clean
+         :projection projection}
+
+        (not (contains? #{:pass :not-applicable}
+                        (:status (:prf-host-source-projection checks))))
+        {:allowed? false :status :blocked :reason :prf-host-source-projection-not-clean
          :projection projection}
 
         (not (contains? #{:pass :not-applicable}

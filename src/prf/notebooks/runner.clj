@@ -382,7 +382,7 @@
                  [path actual])))
         (get-in config [:prf-host :fixture-blobs])))
 
-(defn fixture-git-state [^Path root fixture-paths]
+(defn fixture-git-state [^Path root fixture-paths projection-paths]
   {:revision (command-output ["git" "rev-parse" "HEAD"] root)
    :fixtures (into {}
                    (map (fn [path] [path (git-blob root path)]))
@@ -392,6 +392,15 @@
                     str/split-lines
                     (remove str/blank?)
                     vec)
+   :dirty-projection
+   (->> projection-paths
+        (filter (fn [path]
+                  (not (str/blank?
+                        (command-output ["git" "status" "--porcelain=v1"
+                                         "--untracked-files=all" "--ignored=matching"
+                                         "--" path]
+                                        root)))))
+        vec)
    :dirty-fixtures
    (->> fixture-paths
         (filter (fn [path]
@@ -407,7 +416,14 @@
     (let [root (host-path)]
       (when (Files/isDirectory root (make-array LinkOption 0))
         (try
-          (fixture-git-state root (keys (get-in config [:prf-host :fixture-blobs])))
+          (let [source-config (edn/read-string (slurp (.toFile (.resolve root "deps.edn"))))
+                projection-paths (->> (concat (:paths (host-dependency-config root source-config))
+                                             (host-local-roots root source-config))
+                                     distinct
+                                     vec)]
+            (fixture-git-state root
+                               (keys (get-in config [:prf-host :fixture-blobs]))
+                               projection-paths))
           (catch Exception _ nil))))))
 
 (defn source-revision [^Path root]
@@ -621,6 +637,7 @@
                                                   (get-in config [:prf-host :fixture-blobs]))
                              :current-fixtures (:fixtures fixture-context)
                              :dirty-host (:dirty-host fixture-context)
+                             :dirty-projection (:dirty-projection fixture-context)
                              :dirty-fixtures (:dirty-fixtures fixture-context)
                              :expected-host-revision (when fixture-applicable?
                                                        (get-in config [:prf-host :git/sha]))

@@ -94,6 +94,7 @@
                    :fixture-applicable? true
                    :expected-fixtures fixture-blobs :current-fixtures fixture-blobs
                    :dirty-host []
+                   :dirty-projection []
                    :dirty-fixtures []
                    :expected-host-revision "host-sha" :current-host-revision "host-sha"}
           artifact {:notebook/id :yield-shortfall-partial-withdrawal-fills
@@ -154,6 +155,7 @@
                       :expected-fixtures fixtures
                       :current-fixtures fixtures
                       :dirty-host []
+                      :dirty-projection []
                       :dirty-fixtures []
                       :expected-host-revision "host-revision"
                       :current-host-revision "host-revision"}
@@ -196,7 +198,15 @@
     (is (= :prf-host-revision-unverified (:reason missing-host)))
     (is (false? (:allowed? dirty-implementation)))
     (is (= :fail (get-in dirty-implementation
-                         [:projection :evidence/checks :prf-host-working-tree :status])))))
+                         [:projection :evidence/checks :prf-host-working-tree :status])))
+    (let [ignored-source (qualification/export-decision
+                          (merge export-args
+                                 {:artifact (assoc base-artifact :fixture/identities fixtures)
+                                  :context (assoc base-context :dirty-projection
+                                                  ["!! src/resolver_sim/ignored_source.clj"])}))]
+      (is (false? (:allowed? ignored-source)))
+      (is (= :fail (get-in ignored-source
+                           [:projection :evidence/checks :prf-host-source-projection :status]))))))
 
 (defn- git! [^Path root & args]
   (let [{:keys [exit out err]} (apply shell/sh (concat ["git"] args [:dir (str root)]))]
@@ -208,31 +218,43 @@
   (let [root (temp-dir)
         tracked-file (.resolve root "data/notebooks.edn")
         fixture-file (.resolve root "data/fixtures/golden/fixture.edn")
-        implementation-file (.resolve root "src/resolver_sim/host_impl.clj")]
+        implementation-file (.resolve root "src/resolver_sim/host_impl.clj")
+        ignored-source-file (.resolve root "src/resolver_sim/ignored_source.clj")
+        gitignore (.resolve root ".gitignore")]
     (Files/createDirectories (.getParent tracked-file) (make-array FileAttribute 0))
     (Files/createDirectories (.getParent fixture-file) (make-array FileAttribute 0))
     (Files/createDirectories (.getParent implementation-file) (make-array FileAttribute 0))
+    (spit (.toFile gitignore) "src/resolver_sim/ignored_source.clj\n")
     (spit (.toFile tracked-file) "{}\n")
     (spit (.toFile fixture-file) "{:fixture 1}\n")
     (spit (.toFile implementation-file) "(ns resolver-sim.host-impl)\n")
     (git! root "init")
     (git! root "config" "user.email" "fixture@example.invalid")
     (git! root "config" "user.name" "Fixture Test")
-    (git! root "add" "data/notebooks.edn" "data/fixtures/golden" "src/resolver_sim/host_impl.clj")
+    (git! root "add" ".gitignore" "data/notebooks.edn" "data/fixtures/golden" "src/resolver_sim/host_impl.clj")
     (git! root "commit" "-m" "fixture baseline")
     (let [paths ["data/notebooks.edn" "data/fixtures/golden"]
-          clean-state (runner/fixture-git-state root paths)]
+          clean-state (runner/fixture-git-state root paths ["src"])]
       (is (= #{} (set (:dirty-fixtures clean-state))))
       (is (= [] (:dirty-host clean-state)))
       (is (= 2 (count (:fixtures clean-state))))
       (is (string? (get-in clean-state [:fixtures "data/fixtures/golden"])))
       (spit (.toFile implementation-file) "(ns resolver-sim.host-impl)\n(def changed true)\n")
-      (let [dirty-host-state (runner/fixture-git-state root paths)]
+      (let [dirty-host-state (runner/fixture-git-state root paths ["src"])]
         (is (some #(str/includes? % "src/resolver_sim/host_impl.clj")
                   (:dirty-host dirty-host-state)))
+        (is (contains? (set (:dirty-projection dirty-host-state)) "src"))
         (is (= [] (:dirty-fixtures dirty-host-state))))
       (spit (.toFile implementation-file) "(ns resolver-sim.host-impl)\n")
+      (spit (.toFile ignored-source-file) "(ns resolver-sim.ignored-source)\n")
+      (let [ignored-state (runner/fixture-git-state root paths ["src"])]
+        (is (= [] (:dirty-host ignored-state)))
+        ;; Git's --ignored=matching reports the enclosing projected directory
+        ;; when it contains the ignored source file.
+        (is (contains? (set (:dirty-projection ignored-state)) "src"))
+        (is (= [] (:dirty-fixtures ignored-state))))
+      (Files/delete ignored-source-file)
       (spit (.toFile fixture-file) "{:fixture 2}\n")
-      (let [dirty-state (runner/fixture-git-state root paths)]
+      (let [dirty-state (runner/fixture-git-state root paths ["src"])]
         (is (contains? (set (:dirty-fixtures dirty-state)) "data/fixtures/golden"))
         (is (= (:fixtures clean-state) (:fixtures dirty-state)))))))
