@@ -4,6 +4,37 @@
  :source/status :extracted-source-candidate
  :release/status :not-qualified
  :registry/published? false
+ :runtime/candidate
+ {:framework/revision "d9566159940e834096829bd0790d4da176378469"
+  :framework/classpath-alias :cli
+  :framework/classpath-path-alias :paths/protocols-runtime
+  :packages {:canonical "5e2b520feca812b049ba397b7b3681963c66a48c"
+             :allocation "cf38de1ea4ef03654ee3de8bead56c32ef078b10"
+             :sew-prf-runtime "416267186f5906cc877c9b5406fd95409aa51589"
+             :sew-runner "9f4abc881ff2bab86f4bc80152368a9c60b94271"
+             :sew-runtime-component-revision "a395e3f4849b07436b3e8dbd2ee68298383f2f6c"
+             :sew-runner-prf-core-dependency "eb5999c47cf675778093c74ac1cc362bd25ba5fe"}
+  :namespace-import-inventory
+  {:textual-resolver-sim-symbols 140 :framework-declarations 118
+   :sew-declarations 19 :unresolved-symbols 3
+   :framework-sew-overlap 0
+   :verification :static-text-scan-only}
+  :qualification/status :not-qualified
+  :dependency-graph
+  {:framework-alias-projection :implemented
+   :framework-alias-paths [:paths/protocols-runtime]
+   :framework-alias-extra-dependencies [:org.protocol-robustness/prf-sew-prf-runtime
+                                        :org.protocol-robustness/prf-sew-runner]
+   :runner-framework-dependency-revision "eb5999c47cf675778093c74ac1cc362bd25ba5fe"
+   :runner-framework-dependency-is-current-framework-ancestor? true
+   :runtime-aggregator-current-candidate? true
+   :runtime-aggregator-revision "416267186f5906cc877c9b5406fd95409aa51589"
+   :runtime-component-revision "a395e3f4849b07436b3e8dbd2ee68298383f2f6c"
+   :runtime-component-has-prf-core-git-dependency? false
+   :transitive-core-pin-reconciliation :resolved
+   :duplicate-imported-namespace-count 0
+   :duplicate-runtime-namespace-qualification :pending}
+  :note "The notebook runner projects the framework :cli alias with Sew runtime aggregator 41626718 and runner 9f4abc88. The runner pins core eb5999c4, an ancestor of integration 9f55b5ee; the aggregator depends on Sew protocol model a395e3f4, whose deps.edn does not declare a separate prf-core Git pin. Static source identity inspection found no overlap among textual resolver-sim notebook symbols, with three symbols unresolved by the textual scan. RELEASE remains not-qualified pending exact tools.deps closure resolution and notebook evaluation; previous qualification records apply only to earlier source pins."}
  :qualification
  {:standalone-evaluation :sample-qualified
   :namespace-import-smoke :passed-with-pinned-prf-host

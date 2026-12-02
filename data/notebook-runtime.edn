@@ -2,11 +2,12 @@
  :prf-host
  {:git/url
   "https://github.com/protocol-robustness/protocol-robustness-framework.git",
-  :git/sha "0c0134c4b34f121c8b2201657270198425f89f28",
+  :git/sha "d9566159940e834096829bd0790d4da176378469",
+  :classpath-alias :cli,
   :fixture-blobs
-  {"data/notebooks.edn" "90f243007ccc803a4e4cd965e7d6dd3ed80b16c9"
-   "data/fixtures/traces" "e550acdeb979f5d3ff6005a98919f9de5469b6cd"
-   "data/fixtures/golden" "9445d7b4a01be4037472e5fa073260eaf91d341f"
+  {"data/notebooks.edn" "ab12244a1267bb508d9526c09156f2ec86f59dcb"
+   "data/fixtures/traces" "22c4a3b96a1ce49ebeda179dd89d86c37b8508d3"
+   "data/fixtures/golden" "502d39944c2df2ad90e9984a7e31a41576a7944f"
    "data/fixtures/suites" "560de15cfb10af9b682d86bacfab94a2e81f23f1"}},
  :packages
  {:canonical
@@ -16,7 +17,7 @@
   :allocation
   {:git/url
    "https://github.com/protocol-robustness/prf-pro-rata-allocation.git",
-   :git/sha "48e0b362748cd39d09994a8aa1496c668199aa74",
+   :git/sha "cf38de1ea4ef03654ee3de8bead56c32ef078b10",
    :deps/root "clj"}},
  :qualification-roots
  {:portable-canonical-package

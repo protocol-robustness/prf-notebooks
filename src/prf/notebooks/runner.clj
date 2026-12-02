@@ -146,6 +146,8 @@
     (when-not (every? #{:standalone :package-dependent :prf-hosted}
                       (vals (:notebooks config)))
       (fail! "Every runnable notebook must have a supported dependency classification."))
+    (when-not (keyword? (get-in config [:prf-host :classpath-alias]))
+      (fail! "PRF runtime lock must name a framework classpath alias."))
     (when-let [missing (seq (registry-source-errors repo-root registry))]
       (fail! (str "Notebook registry paths are missing: " (pr-str missing))))
     (when-not (= expected actual)
@@ -180,11 +182,53 @@
        distinct
        vec))
 
+(defn- expand-path-entries [source-config key entries]
+  (letfn [(expand [value seen]
+            (mapcat (fn [entry]
+                      (cond
+                        (string? entry) [entry]
+                        (keyword? entry)
+                        (do
+                          (when (contains? seen entry)
+                            (throw (ex-info "Cycle in PRF runtime path aliases"
+                                            {:alias entry})))
+                          ;; tools.deps path-data aliases are entries in
+                          ;; :aliases, distinct from executable alias maps.
+                          (let [nested (get-in source-config [:aliases entry])]
+                            (when-not (vector? nested)
+                              (throw (ex-info "PRF runtime path alias is missing or malformed"
+                                              {:alias entry})))
+                            (expand nested (conj seen entry))))
+                        :else
+                        (throw (ex-info "PRF runtime path alias contains a non-path entry"
+                                        {:alias key :entry entry}))))
+                    value))]
+    (when-not (and (keyword? key) (vector? entries))
+      (throw (ex-info "PRF runtime classpath alias paths are missing or malformed"
+                      {:alias key})))
+    (vec (expand entries #{key}))))
+
 (defn host-dependency-config [^Path host-root source-config]
-  (let [paths (->> (concat (:paths source-config) ["protocols_src"])
+  (let [runtime-alias-key (get-in config [:prf-host :classpath-alias])
+        runtime-alias (get-in source-config [:aliases runtime-alias-key])
+        _ (when-not (and (keyword? runtime-alias-key)
+                         (map? runtime-alias)
+                         (map? (:extra-deps runtime-alias)))
+            (throw (ex-info "PRF runtime classpath alias is missing or malformed"
+                            {:alias runtime-alias-key})))
+        alias-paths (expand-path-entries source-config runtime-alias-key
+                                         (:extra-paths runtime-alias))
+        paths (->> (concat (:paths source-config) alias-paths)
                    (remove #{"."})
                    distinct
-                   vec)
+                   (mapv (fn [path]
+                           (let [candidate (.normalize (.resolve host-root
+                                                                  (Paths/get path (make-array String 0))))]
+                             (when-not (.startsWith candidate host-root)
+                               (throw (ex-info "PRF runtime path escapes its pinned checkout"
+                                               {:alias runtime-alias-key :path path})))
+                             (str (.relativize host-root candidate))))))
+        source-deps (merge (:deps source-config) (:extra-deps runtime-alias))
         deps (into {}
                    (map (fn [[coordinate dependency]]
                           [coordinate
@@ -194,7 +238,7 @@
                                           absolute (if (.isAbsolute path) path (.resolve host-root path))]
                                       (str (.relativize host-root (.normalize absolute)))))
                              dependency)]))
-                   (:deps source-config))]
+                   source-deps)]
     (cond-> {:paths paths :deps deps}
       (:mvn/repos source-config) (assoc :mvn/repos (:mvn/repos source-config)))))
 
@@ -205,11 +249,15 @@
                                (when-not (Files/isDirectory dir (make-array LinkOption 0))
                                  (throw (ex-info "Pinned PRF source directory is missing"
                                                  {:directory (str dir)})))
-                               (filter #(.isFile ^java.io.File %)
-                                       (file-seq (.toFile dir))))))
-                   (map (fn [^java.io.File file]
-                          [(str/replace (str (.relativize root (.toPath file))) "\\" "/")
-                           (sha256-file (.toPath file))]))
+                               (with-open [paths (Files/walk dir
+                                                            (make-array java.nio.file.FileVisitOption 0))]
+                                 (->> (iterator-seq (.iterator paths))
+                                      (filter #(Files/isRegularFile
+                                                ^Path % (into-array LinkOption [LinkOption/NOFOLLOW_LINKS])))
+                                      (map #(vector (str/replace
+                                                     (str (.relativize root ^Path %)) "\\" "/")
+                                                    (sha256-file %)))
+                                      doall)))))
                    (remove (fn [[relative-path _]]
                              (= relative-path "src/notebooks/serve.clj")))
                    (sort-by first)
@@ -218,28 +266,52 @@
     (apply str (map #(format "%02x" (bit-and 0xff %))
                     (.digest digest (.getBytes (pr-str files) "UTF-8"))))))
 
-(defn- copy-host-source! [^Path host-root ^Path runtime-root relative-dir]
-  (let [source (.resolve host-root relative-dir)
-        target (.resolve runtime-root relative-dir)]
+(defn- copy-host-source! [^Path host-root ^Path runtime-root relative-dir projected-roots]
+  (let [host-root (.toRealPath host-root (make-array LinkOption 0))
+        runtime-root (.toAbsolutePath runtime-root)
+        source (.resolve host-root relative-dir)
+        target (.resolve runtime-root relative-dir)
+        projected-roots (mapv #(.toRealPath (.resolve host-root %)
+                                            (make-array LinkOption 0))
+                              projected-roots)]
     (when-not (Files/isDirectory source (make-array LinkOption 0))
       (throw (ex-info "Pinned PRF source directory is missing" {:directory (str source)})))
-    (doseq [^java.io.File file (file-seq (.toFile source))]
-      (let [source-path (.toPath file)
-            relative (.relativize source source-path)
+    (with-open [source-paths (Files/walk source
+                                         (make-array java.nio.file.FileVisitOption 0))]
+      (doseq [^Path source-path (iterator-seq (.iterator source-paths))]
+        (let [relative (.relativize source source-path)
             target-path (.resolve target relative)
             projected-path (str/replace (str (.relativize runtime-root target-path)) "\\" "/")]
-        (when (Files/isSymbolicLink source-path)
-          (throw (ex-info "Symlinks are not allowed in the PRF source projection"
-                          {:source (str source-path)})))
         (when-not (= projected-path "src/notebooks/serve.clj")
-          (if (.isDirectory file)
-            (Files/createDirectories target-path
-                                     (make-array java.nio.file.attribute.FileAttribute 0))
+          (cond
+            (Files/isSymbolicLink source-path)
+            (let [resolved-target (.toRealPath source-path (make-array LinkOption 0))]
+              (when-not (.startsWith resolved-target host-root)
+                (throw (ex-info "Pinned PRF source symlink escapes its checkout"
+                                {:source (str source-path)
+                                 :target (str resolved-target)})))
+              (when-not (some #(.startsWith resolved-target %) projected-roots)
+                (throw (ex-info "Pinned PRF source symlink target is outside the selected source closure"
+                                {:source (str source-path)
+                                 :target (str resolved-target)})))
+              nil)
+
+            (Files/isDirectory source-path (make-array LinkOption 0))
+            (when-not (Files/isDirectory target-path (make-array LinkOption 0))
+              (Files/createDirectories target-path
+                                       (make-array java.nio.file.attribute.FileAttribute 0)))
+
+            (Files/isRegularFile source-path (make-array LinkOption 0))
             (do
               (Files/createDirectories (.getParent target-path)
                                        (make-array java.nio.file.attribute.FileAttribute 0))
+              (Files/deleteIfExists target-path)
               (Files/copy source-path target-path
-                          (into-array CopyOption [StandardCopyOption/REPLACE_EXISTING])))))))))
+                          (into-array CopyOption [StandardCopyOption/REPLACE_EXISTING])))
+
+            :else
+            (throw (ex-info "Pinned PRF source contains an unsupported filesystem entry"
+                            {:source (str source-path)})))))))))
 
 (defn materialize-host-dependency! []
   (let [host-root (host-path)
@@ -248,7 +320,7 @@
         runtime-config (host-dependency-config host-root source-config)
         runtime-root (host-deps-path)
         source-paths (vec (distinct (concat (:paths runtime-config)
-                                            (host-local-roots host-root source-config))))
+                                            (host-local-roots host-root runtime-config))))
         expected-fingerprint (managed-source-fingerprint host-root source-paths)
         fingerprint-file (.resolve runtime-root ".source-fingerprint")]
     (Files/createDirectories runtime-root
@@ -264,7 +336,7 @@
           (fail! (str "Managed PRF source projection is stale or modified at " runtime-root))))
       (do
         (doseq [source-path source-paths]
-          (copy-host-source! host-root runtime-root source-path))
+          (copy-host-source! host-root runtime-root source-path source-paths))
         (let [actual (managed-source-fingerprint runtime-root source-paths)]
           (when-not (= expected-fingerprint actual)
             (fail! (str "Managed PRF source projection failed its source fingerprint check at "

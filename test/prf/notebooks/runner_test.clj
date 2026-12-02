@@ -84,6 +84,9 @@
 (deftest host-classpath-excludes-repository-root-and-resolves-local-roots
   (let [host-root (Paths/get "/managed/prf-host/fixture" (make-array String 0))
         source-config {:paths ["." "src" "pro_rata_contract_src" "resources"]
+                       :aliases {:cli {:extra-paths [:paths/protocols-runtime]
+                                       :extra-deps {}}
+                                 :paths/protocols-runtime ["protocols_src"]}
                        :deps {'prf/accounting-reductions
                               {:local/root "packages/accounting-reductions/clj"}}}
         runtime-config (runner/host-dependency-config host-root source-config)]
@@ -91,6 +94,43 @@
            (:paths runtime-config)))
     (is (= "packages/accounting-reductions/clj"
            (get-in runtime-config [:deps 'prf/accounting-reductions :local/root])))))
+
+(deftest pinned-source-projection-preserves-only-internal-symlinks
+  (let [host-root (temp-dir)
+        runtime-root (temp-dir)
+        _ (write-source! host-root
+                         "yield_runtime_src/resolver_sim/yield/model.clj"
+                         "(ns resolver-sim.yield.model)\n")
+        _ (Files/createDirectories (.resolve host-root "src/resolver_sim")
+                                   (make-array FileAttribute 0))
+        link (.resolve host-root "src/resolver_sim/yield")
+        projected-link (.resolve runtime-root "src/resolver_sim/yield")
+        copier (deref (ns-resolve 'prf.notebooks.runner 'copy-host-source!))]
+    (Files/createSymbolicLink link
+                              (Paths/get "../../yield_runtime_src/resolver_sim/yield"
+                                         (make-array String 0))
+                              (make-array FileAttribute 0))
+    (copier host-root runtime-root "src" ["src" "yield_runtime_src"])
+    (copier host-root runtime-root "yield_runtime_src" ["src" "yield_runtime_src"])
+    (is (not (Files/exists projected-link (make-array java.nio.file.LinkOption 0))))
+    (is (= "(ns resolver-sim.yield.model)\n"
+           (slurp (.toFile (.resolve runtime-root
+                                    "yield_runtime_src/resolver_sim/yield/model.clj")))))))
+
+(deftest pinned-source-projection-rejects-external-symlinks
+  (let [host-root (temp-dir)
+        runtime-root (temp-dir)
+        outside-root (temp-dir)
+        source (write-source! outside-root "outside.clj" "(ns outside)\n")
+        src-root (.resolve host-root "src")
+        copier (deref (ns-resolve 'prf.notebooks.runner 'copy-host-source!))]
+    (Files/createDirectories src-root (make-array FileAttribute 0))
+    (Files/createSymbolicLink (.resolve src-root "outside.clj")
+                              source
+                              (make-array FileAttribute 0))
+    (is (thrown-with-msg? clojure.lang.ExceptionInfo
+                          #"symlink escapes"
+                          (copier host-root runtime-root "src" ["src"])))))
 
 (deftest missing-registry-paths-are-reported
   (let [registry {:notebooks [{:id :missing :path "notebooks/absent.clj"}]}]

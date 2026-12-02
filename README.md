@@ -77,7 +77,7 @@ Before proposing source changes, validate the registry and runner:
     bin/prf-notebooks list
     PRF_NOTEBOOKS_REPO="$PWD" clojure -Srepro -M:test
 
-Sources are cached under ~/.cache/prf-notebooks, or under PRF_NOTEBOOKS_CACHE. The runner only creates and checks out directories inside this managed cache. It does not change an existing PRF checkout. Its PRF Git alias and checkout URL/revision are cross-checked against data/notebook-runtime.edn before setup or evaluation.
+Sources are cached under ~/.cache/prf-notebooks, or under PRF_NOTEBOOKS_CACHE. The runner only creates and checks out directories inside this managed cache. It does not change an existing PRF checkout. The framework URL, immutable revision, and runtime classpath alias are locked in data/notebook-runtime.edn and checked against deps.edn before setup or evaluation. The runner projects the selected alias's source paths and pinned external packages from that exact framework checkout into its managed runtime source, keeping the dependency graph immutable.
 
 The runner passes the managed PRF root as the JVM user.dir for hosted notebooks. Relative reads of PRF-owned data/, etc/, results/, and scenarios/ therefore resolve against that explicit root regardless of the caller's directory. Qualification records include the actual source revision, fixture tree identities, normalized resolved classpath, output marker checks, and output hashes.
 
