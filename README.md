@@ -83,13 +83,14 @@ The runner passes the managed PRF root as the JVM user.dir for hosted notebooks.
 
 The composed EVM settlement notebook reads an external checkout only when
 `PRF_EVM_ROOT` is explicitly set. It does not search neighboring directories.
-For example, set `PRF_EVM_ROOT` to the reviewed `prf-evm` checkout before
-running `bin/prf-notebooks run composed-pro-rata-v2-settlement --with-prf-host`.
-The repository currently pins the PRF host and the portable canonical and
-allocation packages in `data/notebook-runtime.edn`; it does not yet record an
-immutable `prf-evm` superproject revision. That external fixture therefore
-remains outside the reproducible managed dependency set until its source pin
-is recorded.
+The runtime pins the `prf-evm` superproject to `6cf687d76aa3df87a7f8d092a09686cc3591c311`,
+the qualified implementation and test source to `0dad4c2790a60ecca9a41c5d518f99522eab94ce`,
+and the retained evidence files to `008f38150a0d0cc709ac55fbbc6861a76ccaa430`.
+The runner checks the configured checkout origin and revision, passes the trusted
+source and evidence pins to the notebook, and records them in the evaluation
+qualification. The notebook checks the manifest pins before running the
+read-only validator. Set `PRF_EVM_ROOT` to a checkout at the pinned superproject
+revision, then run `bin/prf-notebooks run composed-pro-rata-v2-settlement --with-prf-host`.
 
 portable-canonical-package imports the pinned prf-canonical package directly. The runner checks for duplicate prf.canonical source namespaces on the resolved classpath. The example uses its own domain tag and does not change any PRF canonical identities.
 

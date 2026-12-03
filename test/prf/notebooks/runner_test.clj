@@ -92,6 +92,31 @@
     (is (= "packages/accounting-reductions/clj"
            (get-in runtime-config [:deps 'prf/accounting-reductions :local/root])))))
 
+(deftest host-projection-allows-internal-symlinks-and-rejects-escaping-links
+  (let [host-root (temp-dir)
+        runtime-root (temp-dir)
+        source (.resolve host-root "src")
+        linked-source (.resolve source "resolver_sim/yield")]
+    (write-source! host-root "yield_runtime_src/resolver_sim/yield/core.clj"
+                   "(ns resolver-sim.yield.core)\n")
+    (Files/createDirectories (.getParent linked-source) (make-array FileAttribute 0))
+    (Files/createSymbolicLink linked-source
+                              (Paths/get "../../yield_runtime_src/resolver_sim/yield"
+                                         (make-array String 0))
+                              (make-array FileAttribute 0))
+    (#'runner/copy-host-source! host-root runtime-root "src")
+    (is (Files/isRegularFile (.resolve runtime-root
+                                      "src/resolver_sim/yield/core.clj")
+                             (make-array java.nio.file.LinkOption 0)))
+    (let [outside-root (temp-dir)
+          outside-source (write-source! outside-root "escape.clj" "(ns escape)\n")
+          escaping-root (temp-dir)
+          escaping-link (.resolve escaping-root "src/escape")]
+      (Files/createDirectories (.getParent escaping-link) (make-array FileAttribute 0))
+      (Files/createSymbolicLink escaping-link outside-source (make-array FileAttribute 0))
+      (is (thrown? Exception
+                   (#'runner/copy-host-source! escaping-root (temp-dir) "src"))))))
+
 (deftest missing-registry-paths-are-reported
   (let [registry {:notebooks [{:id :missing :path "notebooks/absent.clj"}]}]
     (is (= [{:notebook/id :missing :notebook/path "notebooks/absent.clj"}]

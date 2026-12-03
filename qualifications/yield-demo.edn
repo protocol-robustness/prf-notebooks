@@ -7,25 +7,26 @@
   :markers-found? true,
   :canonical/example-root nil,
   :sha256
-  {"index.html"
-   "66182d68978562190e6b2ca37e2679a93984e0c0eeb63787623df0313dfbafe1",
-   "index.edn"
-   "22e3f13d6f5823a96090ff0f73dc26f9b596ddd96c506b28eac3a77d75ac4ced"}},
+  {"index.edn"
+   "50c52d769a15d54582b327bb40789ad54960f802d1121436fed107fed0c87254",
+   "index.html"
+   "88290c1d0cee9d4a3f9551e2f632a7f6799ece78fed76ff6d15a4ac5d0f4befa"}},
  :resource/root
- "managed:prf-host/0c0134c4b34f121c8b2201657270198425f89f28",
+ "managed:prf-host/12239ad7198dbcb9bcada8e31a0abf29f03f296a",
  :source/tree-sha256
- "acae24e750c14ec127d6bcb5c55f36cceb5b58866e53eba369780be58cb2789d",
+ "91303cfb863666978432c1a9c5d05e1a1104f979e8bb8fb01b7f127f57fbbe50",
  :fixture/identities
- {"data/notebooks.edn" "90f243007ccc803a4e4cd965e7d6dd3ed80b16c9",
-  "data/fixtures/traces" "e550acdeb979f5d3ff6005a98919f9de5469b6cd",
-  "data/fixtures/golden" "9445d7b4a01be4037472e5fa073260eaf91d341f",
+ {"data/notebooks.edn" "ab12244a1267bb508d9526c09156f2ec86f59dcb",
+  "data/fixtures/traces" "22c4a3b96a1ce49ebeda179dd89d86c37b8508d3",
+  "data/fixtures/golden" "502d39944c2df2ad90e9984a7e31a41576a7944f",
   "data/fixtures/suites" "560de15cfb10af9b682d86bacfab94a2e81f23f1"},
  :source/file-sha256
  "40a9bdcfd420090ea72026e91a3fafd189c7d998baad608325cda49432ec17cf",
  :dependency/classpath
  ["repo:"
   "repo:src"
-  "repo:pro_rata_contract_src"
+  "repo:yield_runtime_src"
+  "repo:pro-rata/contract-source"
   "repo:resources"
   "maven:buddy/buddy-core/1.12.0-430/buddy-core-1.12.0-430.jar"
   "maven:com/github/seancorfield/next.jdbc/1.3.939/next.jdbc-1.3.939.jar"
@@ -42,20 +43,20 @@
   "maven:org/postgresql/postgresql/42.7.2/postgresql-42.7.2.jar"
   "maven:org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar"
   "maven:org/slf4j/slf4j-simple/1.7.36/slf4j-simple-1.7.36.jar"
-  "managed:prf-host/0c0134c4b34f121c8b2201657270198425f89f28/packages/accounting-reductions/clj/src"
-  "gitlibs:prf/canonical/5e2b520feca812b049ba397b7b3681963c66a48c/clj/src"
+  "managed:prf-host/12239ad7198dbcb9bcada8e31a0abf29f03f296a/packages/accounting-reductions/clj/src"
+  "/tmp/pro216-gitlibs/libs/prf/canonical/5e2b520feca812b049ba397b7b3681963c66a48c/clj/src"
   "repo:"
   "repo:src"
-  "gitlibs:prf/pro-rata-allocation/48e0b362748cd39d09994a8aa1496c668199aa74/clj/src"
-  "managed:prf-host-runtime/v2/0c0134c4b34f121c8b2201657270198425f89f28/src"
-  "managed:prf-host-runtime/v2/0c0134c4b34f121c8b2201657270198425f89f28/pro_rata_contract_src"
-  "managed:prf-host-runtime/v2/0c0134c4b34f121c8b2201657270198425f89f28/resources"
-  "managed:prf-host-runtime/v2/0c0134c4b34f121c8b2201657270198425f89f28/protocols_src"
+  "/tmp/pro216-gitlibs/libs/prf/pro-rata-allocation/cf38de1ea4ef03654ee3de8bead56c32ef078b10/clj/src"
+  "managed:prf-host-runtime/v2/12239ad7198dbcb9bcada8e31a0abf29f03f296a/src"
+  "managed:prf-host-runtime/v2/12239ad7198dbcb9bcada8e31a0abf29f03f296a/yield_runtime_src"
+  "managed:prf-host-runtime/v2/12239ad7198dbcb9bcada8e31a0abf29f03f296a/pro-rata/contract-source"
+  "managed:prf-host-runtime/v2/12239ad7198dbcb9bcada8e31a0abf29f03f296a/resources"
+  "managed:prf-host-runtime/v2/12239ad7198dbcb9bcada8e31a0abf29f03f296a/protocols_src"
   "maven:scicloj/tablecloth/7.029.2/tablecloth-7.029.2.jar"
   "maven:cheshire/cheshire/5.13.0/cheshire-5.13.0.jar"
   "maven:commons-codec/commons-codec/1.17.1/commons-codec-1.17.1.jar"
   "maven:org/bouncycastle/bcpkix-jdk18on/1.78.1/bcpkix-jdk18on-1.78.1.jar"
-  "maven:org/bouncycastle/bcprov-jdk18on/1.78.1/bcprov-jdk18on-1.78.1.jar"
   "maven:camel-snake-kebab/camel-snake-kebab/0.4.3/camel-snake-kebab-0.4.3.jar"
   "maven:org/clojure/java.data/1.2.107/java.data-1.2.107.jar"
   "maven:babashka/fs/0.5.27/fs-0.5.27.jar"
@@ -90,6 +91,7 @@
   "maven:org/clojure/spec.alpha/0.5.238/spec.alpha-0.5.238.jar"
   "maven:org/clojure/tools.analyzer.jvm/1.3.3/tools.analyzer.jvm-1.3.3.jar"
   "maven:org/checkerframework/checker-qual/3.42.0/checker-qual-3.42.0.jar"
+  "maven:org/bouncycastle/bcprov-jdk18on/1.86/bcprov-jdk18on-1.86.jar"
   "maven:cnuernber/dtype-next/10.111/dtype-next-10.111.jar"
   "maven:com/cnuernber/charred/1.034/charred-1.034.jar"
   "maven:com/cnuernber/ham-fisted/2.017/ham-fisted-2.017.jar"
@@ -146,20 +148,21 @@
   "maven:org/nibor/autolink/autolink/0.11.0/autolink-0.11.0.jar"
   "maven:org/clojure/core.cache/1.1.234/core.cache-1.1.234.jar"
   "maven:org/clojure/data.priority-map/1.2.0/data.priority-map-1.2.0.jar"],
- :source/revision nil,
+ :source/revision "41d461b948298e59f2a68ab81d92be4a4207505b",
  :evaluation/semantic {:expected-markers [], :markers-found? true},
  :resource/root-source-revision
- "0c0134c4b34f121c8b2201657270198425f89f28",
+ "12239ad7198dbcb9bcada8e31a0abf29f03f296a",
  :namespace-check nil,
  :notebook/class :prf-hosted,
- :prf-host/revision "0c0134c4b34f121c8b2201657270198425f89f28",
+ :prf-host/revision "12239ad7198dbcb9bcada8e31a0abf29f03f296a",
  :evaluation/rendered-output-sha256
- {"index.html"
-  "66182d68978562190e6b2ca37e2679a93984e0c0eeb63787623df0313dfbafe1",
-  "index.edn"
-  "22e3f13d6f5823a96090ff0f73dc26f9b596ddd96c506b28eac3a77d75ac4ced"},
+ {"index.edn"
+  "50c52d769a15d54582b327bb40789ad54960f802d1121436fed107fed0c87254",
+  "index.html"
+  "88290c1d0cee9d4a3f9551e2f632a7f6799ece78fed76ff6d15a4ac5d0f4befa"},
  :notebook/id :yield-demo,
  :notebook/path "notebooks/yield_demo.clj",
+ :external/source-pins nil,
  :dependency/source-pins
- {:prf-host "0c0134c4b34f121c8b2201657270198425f89f28"},
+ {:prf-host "12239ad7198dbcb9bcada8e31a0abf29f03f296a"},
  :evaluation/status :passed}

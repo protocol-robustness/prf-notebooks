@@ -5,6 +5,7 @@
   (:require [clojure.data.json :as json]
             [clojure.java.io :as io]
             [clojure.java.shell :as shell]
+            [clojure.string :as str]
             [nextjournal.clerk :as clerk])
   (:import [java.nio.file Path Paths]))
 
@@ -35,12 +36,30 @@
                    .toAbsolutePath .normalize)]
       (when-not (.isFile (.toFile (.resolve root "scripts/verify-composed-pro-rata-v2.py")))
         (throw (ex-info "Configured PRF_EVM_ROOT has no composed-fixture validator" {})))
+      (let [{:keys [exit out err]} (shell/sh "git" "rev-parse" "HEAD" :dir (.toFile root))
+            actual (str/trim out)]
+        (when-not (and (zero? exit) (= (System/getenv "PRF_EVM_PIN") actual))
+          (throw (ex-info "Configured PRF_EVM_ROOT does not match the trusted runtime pin"
+                          {:expected (System/getenv "PRF_EVM_PIN") :actual actual :stderr err}))))
+      (let [{:keys [exit out err]}
+            (shell/sh "git" "status" "--porcelain=v1" "--untracked-files=all"
+                      "--ignored=matching" "--" "scripts/verify-composed-pro-rata-v2.py"
+                      "evidence/composed-pro-rata-v2-settlement" :dir (.toFile root))]
+        (when-not (and (zero? exit) (str/blank? out))
+          (throw (ex-info "Configured PRF_EVM_ROOT has a modified validator or evidence packet"
+                          {:status out :stderr err}))))
       root)
     (throw (ex-info "Set PRF_EVM_ROOT explicitly to opt in to the prf-evm checkout containing the retained fixture" {}))))
 
 (def evidence-dir (.resolve ^Path evm-root "evidence/composed-pro-rata-v2-settlement"))
 (def manifest (with-open [r (io/reader (.toFile (.resolve evidence-dir "manifest.json")))]
                 (json/read r :key-fn keyword)))
+(when-not (= (System/getenv "PRF_EVM_SOURCE_PIN")
+             (get-in manifest [:source :baseGitCommit]))
+  (throw (ex-info "Retained qualification source revision differs from the trusted runtime pin" {})))
+(when-not (= (System/getenv "PRF_EVM_EVIDENCE_PIN")
+             (get-in manifest [:evidencePacket :filesGitCommit]))
+  (throw (ex-info "Retained evidence packet revision differs from the trusted runtime pin" {})))
 (def validation-run
   (let [script (.toString (.resolve ^Path evm-root "scripts/verify-composed-pro-rata-v2.py"))
         {:keys [exit out err]} (shell/sh "python3" script :dir (.toFile evm-root))]

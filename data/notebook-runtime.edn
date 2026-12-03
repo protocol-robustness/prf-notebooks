@@ -2,11 +2,11 @@
  :prf-host
  {:git/url
   "https://github.com/protocol-robustness/protocol-robustness-framework.git",
-  :git/sha "0c0134c4b34f121c8b2201657270198425f89f28",
+  :git/sha "12239ad7198dbcb9bcada8e31a0abf29f03f296a",
   :fixture-blobs
-  {"data/notebooks.edn" "90f243007ccc803a4e4cd965e7d6dd3ed80b16c9"
-   "data/fixtures/traces" "e550acdeb979f5d3ff6005a98919f9de5469b6cd"
-   "data/fixtures/golden" "9445d7b4a01be4037472e5fa073260eaf91d341f"
+  {"data/notebooks.edn" "ab12244a1267bb508d9526c09156f2ec86f59dcb"
+   "data/fixtures/traces" "22c4a3b96a1ce49ebeda179dd89d86c37b8508d3"
+   "data/fixtures/golden" "502d39944c2df2ad90e9984a7e31a41576a7944f"
    "data/fixtures/suites" "560de15cfb10af9b682d86bacfab94a2e81f23f1"}},
  :packages
  {:canonical
@@ -18,6 +18,14 @@
    "https://github.com/protocol-robustness/prf-pro-rata-allocation.git",
    :git/sha "48e0b362748cd39d09994a8aa1496c668199aa74",
    :deps/root "clj"}},
+ :external-fixtures
+ {:composed-pro-rata-v2-settlement
+  {:environment "PRF_EVM_ROOT",
+   :git/url "https://github.com/protocol-robustness/prf-evm.git",
+   :git/ssh-url "git@github.com:protocol-robustness/prf-evm.git",
+   :git/sha "6cf687d76aa3df87a7f8d092a09686cc3591c311",
+   :qualification-source-git/sha "0dad4c2790a60ecca9a41c5d518f99522eab94ce",
+   :evidence-files-git/sha "008f38150a0d0cc709ac55fbbc6861a76ccaa430"}},
  :qualification-roots
  {:portable-canonical-package
   "0937f59db7f2eb1089af353ac0b66fda237aaecbfc60eb6cd39caed8d296629b"},

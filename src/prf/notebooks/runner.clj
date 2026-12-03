@@ -160,7 +160,7 @@
 (defn host-path []
   (.resolve cache-root (str "prf-host/" (get-in config [:prf-host :git/sha]))))
 (defn host-deps-path []
-  (.resolve cache-root (str "prf-host-runtime/v2/" (get-in config [:prf-host :git/sha]))))
+  (.resolve cache-root (str "prf-host-runtime/v3/" (get-in config [:prf-host :git/sha]))))
 (defn standalone-ready-path []
   (.resolve cache-root "ready/standalone"))
 
@@ -199,6 +199,14 @@
     (cond-> {:paths paths :deps deps}
       (:mvn/repos source-config) (assoc :mvn/repos (:mvn/repos source-config)))))
 
+(defn- verified-source-path [^Path root ^Path path]
+  (let [real-root (.toRealPath root (make-array LinkOption 0))
+        real-path (.toRealPath path (make-array LinkOption 0))]
+    (when-not (.startsWith real-path real-root)
+      (throw (ex-info "PRF source symlink escapes the pinned checkout"
+                      {:root (str real-root) :source (str path) :resolved (str real-path)})))
+    real-path))
+
 (defn- managed-source-fingerprint [^Path root relative-dirs]
   (let [files (->> relative-dirs
                    (mapcat (fn [relative-dir]
@@ -209,8 +217,9 @@
                                (filter #(.isFile ^java.io.File %)
                                        (file-seq (.toFile dir))))))
                    (map (fn [^java.io.File file]
-                          [(str/replace (str (.relativize root (.toPath file))) "\\" "/")
-                           (sha256-file (.toPath file))]))
+                          (let [path (.toPath file)]
+                            [(str/replace (str (.relativize root path)) "\\" "/")
+                             (sha256-file (verified-source-path root path))])))
                    (remove (fn [[relative-path _]]
                              (= relative-path "src/notebooks/serve.clj")))
                    (sort-by first)
@@ -229,9 +238,7 @@
             relative (.relativize source source-path)
             target-path (.resolve target relative)
             projected-path (str/replace (str (.relativize runtime-root target-path)) "\\" "/")]
-        (when (Files/isSymbolicLink source-path)
-          (throw (ex-info "Symlinks are not allowed in the PRF source projection"
-                          {:source (str source-path)})))
+        (let [verified-path (verified-source-path host-root source-path)]
         (when-not (= projected-path "src/notebooks/serve.clj")
           (if (.isDirectory file)
             (Files/createDirectories target-path
@@ -239,8 +246,8 @@
             (do
               (Files/createDirectories (.getParent target-path)
                                        (make-array java.nio.file.attribute.FileAttribute 0))
-              (Files/copy source-path target-path
-                          (into-array CopyOption [StandardCopyOption/REPLACE_EXISTING])))))))))
+              (Files/copy verified-path target-path
+                          (into-array CopyOption [StandardCopyOption/REPLACE_EXISTING]))))))))))
 
 (defn materialize-host-dependency! []
   (let [host-root (host-path)
@@ -274,14 +281,17 @@
           (spit (.toFile (.resolve runtime-root "deps.edn")) (pr-str runtime-config)))))
     runtime-root))
 
-(defn run-command! [args dir]
-  (let [p (doto (ProcessBuilder. ^java.util.List (mapv str args))
-            (.directory (.toFile ^Path dir))
-            (.inheritIO))
-        code (.waitFor (.start p))]
-    (when-not (zero? code)
-      (throw (ex-info "Command failed" {:command args :exit code})))
-    code))
+(defn run-command!
+  ([args dir] (run-command! args dir {}))
+  ([args dir environment]
+   (let [p (doto (ProcessBuilder. ^java.util.List (mapv str args))
+             (.directory (.toFile ^Path dir))
+             (.inheritIO))]
+     (.putAll (.environment p) environment)
+     (let [code (.waitFor (.start p))]
+       (when-not (zero? code)
+         (throw (ex-info "Command failed" {:command args :exit code})))
+       code))))
 
 (defn command-output [args dir]
   (let [{:keys [exit out err]} (apply shell/sh (concat args [:dir (str dir)]))]
@@ -450,6 +460,35 @@
     (command-output ["git" "rev-parse" "HEAD"] root)
     (catch Exception _ nil)))
 
+(defn external-fixture-pin! [id]
+  (when-let [{:keys [environment]} (get-in config [:external-fixtures id])]
+    (let [configured-root (System/getenv environment)]
+      (when-not (seq configured-root)
+        (fail! (str "Set " environment " explicitly to opt in to this external fixture.")))
+      (let [root (-> (Paths/get configured-root (make-array String 0))
+                     .toAbsolutePath .normalize)
+            pin (get-in config [:external-fixtures id])
+            expected (:git/sha pin)
+            actual (command-output ["git" "rev-parse" "HEAD"] root)
+            remote (command-output ["git" "config" "--get" "remote.origin.url"] root)
+            dirty (command-output ["git" "status" "--porcelain=v1"
+                                   "--untracked-files=all" "--ignored=matching" "--"
+                                   "scripts/verify-composed-pro-rata-v2.py"
+                                   "evidence/composed-pro-rata-v2-settlement"] root)]
+        (when-not (= expected actual)
+          (fail! (str "External fixture checkout revision mismatch: expected " expected
+                      ", got " actual)))
+        (when-not (contains? #{(:git/url pin) (:git/ssh-url pin)} remote)
+          (fail! (str "External fixture checkout origin mismatch: expected "
+                      (:git/url pin) ", got " remote)))
+        (when-not (str/blank? dirty)
+          (fail! (str "External fixture validator or evidence packet is dirty: " dirty)))
+        {:root root
+         :revision actual
+         :source-revision (:qualification-source-git/sha pin)
+         :evidence-revision (:evidence-files-git/sha pin)
+         :environment environment}))))
+
 (declare local-deps-sdeps)
 
 (defn prefetch-dependencies! [flags]
@@ -527,7 +566,8 @@
 (defn run-notebook! [id flags]
   (validate-config!)
   (let [entry (or (get by-id id) (fail! (str "Unknown notebook id: " id)))
-        category (get-in config [:notebooks id])]
+        category (get-in config [:notebooks id])
+        external-pin (external-fixture-pin! id)]
     (when (= category :prf-hosted)
       (when-not (:prf-host flags)
         (fail! "This notebook is PRF-hosted; opt in with --with-prf-host."))
@@ -554,7 +594,12 @@
                 (fail! "Run setup --standalone before notebook evaluation; setup resolves dependencies explicitly.")))
           classpath (classpath-duplicates! flags)
           command (build-command id flags out-root)]
-      (run-command! command (runtime-working-directory flags))
+      (run-command! command (runtime-working-directory flags)
+                    (if external-pin
+                      {"PRF_EVM_PIN" (:revision external-pin)
+                       "PRF_EVM_SOURCE_PIN" (:source-revision external-pin)
+                       "PRF_EVM_EVIDENCE_PIN" (:evidence-revision external-pin)}
+                      {}))
       (let [result (verify-output! id out-root)
             record {:notebook/id id
                     :notebook/class category
@@ -587,6 +632,11 @@
                       (:packages flags)
                       (assoc :canonical (get-in config [:packages :canonical :git/sha])
                              :allocation (get-in config [:packages :allocation :git/sha])))
+                    :external/source-pins
+                    (when external-pin
+                      {:prf-evm (:revision external-pin)
+                       :prf-evm/qualification-source (:source-revision external-pin)
+                       :prf-evm/evidence-files (:evidence-revision external-pin)})
                     :namespace-check (when (:packages flags)
                                        {:prf.canonical :unique-on-classpath})
                     :dependency/classpath
