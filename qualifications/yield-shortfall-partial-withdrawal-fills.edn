@@ -9,13 +9,13 @@
   :canonical/example-root nil,
   :sha256
   {"index.html"
-   "9585fec9c888c0409e4368213bef9e11e4a8c0f4cc115351254a2ac333e834e1",
+   "329535d313d93966e67bbfb13d21a1786381b68e563fd0ecba58c1439f62ef62",
    "index.edn"
-   "8cedabd2ff64fd21a4ddabf40d326a1c88f5793f93c0faf7658014783ace2b7a"}},
+   "b680806ea359fd34289630d7b14fa8da875cb5266981378a84fcffc55325074d"}},
  :resource/root
  "managed:prf-host/0c0134c4b34f121c8b2201657270198425f89f28",
  :source/tree-sha256
- "9bca6c77d99d4adae712c82d45bfe1c28e357e1a48129c5859080060e7236b8c",
+ "acae24e750c14ec127d6bcb5c55f36cceb5b58866e53eba369780be58cb2789d",
  :fixture/identities
  {"data/notebooks.edn" "90f243007ccc803a4e4cd965e7d6dd3ed80b16c9",
   "data/fixtures/traces" "e550acdeb979f5d3ff6005a98919f9de5469b6cd",
@@ -159,9 +159,9 @@
  :prf-host/revision "0c0134c4b34f121c8b2201657270198425f89f28",
  :evaluation/rendered-output-sha256
  {"index.html"
-  "9585fec9c888c0409e4368213bef9e11e4a8c0f4cc115351254a2ac333e834e1",
+  "329535d313d93966e67bbfb13d21a1786381b68e563fd0ecba58c1439f62ef62",
   "index.edn"
-  "8cedabd2ff64fd21a4ddabf40d326a1c88f5793f93c0faf7658014783ace2b7a"},
+  "b680806ea359fd34289630d7b14fa8da875cb5266981378a84fcffc55325074d"},
  :notebook/id :yield-shortfall-partial-withdrawal-fills,
  :notebook/path
  "notebooks/yield_shortfall_partial_withdrawal_fills.clj",
