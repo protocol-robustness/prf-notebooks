@@ -22,6 +22,10 @@
   (let [registry (common/read-edn "data/notebooks.edn")]
     (first (filter #(= (:id %) id) (:notebooks registry)))))
 
+(defn- shortfall-learning-path []
+  (get-in (common/read-edn "data/notebooks.edn")
+          [:curated-collections :shortfall-v1]))
+
 ^{:nextjournal.clerk/visibility {:code :hide :result :show}}
 (clerk/html
  [:div
@@ -64,6 +68,47 @@
                    :fontSize "0.78em" :color "#e2e8f0" :textDecoration "none"
                    :fontFamily "monospace"}}
        (str icon " " label)])]]
+
+  ;; Curated shortfall path reuses existing notebooks. Its scope labels and
+  ;; statement summaries come from the registry so unknown evidence stays visible.
+  (let [{:keys [title summary entries]} (shortfall-learning-path)]
+    (when (seq entries)
+      [:section {:aria-label title :style {:marginBottom "28px"}}
+       [:h2 {:style {:fontFamily "monospace" :fontSize "1.1em" :color "#7ADDDC"}}
+        title]
+       [:p {:style {:color "#94a3b8" :fontSize "0.85em" :lineHeight "1.6"}}
+        summary]
+       [:div {:style {:display "grid" :gridTemplateColumns "repeat(auto-fit, minmax(280px, 1fr))" :gap "12px"}}
+        (for [{:keys [id title question takeaway classification statement reproduction members]} entries
+              :let [primary (registry-entry (first members))]]
+          [:article {:key (name id)
+                     :style {:background "#0f172a" :border "1px solid #334155"
+                             :borderRadius "8px" :padding "14px"}}
+           [:h3 {:style {:margin "0 0 8px" :fontSize "0.95em"}}
+            (if primary
+              [:a {:href (str/replace (:path primary) #"\.clj$" "")
+                   :style {:color "#7ADDDC" :textDecoration "none"}}
+               title]
+              title)]
+           [:p {:style {:fontSize "0.78em" :color "#e2e8f0" :margin "6px 0"}}
+            [:strong "Question: "] question]
+           [:p {:style {:fontSize "0.78em" :color "#cbd5e1" :margin "6px 0"}}
+            [:strong "Takeaway: "] takeaway]
+           [:p {:style {:fontSize "0.72em" :color "#fbbf24" :margin "6px 0"}}
+            [:strong "Scope: "] classification]
+           [:p {:style {:fontSize "0.75em" :color "#cbd5e1" :margin "6px 0"}}
+            [:strong "Statement: "] statement]
+           [:p {:style {:fontSize "0.68em" :color "#94a3b8" :margin "8px 0"}}
+            [:strong "Reproduce: "] [:code reproduction]]
+           [:nav {:aria-label (str title " related notebooks")
+                  :style {:display "flex" :gap "10px" :flexWrap "wrap" :marginTop "8px"}}
+            (for [member-id members
+                  :let [member (registry-entry member-id)]
+                  :when member]
+              [:a {:key (name member-id)
+                   :href (str/replace (:path member) #"\.clj$" "")
+                   :style {:fontSize "0.72em" :color "#7ADDDC"}}
+               (:title member)])]])]]))
 
   ;; recently added section
   (let [recent-ids [:network-checkpoint-head-observation :read-only-reachability :reachability-and-ratification :verification-overview :resubmission-chain :canonical-cancellation
