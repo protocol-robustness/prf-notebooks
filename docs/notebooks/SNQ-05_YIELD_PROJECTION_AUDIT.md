@@ -1,6 +1,6 @@
 # SNQ-05 yield projection audit
 
-**Disposition:** Retained Y04 and Y05 pass against the yield implementation candidate `f6077388` (on integration `12239ad7`). The affected notebook claim remains unqualified because the broader evidence and publication gates are incomplete. No fixture expectation was changed.
+**Disposition:** Retained Y04 and Y05 pass against the yield implementation [framework candidate PR #32](https://github.com/protocol-robustness/protocol-robustness-framework/pull/32) at `f6077388` (on integration `12239ad7`). The affected notebook claim remains unqualified because the broader evidence and publication gates are incomplete. No fixture expectation was changed.
 
 ## Pinned reproduction
 
