@@ -17,23 +17,24 @@
 ;;
 ;; Unlike basic simulation models that use hardcoded "if/then" logic, our framework uses a **fully data-driven yield engine**. This means the behavior of the yield source—including its interest rates, liquidity constraints, and withdrawal policies—is injected via external data artifacts (like market schedules or risk monitors) rather than fixed in code.
 ;;
-;; A yield shortfall occurs when a position has accrued yield, but the yield source cannot immediately return all expected funds. This can happen because of market stress, partial liquidity, delayed withdrawals, insolvency, integration failure, or risk controls.
+;; In this model, a yield shortfall means the modeled available liquidity is below the modeled withdrawal amount. The replay does not establish the state of an external yield source or whether funds were transferred.
 ;;
-;; The goal of this demonstration is to make the outcome inspectable: **what was expected, what was available, what was paid now, what was deferred, and what evidence was recorded.**
+;; The goal of this demonstration is to make the replay inspectable: **what the model expected, what it modeled as available, what it modeled as fulfilled or deferred, and what evidence was recorded.** Actual transfers remain unknown unless a transfer receipt is present.
 
 ;; ## 1. What to look for
 ;;
 ;; Use this guide to understand the key concepts presented in the scenarios below.
 
 (clerk/table
- {"Concept" ["Principal" "Accrued yield" "Available liquidity" "Paid now" "Deferred" "Shortfall affected" "Evidence output"]
+  {"Concept" ["Principal" "Accrued yield" "Available liquidity" "Transfer paid" "Model fulfilled" "Deferred" "Shortfall affected" "Evidence output"]
   "Meaning" ["Original amount deposited or protected"
              "Yield expected from the data-driven engine"
-             "Amount the yield source can actually return (data-driven)"
-             "Amount successfully returned or claimable immediately"
-             "Amount not currently available, but tracked for later recovery"
-             "Position or transfer touched by insufficient liquidity"
-             "Structured trace / summary proving the outcome"]})
+             "Amount the model records as available under its configured data"
+             "Observed transfer amount when a receipt is present; otherwise unknown"
+             "Amount the replay model records as fulfilled; this does not establish a transfer"
+             "Modeled amount not fulfilled immediately; later recovery is not inferred"
+             "Whether the position records a shortfall state"
+             "Structured trace / summary showing the replay outcome"]})
 
 ;; --- Mechanism Diagram ---
 
@@ -52,13 +53,13 @@
    [:div "↓"]
    [:div {:style {:display "grid" :gridTemplateColumns "1fr 1fr 1fr" :gap "15px" :width "100%"}}
     [:div {:style {:border "1px solid #10b981" :padding "10px" :borderRadius "4px" :background "#ecfdf5" :fontSize "12px"}}
-     [:strong "Full liquidity"] [:br] "Pay full amount" [:br] "No shortfall flag" [:br] "No deferred balance"]
+     [:strong "Full modeled liquidity"] [:br] "Model fulfills full amount" [:br] "No shortfall state recorded" [:br] "No deferred amount recorded"]
     [:div {:style {:border "1px solid #f59e0b" :padding "10px" :borderRadius "4px" :background "#fffbeb" :fontSize "12px"}}
-     [:strong "Partial liquidity"] [:br] "Pay available amount" [:br] "Mark shortfall" [:br] "Track deferred amount"]
+     [:strong "Partial modeled liquidity"] [:br] "Model records partial fulfillment" [:br] "Record shortfall state" [:br] "Track modeled deferred amount"]
     [:div {:style {:border "1px solid #ef4444" :padding "10px" :borderRadius "4px" :background "#fff1f2" :fontSize "12px"}}
-     [:strong "No liquidity"] [:br] "Pay nothing now" [:br] "Mark shortfall" [:br] "Track deferred amount"]]
+     [:strong "No modeled liquidity"] [:br] "Model records no fulfillment" [:br] "Record shortfall state" [:br] "Track modeled deferred amount"]]
    [:div "↓"]
-   [:div {:style {:border "1px solid #3b82f6" :padding "8px 20px" :borderRadius "4px" :background "#eff6ff" :fontWeight "bold"}} "Evidence bundle records what happened"]]])
+   [:div {:style {:border "1px solid #3b82f6" :padding "8px 20px" :borderRadius "4px" :background "#eff6ff" :fontWeight "bold"}} "Replay trace records modeled transitions; no transfer receipt is shown"]]])
 
 ;; --- Data Transformation (View Model) ---
 
@@ -73,29 +74,51 @@
         result (replay/replay-yield-scenario yp/protocol normalized)
         world (:world result)
         pos (get-user-position world)
-        principal (double (get pos :principal 0))
-        realized (double (get pos :realized-yield 0))
+        principal (:principal pos)
+        realized (:realized-yield pos)
+        unrealized (:unrealized-yield pos)
         shortfall (get pos :shortfall)
-        deferred (double (get shortfall :deferred-amount 0))
-        fulfilled (if shortfall
-                    (double (get shortfall :fulfilled-amount 0))
-                    (+ principal realized))
+        deferred (:deferred-amount shortfall)
+        fulfilled (:fulfilled-amount shortfall)
+        haircut (:haircut-amount shortfall)
         status (get pos :status)
-        shortfall? (or (pos? deferred) (pos? (double (get shortfall :haircut-amount 0))))]
+        shortfall? (cond
+                     (contains? pos :shortfall-affected?) (:shortfall-affected? pos)
+                     (or (number? deferred) (number? haircut))
+                     (or (pos? (or deferred 0)) (pos? (or haircut 0)))
+                     :else nil)
+        recovery-events (filter #(contains? #{"yield_recover_liquidity" "yield_claim_deferred"}
+                                             (let [action (:action %)]
+                                               (if (keyword? action) (name action) (str action))))
+                                (:events normalized))
+        reclaimed (or (:reclaimed-amount pos) (:reclaimed-amount shortfall))]
     {:demo/title title
      :scenario/id (:scenario-id normalized)
      :yield/model "gen-yield"
      :yield/source "data-driven engine"
-     :amount/principal principal
-     :amount/expected-yield (+ realized deferred)
-     :amount/expected-total (+ principal realized deferred)
-     :liquidity/available (if shortfall? (get shortfall :available-ratio 0.0) 1.0)
-     :outcome/paid-now fulfilled
+     :amount/principal (when (number? principal) (double principal))
+     :amount/expected-yield (when (and (number? realized) (number? unrealized))
+                              (+ (double realized) (double unrealized)))
+     :amount/expected-total (when (and (number? principal)
+                                      (number? realized)
+                                      (number? unrealized))
+                              (+ (double principal) (double realized) (double unrealized)))
+     :liquidity/available (when (number? (:available-ratio shortfall))
+                            (:available-ratio shortfall))
+     ;; The replay projection has no transfer receipt; don't report accounting
+     ;; fulfillment as a transfer that was actually paid.
+     :outcome/fulfilled (when (number? fulfilled) (double fulfilled))
+     :outcome/paid-now nil
      :outcome/deferred deferred
+     :outcome/reclaimed reclaimed
+     :outcome/haircut haircut
+     :outcome/position-status status
      :outcome/shortfall-affected shortfall?
-     :outcome/final-loss (pos? (get shortfall :haircut-amount 0))
-     :outcome/recovery-possible (pos? deferred)
+     :outcome/final-loss (when (number? haircut) (pos? haircut))
+     :outcome/recovery-requested? (boolean (seq recovery-events))
      :evidence/trace (get-in result [:trace])
+     :evidence/replay-outcome (:outcome result)
+     :evidence/invariants (:invariant-results result)
      :reader/outcome reader-outcome
      :raw/result result
      :raw/scenario scenario}))
@@ -106,19 +129,29 @@
     (format "$%,.2f USDC" (double n))
     "n/a"))
 
+^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
+(defn- status-label [x]
+  (if (some? x) (if (keyword? x) (name x) (str x)) "unknown"))
+
 ;; --- Visualization Components ---
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
 (defn outcome-box [vm]
   (let [pass? (= :pass (get-in vm [:raw/result :outcome]))
         shortfall? (:outcome/shortfall-affected vm)
-        color (cond (not shortfall?) "#10b981"
+        color (cond (nil? shortfall?) "#64748b"
+                    (not shortfall?) "#10b981"
+                    (nil? (:outcome/final-loss vm)) "#64748b"
                     (not (:outcome/final-loss vm)) "#f59e0b"
                     :else "#ef4444")
-        bg (cond (not shortfall?) "#ecfdf5"
+        bg (cond (nil? shortfall?) "#f1f5f9"
+                 (not shortfall?) "#ecfdf5"
+                 (nil? (:outcome/final-loss vm)) "#f1f5f9"
                  (not (:outcome/final-loss vm)) "#fffbeb"
                  :else "#fff1f2")
-        icon (cond (not shortfall?) "✅ "
+        icon (cond (nil? shortfall?) "❔ "
+                   (not shortfall?) "✅ "
+                   (nil? (:outcome/final-loss vm)) "❔ "
                    (not (:outcome/final-loss vm)) "⚠️ "
                    :else "🚨 ")]
     (clerk/html
@@ -127,7 +160,9 @@
       [:div {:style {:fontSize "18px" :fontWeight "bold" :color color}}
        (str icon (:demo/title vm))]
       [:div {:style {:fontSize "14px" :marginTop "8px" :color "#4b5563" :fontWeight "500"}}
-       (:reader/outcome vm)]])))
+       (str "Replay: " (status-label (:evidence/replay-outcome vm))
+            " · Position: " (status-label (:outcome/position-status vm))
+            " · " (:reader/outcome vm))]])))
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
 (defn expected-vs-actual [vm]
@@ -138,15 +173,20 @@
      [:div {:style {:marginTop "20px" :marginBottom "20px" :fontFamily "monospace"}}
       [:div {:style {:display "flex" :alignItems "center" :marginBottom "5px"}}
        [:div {:style {:width "120px" :fontSize "12px"}} "Expected total"]
-       [:div {:style {:background "#e2e8f0" :height "20px" :width "300px" :borderRadius "2px"}}
-        [:div {:style {:background "#3b82f6" :height "100%" :width "100%" :borderRadius "2px"}}]]
+        [:div {:style {:background "#e2e8f0" :height "20px" :width "300px" :borderRadius "2px"}}
+        (when (number? expected)
+          [:div {:style {:background "#3b82f6" :height "100%" :width "100%" :borderRadius "2px"}}])]
        [:div {:style {:marginLeft "10px" :fontSize "12px" :fontWeight "bold"}} (format-usd expected)]]
       [:div {:style {:display "flex" :alignItems "center" :marginBottom "5px"}}
-       [:div {:style {:width "120px" :fontSize "12px"}} "Paid now"]
+       [:div {:style {:width "120px" :fontSize "12px"}} "Paid now (transfer)"]
        [:div {:style {:background "#e2e8f0" :height "20px" :width "300px" :borderRadius "2px"}}
-         [:div {:style {:background "#10b981" :height "100%" :width (str (int (* 100 (if (pos? expected) (/ actual expected) 0))) "%") :borderRadius "2px"}}]]
+        (when (and (number? actual) (number? expected) (pos? expected))
+          [:div {:style {:background "#10b981" :height "100%" :width (str (int (* 100 (/ actual expected))) "%") :borderRadius "2px"}}])]
        [:div {:style {:marginLeft "10px" :fontSize "12px" :fontWeight "bold"}} (format-usd actual)]]
-      (when (pos? deferred)
+      [:div {:style {:display "flex" :alignItems "center" :marginBottom "5px"}}
+       [:div {:style {:width "120px" :fontSize "12px"}} "Model fulfilled"]
+       [:div {:style {:marginLeft "10px" :fontSize "12px" :fontWeight "bold"}} (format-usd (:outcome/fulfilled vm))]]
+      (when (and (number? deferred) (pos? deferred))
         [:div {:style {:display "flex" :alignItems "center"}}
          [:div {:style {:width "120px" :fontSize "12px"}} "Deferred"]
          [:div {:style {:background "#e2e8f0" :height "20px" :width "300px" :borderRadius "2px"}}
@@ -159,12 +199,15 @@
    [:div {:style {:background "#f8fafc" :padding "15px" :borderRadius "6px" :border "1px solid #cbd5e1" :marginTop "20px"}}
     [:h4 {:style {:margin "0 0 10px 0" :fontSize "14px"}} "Outcome Classification"]
     [:div {:style {:display "grid" :gridTemplateColumns "160px 1fr" :gap "8px" :fontSize "13px"}}
-     [:span {:style {:color "#64748b"}} "Shortfall affected:"] [:strong (if (:outcome/shortfall-affected vm) "YES" "NO")]
-     [:span {:style {:color "#64748b"}} "User paid now:"] [:strong (format-usd (:outcome/paid-now vm))]
+     [:span {:style {:color "#64748b"}} "Shortfall affected:"] [:strong (status-label (:outcome/shortfall-affected vm))]
+     [:span {:style {:color "#64748b"}} "Transfer paid now:"] [:strong (format-usd (:outcome/paid-now vm))]
+     [:span {:style {:color "#64748b"}} "Model fulfilled:"] [:strong (format-usd (:outcome/fulfilled vm))]
      [:span {:style {:color "#64748b"}} "Deferred amount:"] [:strong (format-usd (:outcome/deferred vm))]
-     [:span {:style {:color "#64748b"}} "Final loss:"] [:strong (if (:outcome/final-loss vm) "YES" "NO")]
-     [:span {:style {:color "#64748b"}} "Recovery path:"] [:strong (if (:outcome/recovery-possible vm) "Available if liquidity is restored" "n/a")]
-     [:span {:style {:color "#64748b"}} "Evidence:"] [:span "Structured trace + metrics bundle"]]]))
+     [:span {:style {:color "#64748b"}} "Haircut:"] [:strong (format-usd (:outcome/haircut vm))]
+     [:span {:style {:color "#64748b"}} "Final loss:"] [:strong (status-label (:outcome/final-loss vm))]
+     [:span {:style {:color "#64748b"}} "Recovery action requested:"] [:strong (if (:outcome/recovery-requested? vm) "YES" "NO")]
+     [:span {:style {:color "#64748b"}} "Reclaimed amount:"] [:strong (format-usd (:outcome/reclaimed vm))]
+     [:span {:style {:color "#64748b"}} "Evidence:"] [:span "Replay trace; transfer receipt unavailable"]]]))
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
 (defn scenario-inputs [vm]
@@ -175,7 +218,9 @@
          ["Yield model" (:yield/model vm)]
          ["Source" (:yield/source vm)]
          ["Expected yield" (format-usd (:amount/expected-yield vm))]
-          ["Liquidity ratio" (format "%.2f" (double (:liquidity/available vm)))]])))
+         ["Liquidity ratio" (if (number? (:liquidity/available vm))
+                               (format "%.2f" (double (:liquidity/available vm)))
+                               "unknown")]])))
 
 ;; --- 1. Scenario A — Healthy yield path ---
 ;;
@@ -194,7 +239,7 @@
              {:seq 1 :time 31537000 :agent "user-1" :action "yield_accrue" :params {:token "USDC" :dt 31536000}}
              {:seq 2 :time 31538000 :agent "user-1" :action "yield_withdraw" :params {:token "USDC"}}] }
    "Healthy yield withdrawal"
-   "In the healthy case, expected yield and available liquidity match. Full withdrawal succeeded."))
+   "The replay records a healthy withdrawal transition. No transfer receipt is present, so the amount actually paid is unknown."))
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :show}}
 (outcome-box vm-a)
@@ -217,9 +262,9 @@
 
 ;; --- 2. Scenario B — Yield shortfall ---
 ;;
-;; **Purpose:** Demonstrate how the framework tracks unpaid obligations.
+;; **Purpose:** Demonstrate how the replay represents a modeled deferred amount.
 ;;
-;; A shortfall is a liquidity issue, not automatically a final loss. The framework does not collapse shortfall into a vague failure; it marks the position and tracks the deferred amount based on data-driven policy rules.
+;; A modeled shortfall is not by itself a final loss. This replay records position fields according to its configured policy; it does not verify an external obligation or transfer.
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
 (def vm-b
@@ -233,7 +278,7 @@
              {:seq 1 :time 31537000 :agent "user-1" :action "yield_accrue" :params {:token "USDC" :dt 31536000}}
              {:seq 2 :time 31538000 :agent "user-1" :action "yield_withdraw" :params {:token "USDC"}}] }
    "Yield shortfall"
-   "Shortfall: Full yield is deferred due to zero available liquidity. The unpaid amount is preserved as evidence and may be recoverable if liquidity returns."))
+   "The replay models zero available liquidity and a deferred amount. This does not establish whether a transfer occurred or whether the deferred amount can later be recovered."))
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :show}}
 (outcome-box vm-b)
@@ -258,7 +303,7 @@
 ;;
 ;; **Purpose:** Show that the model can handle non-binary outcomes.
 ;;
-;; What happens when only part of the requested amount can be filled? The framework records the immediate fill and preserves the remaining obligation, driven by the module's configurable withdrawal policy.
+;; What happens when the replay model records only part of the requested amount as fulfilled? The position view may record a deferred amount, but this replay has no transfer receipt; it does not establish that funds were actually paid or that the deferred amount is recoverable.
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
 (def vm-c
@@ -273,7 +318,7 @@
              {:seq 1 :time 31537000 :agent "user-1" :action "yield_accrue" :params {:token "USDC" :dt 31536000}}
              {:seq 2 :time 31538000 :agent "user-1" :action "yield_withdraw" :params {:token "USDC"}}] }
    "Partial-fill withdrawal"
-   "Partial liquidity available: user receives available funds now; unpaid amount is tracked as deferred. The framework distinguishes between fully paid, partially paid, and blocked."))
+   "The replay models partial fulfillment and records its position fields. No transfer receipt is present, so actual payout is unknown; deferred value alone does not establish recoverability."))
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :show}}
 (outcome-box vm-c)
@@ -294,20 +339,20 @@
 
 ;; ## 2. Outcome Comparison
 ;;
-;; The comparison below highlights the framework's high-fidelity tracking of economic states across different market conditions.
+;; The comparison below shows reported replay fields. Unknown values remain unknown; transfer amounts are shown only when an observed receipt exists.
 
 (clerk/table
  (map (fn [vm]
         {"Scenario" (:demo/title vm)
-         "Expected total" (format-usd (:amount/expected-total vm))
-         "Paid now" (format-usd (:outcome/paid-now vm))
+         "Model position total" (format-usd (:amount/expected-total vm))
+         "Transfer paid (receipt)" (format-usd (:outcome/paid-now vm))
          "Deferred" (format-usd (:outcome/deferred vm))
-         "Shortfall affected" (if (:outcome/shortfall-affected vm) "Yes" "No")
-         "Final loss" (if (:outcome/final-loss vm) "Yes" "No")})
+         "Shortfall affected" (status-label (:outcome/shortfall-affected vm))
+         "Final loss" (status-label (:outcome/final-loss vm))})
       [vm-a vm-b vm-c]))
 
 ;; ## 3. Conclusion
 ;;
-;; The framework generates structured evidence for how yield-bearing protocol mechanisms behave when expected liquidity is unavailable.
+;; The replay trace and position view show the model's recorded behavior when liquidity is constrained. They do not establish external transfers or future recovery.
 ;;
-;; **The core demo value:** The framework does not collapse shortfall into a vague failure. It classifies the outcome: paid now, deferred, shortfall-affected, recoverable, or final loss depending on the modeled rules.
+;; **Scope:** This page reports replay outcome, position status, model fulfillment, deferred amount, haircut, and any reclaimed amount present in the replay. Missing values remain unknown. Actual transfer payment and future recoverability require separate evidence not present here.

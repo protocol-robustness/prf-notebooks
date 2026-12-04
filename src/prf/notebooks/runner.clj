@@ -2,10 +2,11 @@
   (:require [clojure.edn :as edn]
             [clojure.java.io :as io]
             [clojure.java.shell :as shell]
+            [prf.notebooks.qualification :as qualification]
             [clojure.set :as set]
             [clojure.pprint :as pprint]
             [clojure.string :as str])
-  (:import [java.nio.file Files Path Paths LinkOption CopyOption StandardCopyOption]
+  (:import [java.nio.file Files Path Paths LinkOption CopyOption StandardCopyOption StandardOpenOption]
            [java.util.jar JarFile]
            [java.security MessageDigest]))
 
@@ -159,7 +160,7 @@
 (defn host-path []
   (.resolve cache-root (str "prf-host/" (get-in config [:prf-host :git/sha]))))
 (defn host-deps-path []
-  (.resolve cache-root (str "prf-host-runtime/v2/" (get-in config [:prf-host :git/sha]))))
+  (.resolve cache-root (str "prf-host-runtime/v3/" (get-in config [:prf-host :git/sha]))))
 (defn standalone-ready-path []
   (.resolve cache-root "ready/standalone"))
 
@@ -198,6 +199,14 @@
     (cond-> {:paths paths :deps deps}
       (:mvn/repos source-config) (assoc :mvn/repos (:mvn/repos source-config)))))
 
+(defn- verified-source-path [^Path root ^Path path]
+  (let [real-root (.toRealPath root (make-array LinkOption 0))
+        real-path (.toRealPath path (make-array LinkOption 0))]
+    (when-not (.startsWith real-path real-root)
+      (throw (ex-info "PRF source symlink escapes the pinned checkout"
+                      {:root (str real-root) :source (str path) :resolved (str real-path)})))
+    real-path))
+
 (defn- managed-source-fingerprint [^Path root relative-dirs]
   (let [files (->> relative-dirs
                    (mapcat (fn [relative-dir]
@@ -208,8 +217,9 @@
                                (filter #(.isFile ^java.io.File %)
                                        (file-seq (.toFile dir))))))
                    (map (fn [^java.io.File file]
-                          [(str/replace (str (.relativize root (.toPath file))) "\\" "/")
-                           (sha256-file (.toPath file))]))
+                          (let [path (.toPath file)]
+                            [(str/replace (str (.relativize root path)) "\\" "/")
+                             (sha256-file (verified-source-path root path))])))
                    (remove (fn [[relative-path _]]
                              (= relative-path "src/notebooks/serve.clj")))
                    (sort-by first)
@@ -228,9 +238,7 @@
             relative (.relativize source source-path)
             target-path (.resolve target relative)
             projected-path (str/replace (str (.relativize runtime-root target-path)) "\\" "/")]
-        (when (Files/isSymbolicLink source-path)
-          (throw (ex-info "Symlinks are not allowed in the PRF source projection"
-                          {:source (str source-path)})))
+        (let [verified-path (verified-source-path host-root source-path)]
         (when-not (= projected-path "src/notebooks/serve.clj")
           (if (.isDirectory file)
             (Files/createDirectories target-path
@@ -238,8 +246,8 @@
             (do
               (Files/createDirectories (.getParent target-path)
                                        (make-array java.nio.file.attribute.FileAttribute 0))
-              (Files/copy source-path target-path
-                          (into-array CopyOption [StandardCopyOption/REPLACE_EXISTING])))))))))
+              (Files/copy verified-path target-path
+                          (into-array CopyOption [StandardCopyOption/REPLACE_EXISTING]))))))))))
 
 (defn materialize-host-dependency! []
   (let [host-root (host-path)
@@ -273,14 +281,17 @@
           (spit (.toFile (.resolve runtime-root "deps.edn")) (pr-str runtime-config)))))
     runtime-root))
 
-(defn run-command! [args dir]
-  (let [p (doto (ProcessBuilder. ^java.util.List (mapv str args))
-            (.directory (.toFile ^Path dir))
-            (.inheritIO))
-        code (.waitFor (.start p))]
-    (when-not (zero? code)
-      (throw (ex-info "Command failed" {:command args :exit code})))
-    code))
+(defn run-command!
+  ([args dir] (run-command! args dir {}))
+  ([args dir environment]
+   (let [p (doto (ProcessBuilder. ^java.util.List (mapv str args))
+             (.directory (.toFile ^Path dir))
+             (.inheritIO))]
+     (.putAll (.environment p) environment)
+     (let [code (.waitFor (.start p))]
+       (when-not (zero? code)
+         (throw (ex-info "Command failed" {:command args :exit code})))
+       code))))
 
 (defn command-output [args dir]
   (let [{:keys [exit out err]} (apply shell/sh (concat args [:dir (str dir)]))]
@@ -353,6 +364,25 @@
         bytes (Files/readAllBytes path)]
     (apply str (map #(format "%02x" (bit-and 0xff %)) (.digest digest bytes)))))
 
+(defn source-tree-sha256 []
+  (let [excluded? (fn [relative]
+                    (some #(str/starts-with? relative %)
+                          [".git/" ".jj/" ".cache/" ".clerk/" ".cpcache/"
+                           "target/" "qualifications/"]))
+        files (->> (file-seq (.toFile repo-root))
+                   (filter #(.isFile ^java.io.File %))
+                   (map (fn [^java.io.File file]
+                          (let [relative (str/replace
+                                          (str (.relativize repo-root (.toPath file)))
+                                          "\\" "/")]
+                            [relative (.toLowerCase (sha256-file (.toPath file)))])))
+                   (remove (comp excluded? first))
+                   (sort-by first)
+                   vec)
+        digest (MessageDigest/getInstance "SHA-256")]
+    (apply str (map #(format "%02x" (bit-and 0xff %))
+                    (.digest digest (.getBytes (pr-str files) "UTF-8"))))))
+
 (defn normalized-classpath-entry [entry]
   (let [path (Paths/get entry (make-array String 0))
         absolute (if (.isAbsolute path) path (.resolve repo-root path))
@@ -381,11 +411,83 @@
                  [path actual])))
         (get-in config [:prf-host :fixture-blobs])))
 
+(defn fixture-git-state [^Path root fixture-paths projection-paths]
+  {:revision (command-output ["git" "rev-parse" "HEAD"] root)
+   :fixtures (into {}
+                   (map (fn [path] [path (git-blob root path)]))
+                   fixture-paths)
+   :dirty-host (->> (command-output ["git" "status" "--porcelain=v1"
+                                    "--untracked-files=all"] root)
+                    str/split-lines
+                    (remove str/blank?)
+                    vec)
+   :dirty-projection
+   (->> projection-paths
+        (filter (fn [path]
+                  (not (str/blank?
+                        (command-output ["git" "status" "--porcelain=v1"
+                                         "--untracked-files=all" "--ignored=matching"
+                                         "--" path]
+                                        root)))))
+        vec)
+   :dirty-fixtures
+   (->> fixture-paths
+        (filter (fn [path]
+                  (not (str/blank?
+                        (command-output ["git" "status" "--porcelain=v1"
+                                         "--untracked-files=all" "--ignored=matching"
+                                         "--" path]
+                                        root)))))
+        vec)})
+
+(defn- current-host-fixture-context [id]
+  (when (= :prf-hosted (get-in config [:notebooks id]))
+    (let [root (host-path)]
+      (when (Files/isDirectory root (make-array LinkOption 0))
+        (try
+          (let [source-config (edn/read-string (slurp (.toFile (.resolve root "deps.edn"))))
+                projection-paths (->> (concat (:paths (host-dependency-config root source-config))
+                                             (host-local-roots root source-config))
+                                     distinct
+                                     vec)]
+            (fixture-git-state root
+                               (keys (get-in config [:prf-host :fixture-blobs]))
+                               projection-paths))
+          (catch Exception _ nil))))))
+
 (defn source-revision [^Path root]
   (try
     (command-output ["git" "rev-parse" "HEAD"] root)
-    (catch Exception _
-      (command-output ["jj" "-R" (str root) "log" "--no-graph" "-r" "@-" "-T" "commit_id"] root))))
+    (catch Exception _ nil)))
+
+(defn external-fixture-pin! [id]
+  (when-let [{:keys [environment]} (get-in config [:external-fixtures id])]
+    (let [configured-root (System/getenv environment)]
+      (when-not (seq configured-root)
+        (fail! (str "Set " environment " explicitly to opt in to this external fixture.")))
+      (let [root (-> (Paths/get configured-root (make-array String 0))
+                     .toAbsolutePath .normalize)
+            pin (get-in config [:external-fixtures id])
+            expected (:git/sha pin)
+            actual (command-output ["git" "rev-parse" "HEAD"] root)
+            remote (command-output ["git" "config" "--get" "remote.origin.url"] root)
+            dirty (command-output ["git" "status" "--porcelain=v1"
+                                   "--untracked-files=all" "--ignored=matching" "--"
+                                   "scripts/verify-composed-pro-rata-v2.py"
+                                   "evidence/composed-pro-rata-v2-settlement"] root)]
+        (when-not (= expected actual)
+          (fail! (str "External fixture checkout revision mismatch: expected " expected
+                      ", got " actual)))
+        (when-not (contains? #{(:git/url pin) (:git/ssh-url pin)} remote)
+          (fail! (str "External fixture checkout origin mismatch: expected "
+                      (:git/url pin) ", got " remote)))
+        (when-not (str/blank? dirty)
+          (fail! (str "External fixture validator or evidence packet is dirty: " dirty)))
+        {:root root
+         :revision actual
+         :source-revision (:qualification-source-git/sha pin)
+         :evidence-revision (:evidence-files-git/sha pin)
+         :environment environment}))))
 
 (declare local-deps-sdeps)
 
@@ -442,12 +544,7 @@
                    (filter #(and (.isFile %)
                                  (or (.endsWith (.getName %) ".html")
                                      (.endsWith (.getName %) ".edn")))))
-        expected-markers (case id
-                           :hardening-artifact ["HARDENING EVIDENCE"]
-                           :portable-canonical-package ["Portable canonical package example"]
-                           :report ["Evidence Control Panel" "s04-dispute-timeout-autocancel"]
-                           :canonical-framing ["Consecutive Concatenation, Made Visible"]
-                           [])
+        expected-markers (qualification/expected-markers id)
         expected-root (get-in config [:qualification-roots id])
         html-files (filter #(.endsWith (.getName %) ".html") files)
         edn-files (filter #(.endsWith (.getName %) ".edn") files)
@@ -469,7 +566,8 @@
 (defn run-notebook! [id flags]
   (validate-config!)
   (let [entry (or (get by-id id) (fail! (str "Unknown notebook id: " id)))
-        category (get-in config [:notebooks id])]
+        category (get-in config [:notebooks id])
+        external-pin (external-fixture-pin! id)]
     (when (= category :prf-hosted)
       (when-not (:prf-host flags)
         (fail! "This notebook is PRF-hosted; opt in with --with-prf-host."))
@@ -496,12 +594,19 @@
                 (fail! "Run setup --standalone before notebook evaluation; setup resolves dependencies explicitly.")))
           classpath (classpath-duplicates! flags)
           command (build-command id flags out-root)]
-      (run-command! command (runtime-working-directory flags))
+      (run-command! command (runtime-working-directory flags)
+                    (if external-pin
+                      {"PRF_EVM_PIN" (:revision external-pin)
+                       "PRF_EVM_SOURCE_PIN" (:source-revision external-pin)
+                       "PRF_EVM_EVIDENCE_PIN" (:evidence-revision external-pin)}
+                      {}))
       (let [result (verify-output! id out-root)
             record {:notebook/id id
                     :notebook/class category
                     :notebook/path (:path entry)
                     :source/revision (source-revision repo-root)
+                    :source/tree-sha256 (source-tree-sha256)
+                    :source/file-sha256 (sha256-file (.resolve repo-root (:path entry)))
                     :prf-host/revision (when (= category :prf-hosted)
                                          (command-output ["git" "rev-parse" "HEAD"] (host-path)))
                     :resource/root (normalized-classpath-entry (str resource-root))
@@ -512,6 +617,14 @@
                                           (verified-fixtures!))
                     :evaluation/status :passed
                     :evaluation/output result
+                    :evaluation/semantic
+                    {:expected-markers (:expected-markers result)
+                     :markers-found? (:markers-found? result)}
+                    :evaluation/rendered-output-sha256 (:sha256 result)
+                    :reproduction/command
+                    (str "bin/prf-notebooks run " (name id)
+                         (when (:prf-host flags) " --with-prf-host")
+                         (when (:packages flags) " --with-packages"))
                     :dependency/source-pins
                     (cond-> {}
                       (:prf-host flags)
@@ -519,6 +632,11 @@
                       (:packages flags)
                       (assoc :canonical (get-in config [:packages :canonical :git/sha])
                              :allocation (get-in config [:packages :allocation :git/sha])))
+                    :external/source-pins
+                    (when external-pin
+                      {:prf-evm (:revision external-pin)
+                       :prf-evm/qualification-source (:source-revision external-pin)
+                       :prf-evm/evidence-files (:evidence-revision external-pin)})
                     :namespace-check (when (:packages flags)
                                        {:prf.canonical :unique-on-classpath})
                     :dependency/classpath
@@ -531,6 +649,111 @@
               (with-out-str (pprint/pprint record)))
         (println (str "Notebook evaluation passed: " (name id)
                       "; record: qualifications/" (name id) ".edn"))))))
+
+(defn export-options [args]
+  (loop [remaining args out {}]
+    (if-let [arg (first remaining)]
+      (case arg
+        "--scope" (if-let [value (second remaining)]
+                    (recur (nnext remaining) (assoc out :scope (keyword value)))
+                    {:error :scope-required})
+        "--claim-bound" (if-let [value (second remaining)]
+                          (recur (nnext remaining) (assoc out :claim-bound value))
+                          {:error :claim-bound-required})
+        "--classification" (if-let [value (second remaining)]
+                              (recur (nnext remaining) (assoc out :classification value))
+                              {:error :classification-required})
+        "--output-root" (if-let [value (second remaining)]
+                           (recur (nnext remaining) (assoc out :output-root value))
+                           {:error :output-root-required})
+        "--output" (if-let [value (second remaining)]
+                     (recur (nnext remaining) (assoc out :output value))
+                     {:error :output-required})
+        {:error :unknown-option :option arg})
+      (cond
+        (nil? (:scope out)) {:error :scope-required}
+        (nil? (:output-root out)) {:error :output-root-required}
+        (nil? (:claim-bound out)) {:error :claim-bound-required}
+        (nil? (:classification out)) {:error :classification-required}
+        :else out))))
+
+(defn expected-source-pins [id]
+  (case (get-in config [:notebooks id])
+    :prf-hosted {:prf-host (get-in config [:prf-host :git/sha])}
+    :package-dependent {:canonical (get-in config [:packages :canonical :git/sha])
+                        :allocation (get-in config [:packages :allocation :git/sha])}
+    :standalone {}
+    nil))
+
+(defn- path-has-symlink-component? [^Path path]
+  (loop [current (.toAbsolutePath (.normalize path))]
+    (cond
+      (nil? current) false
+      (Files/isSymbolicLink current) true
+      :else (recur (.getParent current)))))
+
+(defn export-notebook! [id options]
+  (let [entry (or (get by-id id) (fail! (str "Unknown notebook id: " id)))
+        fixture-context (current-host-fixture-context id)
+        fixture-applicable? (= :prf-hosted (get-in config [:notebooks id]))
+        record-path (.resolve repo-root (str "qualifications/" (name id) ".edn"))
+        _ (when-not (Files/isRegularFile record-path (make-array LinkOption 0))
+            (fail! (str "No qualification artifact exists for " (name id))))
+        artifact (edn/read-string (slurp (.toFile record-path)))
+        output-root (Paths/get (or (:output-root options)
+                                   (str (.resolve repo-root (str ".cache/notebooks/" (name id)))))
+                               (make-array String 0))
+        decision (qualification/export-decision
+                  {:artifact artifact
+                   :context {:source-path (.resolve repo-root (:path entry))
+                             :source-label (:path entry)
+                             :output-root output-root
+                             :expected-pins (expected-source-pins id)
+                             :fixture-applicable? fixture-applicable?
+                             :expected-fixtures (when fixture-applicable?
+                                                  (get-in config [:prf-host :fixture-blobs]))
+                             :current-fixtures (:fixtures fixture-context)
+                             :dirty-host (:dirty-host fixture-context)
+                             :dirty-projection (:dirty-projection fixture-context)
+                             :dirty-fixtures (:dirty-fixtures fixture-context)
+                             :expected-host-revision (when fixture-applicable?
+                                                       (get-in config [:prf-host :git/sha]))
+                             :current-host-revision (:revision fixture-context)}
+                   :scope (:scope options)
+                   :claim-bound (:claim-bound options)
+                   :classification (:classification options)})
+        output (-> (Paths/get (or (:output options)
+                                  (str (.resolve repo-root (str ".cache/exports/" (name id) ".edn"))))
+                              (make-array String 0))
+                   .toAbsolutePath .normalize)]
+    (when-not (:allowed? decision)
+      (fail! (str "Export denied for " (name id) ": " (pr-str decision))))
+    (when (or (not (.startsWith output repo-root))
+              (path-has-symlink-component? output))
+      (fail! "Export destination must be inside the repository and have no symlinked path components."))
+    (when (Files/exists output (make-array LinkOption 0))
+      (fail! (str "Export destination already exists; choose a new output path: " output)))
+    (Files/createDirectories (.getParent output)
+                             (make-array java.nio.file.attribute.FileAttribute 0))
+    (when (or (not (.startsWith output repo-root))
+              (path-has-symlink-component? output))
+      (fail! "Export destination changed to an unsafe path during preparation."))
+    (let [manifest (with-out-str
+                     (pprint/pprint {:export/schema "prf-notebook-export.v1"
+                                     :export/scope (:scope options)
+                                     :export/status (:status decision)
+                                     :notebook/id id
+                                     :claim/bound (:claim-bound options)
+                                     :claim/classification (:classification options)
+                                     :projection (:projection decision)}))]
+      (with-open [stream (Files/newOutputStream
+                          output
+                          (into-array java.nio.file.OpenOption
+                                      [StandardOpenOption/CREATE_NEW
+                                       StandardOpenOption/WRITE]))]
+        (.write stream (.getBytes manifest "UTF-8"))))
+    (println (str "Export written: " (.relativize repo-root output)
+                  " (" (name (:status decision)) ")"))))
 
 (defn -main [& args]
   (validate-config!)
@@ -546,5 +769,12 @@
         "run" (let [[id & options] tail]
                 (when-not id (fail! "Use run <notebook-id> [--with-prf-host] [--with-packages]."))
                 (run-notebook! (keyword id) (parse-flags options)))
-      (fail! "Usage: prf-notebooks list | setup --standalone|--prf-host|--packages|--all | run <id> [opt-ins]"))
+        "export" (let [[id & options] tail]
+                   (when-not id
+                     (fail! "Use export <notebook-id> --scope illustrative|qualified [scope details]."))
+                   (let [parsed (export-options options)]
+                     (when (:error parsed)
+                       (fail! (str "Invalid export options: " (pr-str parsed))))
+                     (export-notebook! (keyword id) parsed)))
+      (fail! "Usage: prf-notebooks list | setup --standalone|--prf-host|--packages|--all | run <id> [opt-ins] | export <id> --scope illustrative|qualified --output-root <render-dir>"))
       (finally (shutdown-agents)))))

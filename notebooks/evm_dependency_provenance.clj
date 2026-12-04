@@ -177,11 +177,12 @@
 ;;
 ;; From the PRF repository root, regenerate a fresh qualification bundle with
 ;; the documented `examples/partial-fill/run-local.sh` command. The script
-;; reads the neighboring `prf-evm` checkout (or `PRF_EVM_ROOT`), records its
-;; submodule revisions, and writes a new manifest. This notebook checks the
-;; retained bundle only; it does not run Foundry/SP1 or fetch dependencies.
-;; Set `PRF_EVM_ROOT` to a `prf-evm` checkout before starting Clerk to compare
-;; the three direct library pins with `git submodule status` automatically.
+;; records its configured source and submodule revisions and writes a new
+;; manifest. This notebook checks the retained bundle only; it does not run
+;; Foundry/SP1 or fetch dependencies. Its optional live submodule comparison
+;; uses only the explicitly configured `PRF_EVM_ROOT`; it never discovers a
+;; neighboring checkout. The exact immutable `prf-evm` superproject revision
+;; is not pinned by this notebook repository.
 ;;
 ;; The EVM source archive retains `.gitmodules` but deliberately does not embed
 ;; the submodule working trees. Consequently, this retained bundle binds the

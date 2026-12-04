@@ -410,9 +410,10 @@
               (recur))))))
     (apply str (map #(format "%02x" (bit-and 0xff %)) (.digest digest)))))
 
-(defn- jj-output [& args]
-  (let [{:keys [exit out err]} (apply shell/sh "jj" args)]
-    (if (zero? exit) (str/trim out) (str "unavailable: " (str/trim err)))))
+(defn- git-revision []
+  (let [root (or (System/getenv "PRF_NOTEBOOKS_REPO") ".")
+        {:keys [exit out]} (shell/sh "git" "-C" root "rev-parse" "HEAD")]
+    (when (zero? exit) (str/trim out))))
 
 (def forensic-source-files
   ["notebooks/pro_rata_allocation_result.clj"
@@ -427,8 +428,7 @@
 (def forensic-record
   {:forensic-schema "forensic-record.v1"
    :classification "Deterministic PRF model calculation and evidence-chain reconstruction; not an on-chain slash or payment"
-   :jj-change-id (jj-output "log" "--no-graph" "-r" "@-" "-T" "change_id.short()")
-   :jj-working-copy-status (jj-output "status")
+   :source/git-commit (git-revision)
    :source-sha256 (into (sorted-map)
                         (map (fn [path] [path (file-sha256 path)]) forensic-source-files))
    :input allocation-input
@@ -443,8 +443,8 @@
     "Recompute each artifact identity hash."
     "Follow the evidence record references through the hash chain."
     "Check mechanism evidence violations and allocation claim results."]
-   :reproduction {:render "bb demo:public-lab --nb notebooks/pro_rata_allocation_result.clj --out site/out/lab"
-                  :interactive "clojure -M:with-sew -m notebooks.serve"
+   :reproduction {:render "bin/prf-notebooks run pro-rata-allocation-result --with-prf-host"
+                  :interactive "clojure -M:prf-host:serve"
                   :url "http://localhost:7777/notebooks/pro_rata_allocation_result"}})
 
 (clerk/html
