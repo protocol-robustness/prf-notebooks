@@ -6,6 +6,12 @@ evaluation record. It does not publish a site or change `RELEASE.edn`.
 The gate ignores status labels stored in the evaluation artifact. It recomputes
 the current notebook source hash, rendered output hashes, configured semantic
 markers, dependency pins, and (for PRF-hosted notebooks) fixture blob identities.
+For Clerk `index.edn`, the recorded SHA-256 is computed after replacing only
+process-local JVM object identity hashes inside serialized `#object[...]`
+records. Clerk emits those identities for function values, and they vary across
+identical renders; all other EDN content and all HTML output bytes remain
+hash-bound. Older evaluation records with raw EDN hashes must be rerun to use
+this policy.
 Fixture identities are checked against `data/notebook-runtime.edn`, the managed
 host's pinned Git revision, its `HEAD:<path>` blob or tree IDs, and a clean
 working-tree status for the entire managed host checkout. It also checks status

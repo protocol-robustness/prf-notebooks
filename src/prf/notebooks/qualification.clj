@@ -72,6 +72,31 @@
     (apply str (map #(format "%02x" (bit-and 0xff %))
                     (.digest digest (Files/readAllBytes path))))))
 
+(defn normalize-rendered-edn
+  "Remove JVM identity hashes from Clerk's EDN transport output.
+
+  Clerk serializes function values as #object records containing the process
+  identity hash twice. Those values do not affect the rendered notebook and
+  change between identical builds. Keep the object class and all other EDN
+  bytes bound while replacing only those process-local identities."
+  [content]
+  (str/replace content
+               #"(?s)#object\[[^\]]*\]"
+               (fn [object]
+                 (-> object
+                     (str/replace #"0x[0-9a-fA-F]+" "0x<process-local>")
+                     (str/replace #"@[0-9a-fA-F]+" "@<process-local>")))))
+
+(defn rendered-file-sha256 [^Path path]
+  (let [edn-output? (str/ends-with? (str (.getFileName path)) ".edn")
+        bytes (if edn-output?
+                (.getBytes (normalize-rendered-edn (slurp (.toFile path)))
+                           java.nio.charset.StandardCharsets/UTF_8)
+                (Files/readAllBytes path))
+        digest (MessageDigest/getInstance "SHA-256")]
+    (apply str (map #(format "%02x" (bit-and 0xff %))
+                    (.digest digest bytes)))))
+
 (defn- check [status reason bound evidence]
   {:status status :reason reason :bound bound :evidence (vec evidence)})
 
@@ -121,7 +146,7 @@
                                   (cond
                                     (not (Files/isRegularFile file (make-array LinkOption 0)))
                                     (check :blocked (str "Rendered output is missing: " filename) "Rendered identity only." [filename])
-                                    (not= expected (sha256-file file))
+                                    (not= expected (rendered-file-sha256 file))
                                     (check :fail (str "Rendered output hash mismatch: " filename) "Rendered identity only." [filename])
                                     :else (check :pass (str "Rendered output hash matches: " filename) "Rendered identity only." [filename]))))
                               output-hashes))

@@ -561,7 +561,8 @@
      :expected-markers expected-markers
      :markers-found? (every? #(str/includes? content %) expected-markers)
      :canonical/example-root expected-root
-     :sha256 (into {} (map (fn [f] [(.getName f) (sha256-file (.toPath f))]) files))}))
+     :sha256 (into {} (map (fn [f] [(.getName f)
+                                    (qualification/rendered-file-sha256 (.toPath f))]) files))}))
 
 (defn run-notebook! [id flags]
   (validate-config!)

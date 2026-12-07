@@ -48,6 +48,21 @@
     (is (= :invalid-dimension-record
            (:error (last (qualification/qualification-shape-errors projection)))))))
 
+(deftest clerk-edn-render-hash-ignores-only-process-local-object-identities
+  (let [root (temp-dir)
+        first-output (.resolve root "first.edn")
+        second-output (.resolve root "second.edn")
+        first-content "{:value #object[fixture.fn 0x123abc \\\"fixture.fn@123abc\\\"] :total 5}"
+        second-content "{:value #object[fixture.fn 0x987def \\\"fixture.fn@987def\\\"] :total 5}"]
+    (spit (.toFile first-output) first-content)
+    (spit (.toFile second-output) second-content)
+    (is (= (qualification/rendered-file-sha256 first-output)
+           (qualification/rendered-file-sha256 second-output)))
+    (spit (.toFile second-output)
+          "{:value #object[fixture.fn 0x987def \\\"fixture.fn@987def\\\"] :total 6}")
+    (is (not= (qualification/rendered-file-sha256 first-output)
+              (qualification/rendered-file-sha256 second-output)))))
+
 (deftest illustrative-export-requires-explicit-bounds
   (let [artifact {:notebook/id :yield-demo :dependency/source-pins {}}
         context {:source-path "/missing/source.clj"
@@ -103,7 +118,7 @@
                     :fixture/identities fixture-blobs
                     :dependency/source-pins {:prf-host "host-sha"}
                     :evaluation/output {:sha256 {"index.html" (runner/sha256-file html)
-                                                 "index.edn" (runner/sha256-file edn-file)}
+                                                 "index.edn" (qualification/rendered-file-sha256 edn-file)}
                                         :expected-markers ["Illustrative sequential model; not an observed protocol settlement"]}}
           checks (qualification/recompute-artifact-checks artifact context)]
       (is (every? #(contains? #{:pass :not-applicable} (:status %)) (vals checks)))
