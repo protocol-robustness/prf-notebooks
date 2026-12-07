@@ -896,9 +896,9 @@
     {:id :shortfall-forensics-qualification
      :title "Shortfall Forensics & Qualification"
      :question "Which checks ran, which failed, and what evidence supports each claim?"
-     :takeaway "Retained Y04/Y05 expectation mismatches remain failures; the workbench render does not qualify them."
-     :classification "Local replay/report audit with unresolved host behavior; no independent review or qualification."
-     :statement "See the linked retained-fixture audit for exact Y04/Y05 failures; economic opening/current statement is not established by these checks."
+     :takeaway "Retained Y04/Y05 fixture replays pass against the framework candidate; independent evidence and publication gates remain incomplete."
+     :classification "Local replay and projection audit; no external source authentication, researcher ratification, or publication qualification."
+     :statement "Y04/Y05 match retained expectations on the pinned framework candidate. The canonical opening/current statement remains unavailable; dimensions without independent evidence remain not-run."
      :reproduction "bin/prf-notebooks run yield-scenarios-workbench --with-prf-host"
      :members [:yield-scenarios-workbench :yield-shortfall-partial-withdrawal-fills]}]}}
  :archived-notebooks
