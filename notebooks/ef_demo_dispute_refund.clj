@@ -247,9 +247,17 @@
         [:div {:style {:background "#0f172a" :padding "12px" :borderRadius "6px"}}
          [:div {:style {:color "#94a3b8" :fontSize "11px" :textTransform "uppercase"}}
           "Forensic Evidence Root"]
-         [:div {:style {:fontSize "12px" :fontWeight 600 :color "#22c55e"
+         [:div {:style {:fontSize "12px" :fontWeight 600
+                        :color (if (and (string? (:evidence-root ev))
+                                        (seq (:evidence-root ev)))
+                                 "#22c55e"
+                                 "#94a3b8")
                         :fontFamily "monospace" :overflow "hidden" :textOverflow "ellipsis"}}
-          (str (subs (:evidence-root ev "") 0 24) "...")]]]
+          (let [root (:evidence-root ev)]
+            (if (and (string? root) (seq root))
+              (str (subs root 0 (min 24 (count root)))
+                   (when (> (count root) 24) "..."))
+              "Unavailable"))]]]
 
        ;; Event evidence records
        [:h4 {:style {:color "#f8fafc" :marginBottom "8px" :fontSize "14px"}}
