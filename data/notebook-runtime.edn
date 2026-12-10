@@ -2,7 +2,7 @@
  :prf-host
  {:git/url
   "https://github.com/protocol-robustness/protocol-robustness-framework.git",
-  :git/sha "12239ad7198dbcb9bcada8e31a0abf29f03f296a",
+  :git/sha "998f3e586c12cd82feafc823f95e9c6928629bc7",
   :fixture-blobs
   {"data/notebooks.edn" "ab12244a1267bb508d9526c09156f2ec86f59dcb"
    "data/fixtures/traces" "22c4a3b96a1ce49ebeda179dd89d86c37b8508d3"
@@ -16,7 +16,7 @@
   :allocation
   {:git/url
    "https://github.com/protocol-robustness/prf-pro-rata-allocation.git",
-   :git/sha "48e0b362748cd39d09994a8aa1496c668199aa74",
+   :git/sha "cf38de1ea4ef03654ee3de8bead56c32ef078b10",
    :deps/root "clj"}},
  :external-fixtures
  {:composed-pro-rata-v2-settlement

@@ -15,7 +15,7 @@
   {:extra-deps
    {protocol-robustness/framework
     {:git/url "https://github.com/protocol-robustness/protocol-robustness-framework.git"
-     :git/sha "12239ad7198dbcb9bcada8e31a0abf29f03f296a"}}}
+     :git/sha "998f3e586c12cd82feafc823f95e9c6928629bc7"}}}
 
   ;; Runtime code uses local roots from the managed cache; this Git coordinate
   ;; is the revision contract validated by scripts/notebooks.clj.
@@ -27,7 +27,7 @@
      :deps/root "clj"}
     prf/pro-rata-allocation
     {:git/url "https://github.com/protocol-robustness/prf-pro-rata-allocation.git"
-     :git/sha "48e0b362748cd39d09994a8aa1496c668199aa74"
+     :git/sha "cf38de1ea4ef03654ee3de8bead56c32ef078b10"
      :deps/root "clj"}}}
 
   :clerk
