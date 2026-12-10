@@ -15,7 +15,7 @@
   {:extra-deps
    {protocol-robustness/framework
     {:git/url "https://github.com/protocol-robustness/protocol-robustness-framework.git"
-     :git/sha "ace301a9463d10a01d1199042830b409dbd3a71d"}}}
+     :git/sha "7daab641fd5609adacd090d7f5af41c4c36ba4d5"}}}
 
   ;; Runtime code uses local roots from the managed cache; this Git coordinate
   ;; is the revision contract validated by scripts/notebooks.clj.

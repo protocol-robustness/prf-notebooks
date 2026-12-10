@@ -2,7 +2,7 @@
  :prf-host
  {:git/url
   "https://github.com/protocol-robustness/protocol-robustness-framework.git",
-  :git/sha "ace301a9463d10a01d1199042830b409dbd3a71d",
+  :git/sha "7daab641fd5609adacd090d7f5af41c4c36ba4d5",
   :fixture-blobs
   {"data/notebooks.edn" "ab12244a1267bb508d9526c09156f2ec86f59dcb"
    "data/fixtures/traces" "22c4a3b96a1ce49ebeda179dd89d86c37b8508d3"
