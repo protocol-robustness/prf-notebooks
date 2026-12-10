@@ -16,7 +16,7 @@
   :allocation
   {:git/url
    "https://github.com/protocol-robustness/prf-pro-rata-allocation.git",
-   :git/sha "cf38de1ea4ef03654ee3de8bead56c32ef078b10",
+   :git/sha "8676b0568a456ff323bed471e2f5ccc457063eae",
    :deps/root "clj"}},
  :external-fixtures
  {:composed-pro-rata-v2-settlement
