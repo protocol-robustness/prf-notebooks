@@ -1,0 +1,65 @@
+name: PRF Notebook Candidate Validation
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches:
+      - main
+      - marcgriffiths/pro-216-snq-01-03
+
+permissions:
+  contents: read
+
+jobs:
+  notebook-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      PRF_NOTEBOOKS_CACHE: ${{ runner.temp }}/prf-notebooks-cache
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: DeLaGuardo/setup-clojure@13.2
+        with:
+          cli: 1.12.0.1530
+          bb: 1.12.214
+
+      - name: Validate notebook registry and source paths
+        run: bin/prf-notebooks list
+
+      - name: Run notebook runner and qualification unit tests
+        env:
+          PRF_NOTEBOOKS_REPO: ${{ github.workspace }}
+        run: clojure -Srepro -M:test
+
+      - name: Resolve all declared notebook dependency groups
+        run: bin/prf-notebooks setup --all
+
+      - name: Evaluate standalone notebook
+        run: >-
+          bin/prf-notebooks run hardening-artifact
+          --output "${RUNNER_TEMP}/notebook-renders/hardening-artifact"
+
+      - name: Evaluate package-dependent notebook
+        run: >-
+          bin/prf-notebooks run portable-canonical-package --with-packages
+          --output "${RUNNER_TEMP}/notebook-renders/portable-canonical-package"
+
+      - name: Evaluate PRF-hosted notebook
+        run: >-
+          bin/prf-notebooks run report --with-prf-host
+          --output "${RUNNER_TEMP}/notebook-renders/report"
+
+      - name: Retain representative rendered outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: notebook-candidate-renders
+          path: ${{ runner.temp }}/notebook-renders
+          if-no-files-found: ignore
