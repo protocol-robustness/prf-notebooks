@@ -386,9 +386,13 @@
     (apply str (map #(format "%02x" (bit-and 0xff %)) (.digest digest)))))
 
 (defn- git-revision []
-  (let [root (or (System/getenv "PRF_NOTEBOOKS_REPO") ".")
-        {:keys [exit out]} (shell/sh "git" "-C" root "rev-parse" "HEAD")]
-    (when (zero? exit) (str/trim out))))
+  (let [root (or (System/getenv "PRF_NOTEBOOKS_REPO") ".")]
+    (try
+      (let [{:keys [exit out]} (shell/sh "git" "-C" root "rev-parse" "HEAD")]
+        (when (zero? exit) (str/trim out)))
+      (catch java.io.IOException _
+        ;; The runner's source-file hashes remain available when Git is absent.
+        nil))))
 
 (def forensic-source-files
   ["notebooks/yield_shortfall_partial_withdrawal_fills.clj"
