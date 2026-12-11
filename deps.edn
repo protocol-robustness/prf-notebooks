@@ -8,11 +8,14 @@
  {:test {:extra-paths ["test"]
          :main-opts ["-m" "prf.notebooks.test-runner"]}
 
+  :shortfall-test {:extra-paths ["test"]
+                   :main-opts ["-m" "prf.notebooks.shortfall-test-runner"]}
+
   :prf-host
   {:extra-deps
    {protocol-robustness/framework
     {:git/url "https://github.com/protocol-robustness/protocol-robustness-framework.git"
-     :git/sha "0c0134c4b34f121c8b2201657270198425f89f28"}}}
+     :git/sha "3f16b7e11e35e7a4e76d0ea37ee6064c1b8bf0b8"}}}
 
   ;; Runtime code uses local roots from the managed cache; this Git coordinate
   ;; is the revision contract validated by scripts/notebooks.clj.
@@ -24,7 +27,7 @@
      :deps/root "clj"}
     prf/pro-rata-allocation
     {:git/url "https://github.com/protocol-robustness/prf-pro-rata-allocation.git"
-     :git/sha "48e0b362748cd39d09994a8aa1496c668199aa74"
+     :git/sha "8676b0568a456ff323bed471e2f5ccc457063eae"
      :deps/root "clj"}}}
 
   :clerk

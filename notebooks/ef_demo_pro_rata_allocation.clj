@@ -590,9 +590,14 @@
               (recur))))))
     (apply str (map #(format "%02x" (bit-and 0xff %)) (.digest digest)))))
 
-(defn- jj-output [& args]
-  (let [{:keys [exit out err]} (apply shell/sh "jj" args)]
-    (if (zero? exit) (str/trim out) (str "unavailable: " (str/trim err)))))
+(defn- git-revision []
+  (let [root (or (System/getenv "PRF_NOTEBOOKS_REPO") ".")]
+    (try
+      (let [{:keys [exit out]} (shell/sh "git" "-C" root "rev-parse" "HEAD")]
+        (when (zero? exit) (str/trim out)))
+      (catch java.io.IOException _
+        ;; The runner's source-file hashes remain available when Git is absent.
+        nil))))
 
 (def forensic-source-files
   ["notebooks/ef_demo_pro_rata_allocation.clj"
@@ -610,8 +615,7 @@
 (def forensic-record
   {:forensic-schema "forensic-record.v1"
    :classification "Local deterministic allocation and evidence-DAG walkthrough; not an on-chain slash or payment"
-   :jj-change-id (jj-output "log" "--no-graph" "-r" "@-" "-T" "change_id.short()")
-   :jj-working-copy-status (jj-output "status")
+   :source/git-commit (git-revision)
    :source-sha256 (into (sorted-map)
                         (map (fn [path] [path (file-sha256 path)]) forensic-source-files))
    :input allocation-input
@@ -630,8 +634,8 @@
    :qualification-boundary
    {:signature "demo-signing-fn returns deterministic placeholder bytes; no cryptographic signature is produced"
     :not-established ["external authority" "live slash" "on-chain execution" "recipient payment"]}
-   :reproduction {:render "bb demo:public-lab --nb notebooks/ef_demo_pro_rata_allocation.clj --out site/out/lab"
-                  :interactive "clojure -M:with-sew -m notebooks.serve"
+   :reproduction {:render "bin/prf-notebooks run ef-demo-pro-rata-allocation --with-prf-host"
+                  :interactive "clojure -M:prf-host:serve"
                   :url "http://localhost:7777/notebooks/ef_demo_pro_rata_allocation"}})
 
 (clerk/html
