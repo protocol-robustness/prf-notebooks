@@ -2,12 +2,12 @@
  :prf-host
  {:git/url
   "https://github.com/protocol-robustness/protocol-robustness-framework.git",
-  :git/sha "d9566159940e834096829bd0790d4da176378469",
-  :classpath-alias :cli,
+  :git/sha "1b78c9a1d18be920539a40eb10130a3428a66376",
+  :classpath-alias [:cli :with-concepts],
   :fixture-blobs
   {"data/notebooks.edn" "ab12244a1267bb508d9526c09156f2ec86f59dcb"
    "data/fixtures/traces" "22c4a3b96a1ce49ebeda179dd89d86c37b8508d3"
-   "data/fixtures/golden" "502d39944c2df2ad90e9984a7e31a41576a7944f"
+   "data/fixtures/golden" "1b444415eccf2662f56539fe76847ecafabddb07"
    "data/fixtures/suites" "560de15cfb10af9b682d86bacfab94a2e81f23f1"}},
  :packages
  {:canonical
@@ -19,6 +19,26 @@
    "https://github.com/protocol-robustness/prf-pro-rata-allocation.git",
    :git/sha "cf38de1ea4ef03654ee3de8bead56c32ef078b10",
    :deps/root "clj"}},
+ :external-applications
+ {:sew
+  {:git/url "https://github.com/Sew-Protocol/prf-sew-model-extensions.git",
+   :git/sha "ec84dc9831329a77bdf3a23d720c167fb83314f6",
+   :declared-prf-core-revision "4c4b9ac4b3bbbac3e44a47cb4df7d5197bee7dc3",
+   :prf-core {:git/url "https://github.com/protocol-robustness/protocol-robustness-framework.git",
+              :git/sha "4c4b9ac4b3bbbac3e44a47cb4df7d5197bee7dc3",
+              :classpath-alias [:cli :with-sew],
+              :fixture-blobs
+              {"data/notebooks.edn" "ab12244a1267bb508d9526c09156f2ec86f59dcb"
+               "data/fixtures/traces" "22c4a3b96a1ce49ebeda179dd89d86c37b8508d3"
+               "data/fixtures/golden" "8b99e9059b8398e7904af830418404207d09c6e6"
+               "data/fixtures/suites" "560de15cfb10af9b682d86bacfab94a2e81f23f1"}},
+   :packages {:protocol-model "packages/sew-protocol-model"
+              :reference-validation "extensions/sew-reference-validation"
+              :pro-rata-economics "extensions/sew-pro-rata-economics"
+              :pro-rata-slashing "extensions/sew-pro-rata-slashing"
+              :research-models "extensions/sew-research-models"
+              :yield-integration "extensions/sew-yield-integration"},
+   :override-prf-core-with-qualified-compatible-core? true}},
  :qualification-roots
  {:portable-canonical-package
   "0937f59db7f2eb1089af353ac0b66fda237aaecbfc60eb6cd39caed8d296629b"},
@@ -26,51 +46,51 @@
  {:read-only-reachability :prf-hosted,
   :not-admitted :prf-hosted,
   :report :prf-hosted,
-  :state-after-assurance-workbench :prf-hosted,
+  :state-after-assurance-workbench :external-application,
   :equilibrium-artifact :prf-hosted,
   :game-theory-artifact :prf-hosted,
   :composed-pro-rata-v2-settlement :prf-hosted,
   :verification-overview :standalone,
-  :withdrawal-observatory :standalone,
+  :withdrawal-observatory :prf-hosted,
   :consecutive-concurrency-workbench :prf-hosted,
   :yield-shortfall-partial-withdrawal-fills :prf-hosted,
   :protocol-provenance :prf-hosted,
   :research-network-work-binding :prf-hosted,
   :benchmark-protocol-robustness :prf-hosted,
   :concept-configuration :prf-hosted,
-  :workbench-v2 :prf-hosted,
-  :dispute-resolution :prf-hosted,
+  :workbench-v2 :external-application,
+  :dispute-resolution :external-application,
   :canonical-cancellation :prf-hosted,
   :resubmission-chain :prf-hosted,
   :canonical-framing :prf-hosted,
   :clean-room-not-admitted :prf-hosted,
   :researcher-interaction-topology :prf-hosted,
   :evm-dependency-provenance :prf-hosted,
-  :world-structure-workbench :prf-hosted,
+  :world-structure-workbench :external-application,
   :notebook-comparison :prf-hosted,
-  :not-governance :prf-hosted,
+  :not-governance :external-application,
   :invariant-failures :prf-hosted,
   :evidence-graph-viewer :prf-hosted,
   :allocation-activation :prf-hosted,
   :authorization-chain :prf-hosted,
-  :ef-demo-pro-rata-allocation :prf-hosted,
+  :ef-demo-pro-rata-allocation :external-application,
   :xtdb-overview :prf-hosted,
   :yield-scenarios-workbench :prf-hosted,
   :telemetry :prf-hosted,
   :demo-reorder-chain :prf-hosted,
   :partial-liquidity-recovery :prf-hosted,
   :hardening-artifact :standalone,
-  :security-validation-notebook :prf-hosted,
+  :security-validation-notebook :external-application,
   :reproduction-comparability :prf-hosted,
   :research-resolution :prf-hosted,
   :reachability-and-ratification :prf-hosted,
-  :ef-demo-dispute-refund :prf-hosted,
+  :ef-demo-dispute-refund :external-application,
   :demo-adversarial-escalation :prf-hosted,
-  :appealed-escrow-walkthrough :prf-hosted,
+  :appealed-escrow-walkthrough :external-application,
   :evaluate-pro-rata-allocation :prf-hosted,
   :xtdb-temporal-explorer :prf-hosted,
-  :appeal-analysis :prf-hosted,
-  :pro-rata-allocation-result :prf-hosted,
+  :appeal-analysis :external-application,
+  :pro-rata-allocation-result :external-application,
   :yield-demo :prf-hosted,
   :portable-canonical-package :package-dependent,
   :counterfactual-pairs :prf-hosted,
@@ -78,4 +98,12 @@
   :demo-multi-epoch-cartel :standalone,
   :demo-liquidity-shortfall :standalone,
   :demo-short-circuit :prf-hosted,
-  :network-checkpoint-head-observation :standalone}}
+  :network-checkpoint-head-observation :standalone,
+  :withdrawal-policy-comparison :prf-hosted,
+  :anatomy-of-a-transaction :prf-hosted,
+  :manifest-to-outcome :prf-hosted,
+  :pro-rata-programme-progression :prf-hosted,
+  :pro-rata-multi-actor-rounding :prf-hosted,
+  :independently-examine-allocation :prf-hosted,
+  :portable-pro-rata-allocation :package-dependent,
+  :cross-application-pro-rata-capability :prf-hosted}}

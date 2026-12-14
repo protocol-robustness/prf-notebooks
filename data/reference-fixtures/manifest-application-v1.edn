@@ -1,0 +1,69 @@
+{:fixture/schema "prf.notebook-reference-fixture.v1"
+ :fixture/id :fx-03-manifest-defined-pro-rata-application
+ :family/id :fx-03-manifest-defined-applications
+ :fixture/status :candidate
+ :fixture/semantics :presentation-reference-only
+ :fixture/note "This fixture relates pinned manifest, use-case and allocation-vector identities. It does not copy or redefine their contents, and does not claim an application manifest binds the use-case execution."
+ :presentation
+ {:artifacts
+  [{:artifact/id :manifest-to-outcome-notebook
+    :path "notebooks/manifest_to_outcome.clj"
+    :sha256 "009d8ec495e1c5a91b92cf6431b55c9b746d161eb03043c740037680aa21e765"
+    :category :executable-presentation}
+   {:artifact/id :manifest-to-outcome-render
+    :path "qualifications/manifest-to-outcome.edn"
+    :sha256 "bc266bd8e0af9d52432f36ac93fec13f5eca7551e2d1a4713e09ecf84766b3d5"
+    :category :local-render-evidence}]
+  :relationships
+  [{:fixture/id :fx-03-manifest-defined-pro-rata-application
+    :artifact/id :manifest-to-outcome-notebook
+    :relation :presented-by}
+   {:artifact/id :manifest-to-outcome-notebook
+    :related-to :manifest-to-outcome-render
+    :relation :locally-rendered-as}]}
+ :source
+ {:repository "https://github.com/protocol-robustness/protocol-robustness-framework.git"
+  :revision "1b78c9a1d18be920539a40eb10130a3428a66376"
+  :artifacts
+  [{:artifact/id :foundation-concepts-manifest
+    :path "examples/manifests/foundation-concepts.edn"
+    :sha256 "04f78cb282c2620377a8e7d30653a6ff07900b662176775334fc2513352caa53"
+    :category :conformance}
+   {:artifact/id :pro-rata-use-case-registry
+    :path "examples/use-cases/pro-rata-allocation/registry.edn"
+    :sha256 "89a961c659c3d2f97359887fa705fd9594e3f1668bfcc56d60fba6ea170e6368"
+    :category :application}
+   {:artifact/id :pro-rata-use-case-definition
+    :path "examples/use-cases/pro-rata-allocation/definitions/pro-rata_allocation.edn"
+    :sha256 "d101fc2f34e081b105bb425dce9ca155fad5ef60f0913872ecb9eb4feaee8df0"
+    :category :application}
+   {:artifact/id :allocation-vector-generator
+    :path "framework/src/resolver_sim/allocation/vectors.clj"
+    :sha256 "2217caf5756ed059d7f790d8303cce82019d2ffd82f44a0b8fc261a3f8c8a359"
+    :category :conformance}
+   {:artifact/id :allocation-kernel
+    :path "framework/src/resolver_sim/allocation/kernel.clj"
+    :sha256 "4016f14c79fe449a6c7a9dd46bd75ca2615bcabfcbe20bbedde4c8cf0aa74966"
+    :category :conformance}
+   {:artifact/id :application-binding-verifier
+    :path "framework/src/resolver_sim/manifest/application_binding.clj"
+    :sha256 "9bafcf44405ac17dc288095d34302a25c97eaaeaba6e72cca817dee80cd0f4c0"
+    :category :application}]}
+ :relationships
+ [{:fixture/id :manifest-catalogue
+   :artifact/id :foundation-concepts-manifest
+   :relation :resolves-through-pinned-catalogue}
+  {:fixture/id :pro-rata-use-case
+   :artifact/id :pro-rata-use-case-definition
+   :relation :separate-application-definition}
+  {:fixture/id :a-vs-b-plus-c-happy-path
+   :artifact/id :allocation-vector-generator
+   :relation :successful-executable-example}
+  {:fixture/id :a-vs-b-plus-c-proportionality-failure
+   :artifact/id :allocation-vector-generator
+   :relation :adversarial-executable-variation}]
+ :coverage
+ {:included [:manifest-resolution :use-case-definition :application-binding-interface
+              :allocation-execution :adversarial-variation :source-pinning]
+  :deferred [:application-profile-manifest-for-this-use-case
+             :capability-execution-from-binding :authority :admission :settlement]}}

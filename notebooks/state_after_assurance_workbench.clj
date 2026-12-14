@@ -13,7 +13,7 @@
 ;; **Companions:**
 ;; - `notebooks/canonical_cancellation` — the cancellation binding contract
 ;; - `notebooks/not_admitted` — the admission boundary
-;; - `notebooks/ef_demo_pro_rata_allocation` — pro-rata allocation walkthrough
+;; - `notebooks/external/ef_demo_pro_rata_allocation` — Sew application pro-rata walkthrough (external profile)
 
 ^{:nextjournal.clerk/toc true
   :nextjournal.clerk/dark-mode true

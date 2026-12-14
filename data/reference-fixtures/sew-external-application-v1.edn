@@ -1,0 +1,67 @@
+{:fixture/schema "prf.notebook-reference-fixture.v1"
+ :fixture/id :fx-09-sew-external-application
+ :family/id :fx-09-sew-external-application
+ :family/status :candidate
+ :fixture/semantics :presentation-reference-only
+ :fixture/note "This family identifies the source-pinned Sew adapters as an external PRF consumer. The standard notebook host does not load these adapters; the opt-in local external-application profile pins them with Sew's declared compatible PRF-core revision. This remains a local build profile rather than shared-host or public qualification."
+ :source
+ {:repository "https://github.com/Sew-Protocol/prf-sew-model-extensions.git"
+  :revision "ec84dc9831329a77bdf3a23d720c167fb83314f6"
+  :artifacts
+  [{:artifact/id :sew-pro-rata-adapter
+    :path "extensions/sew-pro-rata-economics/src/resolver_sim/protocols/sew/pro_rata/economics.clj"
+    :sha256 "647e787bda8c712830efdd388e9132d15654191c66b380fc62a99758c2c0b06c"
+    :category :application}
+   {:artifact/id :sew-pro-rata-adapter-tests
+    :path "extensions/sew-pro-rata-economics/test/resolver_sim/protocols/sew/pro_rata/economics_adapter_test.clj"
+    :sha256 "78106d743324502eaea3c24d57f17d6bde13fe529a43f140850c39c24c8d3397"
+    :category :conformance}
+   {:artifact/id :sew-pro-rata-slashing-adapter
+    :path "extensions/sew-pro-rata-slashing/src/resolver_sim/protocols/sew/evidence/slashing.clj"
+    :sha256 "f35f5af83832feeb9d3a31d62f28ba495fe7980fe795e4647a0eb6715ef7ecec"
+    :category :application}
+   {:artifact/id :sew-pro-rata-evidence-adapter
+    :path "extensions/sew-pro-rata-slashing/src/resolver_sim/protocols/sew/pro_rata/evidence.clj"
+    :sha256 "4a8a7977d74ce581f485e1417782e808a69b93bc88232022eb82afb656543a34"
+    :category :application}
+   {:artifact/id :sew-yield-integration
+    :path "extensions/sew-yield-integration/src/resolver_sim/protocols/sew/yield_extension.clj"
+    :sha256 "391416891782b081433247d72f1e0f5305f3d27d20439406ec28deef592b8601"
+    :category :application}
+   {:artifact/id :sew-escalation-economics-model
+    :path "extensions/sew-research-models/src/resolver_sim/protocols/sew/research_models/escalation_economics.clj"
+    :sha256 "6532a37fc0acad691aa16d95e125b2aa448770d1d9c7069b00a716e5c90ba070"
+    :category :application}]}
+ :relationships
+ [{:fixture/id :cross-application-pro-rata-capability-001
+   :path "data/reference-fixtures/cross-application-capability-v1.edn"
+   :sha256 "2eefe28f20978025f2551a9b088507a48a25f7bb368d72e4fa3c33a69e97c50c"
+   :relation :sew-is-the-separately-pinned-external-application}
+  {:artifact/id :sew-pro-rata-adapter-tests
+   :relation :source-pinned-adapter-conformance}
+  {:artifact/id :sew-pro-rata-adapter
+   :relation :delegates-to-versioned-prf-allocation-api}
+  {:artifact/id :sew-escalation-economics-model
+   :relation :consumed-by-appeal-analysis-notebook}]
+ :qualification
+ {:package-test {:status :passed-locally
+                  :tests 6
+                  :assertions 35
+                  :scope :source-pinned-adapter-package}
+                     :external-profile {:status :local-build-only
+                     :included-packages [:protocol-model :pro-rata-economics
+                                         :pro-rata-slashing
+                                         :research-models
+                                         :yield-integration]
+                     :prf-core-revision "4c4b9ac4b3bbbac3e44a47cb4df7d5197bee7dc3"
+                     :prf-core-source :sew-declared-compatible-pin}
+  :notebook-host-runtime :not-qualified
+  :standard-host-prf-core-pin-differs? true
+  :external-profile-passing-notebooks 11}
+ :coverage
+  {:included [:external-application-identity :source-pinning
+              :adapter-conformance-reference :shared-allocation-api
+              :separate-yield-integration-package
+              :separate-research-models-package]
+  :deferred [:notebook-host-integration :unified-prf-core-pin
+             :deployed-sew-settlement]}}

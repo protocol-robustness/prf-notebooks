@@ -411,26 +411,56 @@
     (apply str (map #(format "%02x" (bit-and 0xff %)) (.digest digest)))))
 
 (defn- jj-output [& args]
-  (let [{:keys [exit out err]} (apply shell/sh "jj" args)]
+  (let [notebook-root (or (System/getProperty "prf.notebooks.root") ".")
+        {:keys [exit out err]} (apply shell/sh (concat ["jj" "-R" notebook-root] args))]
     (if (zero? exit) (str/trim out) (str "unavailable: " (str/trim err)))))
 
+(defn- source-file [root relative-path]
+  (when-not root
+    (throw (ex-info "Forensic source root is unavailable"
+                    {:relative-path relative-path})))
+  (let [relative-path (str/replace-first relative-path #"^framework/" "")
+        candidates [relative-path (str "framework/" relative-path)]
+        file (some (fn [path]
+                     (let [candidate (io/file root path)]
+                       (when (.isFile candidate) candidate)))
+                   candidates)]
+    (when-not file
+      (throw (ex-info "Forensic source file is unavailable"
+                      {:root root :relative-path relative-path})))
+    (str file)))
+
+(def notebook-root (System/getProperty "prf.notebooks.root"))
+(def host-root (System/getProperty "user.dir"))
+(def sew-model-root (System/getProperty "prf.sew.model.root"))
+(def sew-slashing-root (System/getProperty "prf.sew.pro-rata-slashing.root"))
+
 (def forensic-source-files
-  ["notebooks/pro_rata_allocation_result.clj"
-   "resolver_sim/protocols/sew/economics.clj"
-   "resolver_sim/protocols/sew/types.clj"
-   "resolver_sim/protocols/sew/evidence/slashing.clj"
-   "src/resolver_sim/pro_rata/evaluation.clj"
-   "src/resolver_sim/pro_rata/evidence.clj"
-   "src/resolver_sim/hash/canonical.clj"
-   "deps.edn"])
+  {"notebook/notebooks/pro_rata_allocation_result.clj"
+   (source-file notebook-root "notebooks/pro_rata_allocation_result.clj")
+   "sew-model/src/resolver_sim/protocols/sew/economics.clj"
+   (source-file sew-model-root "src/resolver_sim/protocols/sew/economics.clj")
+   "sew-model/src/resolver_sim/protocols/sew/types.clj"
+   (source-file sew-model-root "src/resolver_sim/protocols/sew/types.clj")
+   "sew-pro-rata-slashing/src/resolver_sim/protocols/sew/evidence/slashing.clj"
+   (source-file sew-slashing-root "src/resolver_sim/protocols/sew/evidence/slashing.clj")
+   "prf-host/src/resolver_sim/pro_rata/evaluation.clj"
+   (source-file host-root "src/resolver_sim/pro_rata/evaluation.clj")
+   "prf-host/src/resolver_sim/pro_rata/evidence.clj"
+   (source-file host-root "src/resolver_sim/pro_rata/evidence.clj")
+   "prf-host/src/resolver_sim/hash/canonical.clj"
+   (source-file host-root "src/resolver_sim/hash/canonical.clj")
+   "prf-host/deps.edn"
+   (source-file host-root "deps.edn")})
 
 (def forensic-record
-  {:forensic-schema "forensic-record.v1"
+  {:forensic-schema "forensic-record.v2"
    :classification "Deterministic PRF model calculation and evidence-chain reconstruction; not an on-chain slash or payment"
    :jj-change-id (jj-output "log" "--no-graph" "-r" "@-" "-T" "change_id.short()")
    :jj-working-copy-status (jj-output "status")
    :source-sha256 (into (sorted-map)
-                        (map (fn [path] [path (file-sha256 path)]) forensic-source-files))
+                        (map (fn [[path source]] [path (file-sha256 source)])
+                             forensic-source-files))
    :input allocation-input
    :artifacts {:projection-hash (:projection-hash projection-artifact)
                :allocation-result-hash (:allocation-result-hash result-artifact)

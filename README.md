@@ -35,10 +35,25 @@ bin/prf-notebooks is the setup and evaluation entry point. It works when invoked
 
     bin/prf-notebooks list
     bin/prf-notebooks setup --standalone
+    bin/prf-notebooks setup --external-application
     bin/prf-notebooks run hardening-artifact
 
     bin/prf-notebooks run portable-canonical-package --with-packages
     bin/prf-notebooks run report --with-prf-host
+    bin/prf-notebooks run ef-demo-pro-rata-allocation --with-external-application
+    bin/prf-notebooks run appeal-analysis --with-external-application
+    bin/prf-notebooks build-homepage
+
+The eleven notebooks that directly use Sew APIs run in a separate source-pinned
+external application profile. The runner pins Sew's protocol model,
+pro-rata economics, slashing adapters, research models, and yield integration
+alongside the PRF core revision declared by Sew (`4c4b9ac`). The ordinary PRF
+host stays pinned to `1b78c9a`. These local builds do not qualify loading Sew in
+the shared Clerk server or public hosting.
+
+`build-homepage` renders the visitor hub using the pinned PRF host and records
+its source digests and dependency revision in
+`qualifications/research-lab-homepage.edn`.
 
 Start the repository-owned Clerk server from this checkout with the pinned PRF
 implementation on its classpath:
@@ -64,7 +79,7 @@ The public PRF website serves Clerk through infrastructure-managed services.
 That deployment is configured separately in the `infra` repository and must
 pin this repository's immutable revision before it can serve these sources.
 
-The registry classifies every entry as standalone, package-dependent, or prf-hosted. Standalone dependency resolution is an explicit setup --standalone step. Package and PRF host options are explicit opt-ins; if a managed checkout is missing, that selected command prepares it at the locked revision before evaluation. setup --packages, setup --prf-host, and setup --all prepare sources and resolve dependencies ahead of evaluation.
+The registry classifies every entry as standalone, package-dependent, PRF-hosted, or external-application. Standalone dependency resolution is an explicit setup `--standalone` step. Package, PRF-host, and external-application options are explicit opt-ins; if a managed checkout is missing, that selected command prepares it at the locked revision before evaluation. `setup --packages`, `setup --prf-host`, `setup --external-application`, and `setup --all` prepare sources and resolve dependencies ahead of evaluation. External-application runs use the source pin declared by that application and remain separate from the ordinary PRF-host profile.
 
 `bin/prf-notebooks list` validates that every runnable registry entry has a
 source file in this repository. Archived metadata lives under
@@ -77,7 +92,7 @@ Before proposing source changes, validate the registry and runner:
     bin/prf-notebooks list
     PRF_NOTEBOOKS_REPO="$PWD" clojure -Srepro -M:test
 
-Sources are cached under ~/.cache/prf-notebooks, or under PRF_NOTEBOOKS_CACHE. The runner only creates and checks out directories inside this managed cache. It does not change an existing PRF checkout. The framework URL, immutable revision, and runtime classpath alias are locked in data/notebook-runtime.edn and checked against deps.edn before setup or evaluation. The runner projects the selected alias's source paths and pinned external packages from that exact framework checkout into its managed runtime source, keeping the dependency graph immutable.
+Sources are cached under ~/.cache/prf-notebooks, or under PRF_NOTEBOOKS_CACHE. The runner only creates and checks out directories inside this managed cache. It does not change an existing PRF checkout. The framework URL, immutable revision, and runtime classpath alias or ordered alias list are locked in data/notebook-runtime.edn and checked against deps.edn before setup or evaluation. The runner projects the selected aliases' source paths and pinned external packages from that exact framework checkout into its managed runtime source, keeping the dependency graph immutable.
 
 The runner passes the managed PRF root as the JVM user.dir for hosted notebooks. Relative reads of PRF-owned data/, etc/, results/, and scenarios/ therefore resolve against that explicit root regardless of the caller's directory. Qualification records include the actual source revision, fixture tree identities, normalized resolved classpath, output marker checks, and output hashes.
 

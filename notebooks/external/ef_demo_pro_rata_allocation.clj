@@ -1,9 +1,9 @@
-;; # Ethereum Foundation Demo — Pro-Rata Allocation with Evidence DAG
+;; # Sew Application — Pro-Rata Allocation with Evidence DAG
 ;;
 ;; **Scenario:** Slashing → Pro-Rata Allocation → Attestation DAG → Resolution
 ;;
-;; **Framework:** Protocol Robustness Framework (PRF) — adversarial multi-actor scenario testing
-;; for slashing allocation and evidence verification.
+;; **Framework:** PRF evidence and allocation components applied to a Sew-specific
+;; slashing example.
 ;;
 ;; **What this demonstrates:**
 ;; 1. A pro-rata allocation computation from a slashing event
@@ -15,7 +15,7 @@
 ^{:nextjournal.clerk/toc true
   :nextjournal.clerk/visibility {:code :fold :result :show}
   :nextjournal.clerk/dark-mode true}
-(ns notebooks.ef-demo-pro-rata-allocation
+(ns notebooks.external.ef-demo-pro-rata-allocation
   (:require [clojure.java.io :as io]
             [clojure.java.shell :as shell]
             [clojure.string :as str]
@@ -23,6 +23,7 @@
             [resolver-sim.hash.canonical :as hc]
             [resolver-sim.protocols.sew.types :as types]
             [resolver-sim.protocols.sew.economics :as sew-econ]
+            [resolver-sim.protocols.sew.pro-rata.economics-extension]
             [resolver-sim.evidence.attestation :as att]
             [resolver-sim.evidence.attestation-dag :as adag]
             [resolver-sim.evidence.attestation-registry :as ar]
@@ -30,6 +31,10 @@
             [resolver-sim.pro-rata.evaluation :as pro-rata-evaluation]
             [resolver-sim.pro-rata.evidence :as pro-rata-evidence])
   (:import [java.security MessageDigest]))
+
+^{:nextjournal.clerk/visibility {:code :hide :result :show}}
+(clerk/md
+ "**Ownership and enforcement boundary.** This Sew application example loads its model and pro-rata adapter from the separately pinned Sew model-extensions repository, then uses PRF allocation and evidence components. Its external-application profile resolves PRF core to Sew's declared compatible revision `4c4b9ac`, separately from the notebook's standard `1b78c9a` host pin. This is a local model and evidence-DAG walkthrough; it does not establish deployed contract enforcement or shared-server compatibility.")
 
 ;; ===========================================================================
 ;; 1. Slashing Event — Allocation Problem
@@ -49,7 +54,7 @@
  [:div {:style {:background "#0f172a" :color "#e2e8f0" :padding "28px"
                 :fontFamily "Inter, JetBrains Mono, sans-serif"}}
   [:h1 {:style {:marginTop 0 :color "#ffffff" :fontSize "36px"}}
-   "Ethereum Foundation Demo"]
+   "Sew Application Example"]
   [:p {:style {:color "#7ADDDC" :fontWeight 700 :fontSize "18px"}}
    "Pro-Rata Allocation — Slashing → Attestation DAG → Resolution"]
   [:div {:style {:display "grid" :gap "16px" :marginTop "20px"}}
@@ -474,25 +479,33 @@
    [:div {:style {:background "#052e16" :border "1px solid #166534" :borderRadius "6px" :padding "10px"}}
     [:div {:style {:display "flex" :justifyContent "space-between" :alignItems "center" :marginBottom "6px"}}
      [:span {:style {:color "#7ADDDC" :fontWeight 700 :fontSize "12px"}} "Alice's Attestation"]
-     [:span {:style {:color "#22c55e" :fontWeight 700 :fontSize "11px"}} "✓ RESOLVED"]]
+     [:span {:style {:color (if (:valid? resolved-alice) "#22c55e" "#ef4444")
+                     :fontWeight 700 :fontSize "11px"}}
+      (if (:valid? resolved-alice) "✓ RESOLVED" "✗ FAILED")]]
     (if (:valid? resolved-alice)
       [:div {:style {:fontSize "11px"}}
        [:div {:style {:color "#94a3b8"}} "hash match: " [:span {:style {:color "#22c55e"}} (:hash-ok? (:checks resolved-alice))]]
        [:div {:style {:color "#94a3b8"}} "type match:  " [:span {:style {:color "#22c55e"}} (:type-ok? (:checks resolved-alice))]]
        [:div {:style {:color "#94a3b8"}} "signature:   " [:span {:style {:color (if (:signature-valid? (:checks resolved-alice)) "#22c55e" "#ef4444")}}
-                                                            (:signature-valid? (:checks resolved-alice))]]])]
+                                                            (:signature-valid? (:checks resolved-alice))]]]
+      [:div {:style {:color "#f87171" :fontSize "11px"}}
+       "Attestation resolution failed; inspect the recorded checks."])]
 
    ;; Bob — valid
    [:div {:style {:background "#052e16" :border "1px solid #166534" :borderRadius "6px" :padding "10px"}}
     [:div {:style {:display "flex" :justifyContent "space-between" :alignItems "center" :marginBottom "6px"}}
      [:span {:style {:color "#7ADDDC" :fontWeight 700 :fontSize "12px"}} "Bob's Attestation"]
-     [:span {:style {:color "#22c55e" :fontWeight 700 :fontSize "11px"}} "✓ RESOLVED"]]
+     [:span {:style {:color (if (:valid? resolved-bob) "#22c55e" "#ef4444")
+                     :fontWeight 700 :fontSize "11px"}}
+      (if (:valid? resolved-bob) "✓ RESOLVED" "✗ FAILED")]]
     (if (:valid? resolved-bob)
       [:div {:style {:fontSize "11px"}}
        [:div {:style {:color "#94a3b8"}} "hash match: " [:span {:style {:color "#22c55e"}} (:hash-ok? (:checks resolved-bob))]]
        [:div {:style {:color "#94a3b8"}} "type match:  " [:span {:style {:color "#22c55e"}} (:type-ok? (:checks resolved-bob))]]
         [:div {:style {:color "#94a3b8"}} "signature:   " [:span {:style {:color (if (:signature-valid? (:checks resolved-bob)) "#22c55e" "#ef4444")}}
-                                                             (:signature-valid? (:checks resolved-bob))]]])]
+                                                             (:signature-valid? (:checks resolved-bob))]]]
+      [:div {:style {:color "#f87171" :fontSize "11px"}}
+       "Attestation resolution failed; inspect the recorded checks."])]
 
    ;; Bogus — :missing
    [:div {:style {:background "#450a0a" :border "1px solid #7f1d1d" :borderRadius "6px" :padding "10px"}}
@@ -577,10 +590,22 @@
 
 (defn- file-sha256 [path]
   (let [digest (MessageDigest/getInstance "SHA-256")
+        notebook-root (System/getenv "PRF_NOTEBOOKS_REPO")
+        notebook-file (when notebook-root
+                        (io/file notebook-root path))
+        sew-model-root (or (System/getProperty "prf.sew.model.root")
+                           (System/getenv "PRF_SEW_MODEL_ROOT"))
+        sew-model-file (when sew-model-root
+                         (io/file sew-model-root path))
         source (or (io/resource path)
+                    (when (and notebook-file (.isFile notebook-file))
+                      notebook-file)
+                    (when (and sew-model-file (.isFile sew-model-file))
+                      sew-model-file)
                     (let [file (io/file path)] (when (.isFile file) file)))]
     (when-not source
-      (throw (ex-info "Forensic source file is unavailable" {:path path})))
+      (throw (ex-info (str "Forensic source file is unavailable: " path)
+                      {:path path})))
     (with-open [in (io/input-stream source)]
       (let [buffer (byte-array 8192)]
         (loop []
@@ -595,16 +620,18 @@
     (if (zero? exit) (str/trim out) (str "unavailable: " (str/trim err)))))
 
 (def forensic-source-files
-  ["notebooks/ef_demo_pro_rata_allocation.clj"
+  ;; Classpath-relative namespace paths resolve under both the current framework
+  ;; layout and the older root layout declared by the Sew package.
+  ["notebooks/external/ef_demo_pro_rata_allocation.clj"
    "resolver_sim/protocols/sew/economics.clj"
    "resolver_sim/protocols/sew/types.clj"
-   "src/resolver_sim/pro_rata/evaluation.clj"
-   "src/resolver_sim/pro_rata/evidence.clj"
-   "src/resolver_sim/hash/canonical.clj"
-   "src/resolver_sim/evidence/attestation.clj"
-   "src/resolver_sim/evidence/attestation_dag.clj"
-   "src/resolver_sim/evidence/attestation_registry.clj"
-   "src/resolver_sim/evidence/attestation_resolver.clj"
+   "resolver_sim/pro_rata/evaluation.clj"
+   "resolver_sim/pro_rata/evidence.clj"
+   "resolver_sim/hash/canonical.clj"
+   "resolver_sim/evidence/attestation.clj"
+   "resolver_sim/evidence/attestation_dag.clj"
+   "resolver_sim/evidence/attestation_registry.clj"
+   "resolver_sim/evidence/attestation_resolver.clj"
    "deps.edn"])
 
 (def forensic-record
@@ -630,9 +657,9 @@
    :qualification-boundary
    {:signature "demo-signing-fn returns deterministic placeholder bytes; no cryptographic signature is produced"
     :not-established ["external authority" "live slash" "on-chain execution" "recipient payment"]}
-   :reproduction {:render "bb demo:public-lab --nb notebooks/ef_demo_pro_rata_allocation.clj --out site/out/lab"
-                  :interactive "clojure -M:with-sew -m notebooks.serve"
-                  :url "http://localhost:7777/notebooks/ef_demo_pro_rata_allocation"}})
+   :reproduction {:render "bin/prf-notebooks run ef-demo-pro-rata-allocation --with-external-application"
+                  :interactive "Not qualified in the default multi-notebook server."
+                  :url nil}})
 
 (clerk/html
  [:details {:style {:background "#0f172a" :color "#e2e8f0" :padding "14px"

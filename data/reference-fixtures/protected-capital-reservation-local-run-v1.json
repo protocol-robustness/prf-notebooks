@@ -1,0 +1,266 @@
+{
+  "description": "Local EVM reserve demonstration with a test ERC-20 and synthetic identities",
+  "proof_admission_exercised": false,
+  "companion_head": "6cf687d76aa3df87a7f8d092a09686cc3591c311",
+  "companion_worktree_status": [],
+  "build_command": [
+    "forge",
+    "build",
+    "src/applications/shortfall/OnchainShortfallReserveV2.sol",
+    "src/applications/pro-rata/ProductionProRataAllocatorV2.sol",
+    "src/demo/ReservationDemoToken.sol",
+    "--root",
+    "/tmp/prf-reservation-demo-8s2mxlvl/build-root",
+    "--out",
+    "/tmp/prf-reservation-demo-8s2mxlvl/out",
+    "--cache-path",
+    "/tmp/prf-reservation-demo-8s2mxlvl/cache",
+    "--offline"
+  ],
+  "copied_companion_source_sha256": {
+    "src/applications/shortfall/OnchainShortfallReserveV2.sol": "67c6c9bdb05103800952b0a28dbb5279f6c5f4f1bb0164ed06ad2da5ee1962dd",
+    "src/applications/pro-rata/ProductionProRataAllocatorV2.sol": "9e4aae83a7b28546580cb62333f4bb5cb125d396b5f251d18774fff99cf9c380",
+    "src/interfaces/IEntitlementRepresentationV1.sol": "ae0ee92658bf34da35a89e8fb01c2317a9f5b24abd6b0ad1ee3ed410d940428f",
+    "src/interfaces/IEntitlementProofModeSource.sol": "a4b5e08d00b9959a0d90a3c4cb76a9a3c93d9d999ce1f7274be2e7a0e0e810a9",
+    "src/interfaces/IOnchainShortfallEntitlementReserveV1.sol": "f68e7077c3b16bdd90c47a85c9112acba317f5ecaa6a6d82d70771270bfabf3d",
+    "src/interfaces/IOnchainShortfallReserveV2.sol": "bbe1e0c74e9372c4eb3e024ef882215e7c0cb8835b0b1d41f938ecbc312a13e1",
+    "src/interfaces/IShortfallAllocatorV2.sol": "aee54ed7933c58acf8e90f554c4f3579916e8be474bd94446e00a4ea9b7f8b25",
+    "src/interfaces/IShortfallEntitlementAllocatorV1.sol": "bb45e104cd8aa3a99bd525f3d85ae4e7ae4e994b87ec6bcf90a759049630028a",
+    "src/verification/ShortfallV2Commitments.sol": "362d8eda59102ac9c9a85a34b43c11333b6444acb32750e45b992895568f7bf2"
+  },
+  "build_shims": [
+    "minimal IERC20 interface",
+    "local test ERC-20"
+  ],
+  "creation_bytecode_sha256": {
+    "ReservationDemoToken": "e0e73383f7043aaddf64a46848aa443c220dceea83290e872b2fd8366430af29",
+    "DemoEntitlementProofModeSource": "b73a5d736c638e9d4c4037c44311e236e4ecf6c4b52fb198489815ec9a0a8027",
+    "ProductionProRataAllocatorV2": "d75cbd6218172f3834ed99e66a7d9fc70a7e81445cdcc657efe903393b378f75",
+    "OnchainShortfallReserveV2": "e29e13458579c98f7b07a407aaf9d61d78fc0eeedd1731977df6ad20257e3edf"
+  },
+  "chain_id": 31337,
+  "contracts": {
+    "token": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "reserve": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+    "allocator": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0"
+  },
+  "baseline": {
+    "action": "Baseline: deposit 100; protect 10",
+    "gross": 100,
+    "reserved": 0,
+    "protected": 10,
+    "available": 90,
+    "revision": 0,
+    "commitment": "0x16787c60fd3ee1c6ebca325f4d2b70f99c1ee5de7d04b56fbfee5f0540e208c5",
+    "reservation": [
+      0,
+      0,
+      0
+    ],
+    "allocator_balance": 0,
+    "allowance": 0,
+    "next_snapshot_id": 1,
+    "ratifying": 0,
+    "operation": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "final_state": {
+    "action": "Final protected reserve",
+    "gross": 100,
+    "reserved": 0,
+    "protected": 10,
+    "available": 90,
+    "revision": 2,
+    "commitment": "0x546c3d29cafb4fdf2608a79a2767cb9080203643b170edc44e085c92275f91d7",
+    "reservation": [
+      2,
+      20,
+      1797188970
+    ],
+    "allocator_balance": 0,
+    "allowance": 0,
+    "next_snapshot_id": 1,
+    "ratifying": 0,
+    "operation": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "states": [
+    {
+      "action": "Baseline: deposit 100; protect 10",
+      "gross": 100,
+      "reserved": 0,
+      "protected": 10,
+      "available": 90,
+      "revision": 0,
+      "commitment": "0x16787c60fd3ee1c6ebca325f4d2b70f99c1ee5de7d04b56fbfee5f0540e208c5",
+      "reservation": [
+        0,
+        0,
+        0
+      ],
+      "allocator_balance": 0,
+      "allowance": 0,
+      "next_snapshot_id": 1,
+      "ratifying": 0,
+      "operation": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "action": "Reserve 20",
+      "gross": 100,
+      "reserved": 20,
+      "protected": 10,
+      "available": 70,
+      "revision": 1,
+      "commitment": "0xadf1841818252c4748517538085ccb9529f736bd5e10b71c44033e82b87bd3a6",
+      "reservation": [
+        1,
+        20,
+        1797188970
+      ],
+      "allocator_balance": 0,
+      "allowance": 0,
+      "next_snapshot_id": 1,
+      "ratifying": 0,
+      "operation": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "action": "Release 20; custody stays in reserve",
+      "gross": 100,
+      "reserved": 0,
+      "protected": 10,
+      "available": 90,
+      "revision": 2,
+      "commitment": "0x546c3d29cafb4fdf2608a79a2767cb9080203643b170edc44e085c92275f91d7",
+      "reservation": [
+        2,
+        20,
+        1797188970
+      ],
+      "allocator_balance": 0,
+      "allowance": 0,
+      "next_snapshot_id": 1,
+      "ratifying": 0,
+      "operation": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "action": "Final protected reserve",
+      "gross": 100,
+      "reserved": 0,
+      "protected": 10,
+      "available": 90,
+      "revision": 2,
+      "commitment": "0x546c3d29cafb4fdf2608a79a2767cb9080203643b170edc44e085c92275f91d7",
+      "reservation": [
+        2,
+        20,
+        1797188970
+      ],
+      "allocator_balance": 0,
+      "allowance": 0,
+      "next_snapshot_id": 1,
+      "ratifying": 0,
+      "operation": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "transactions": [
+    {
+      "action": "deploy ReservationDemoToken",
+      "hash": "0xf07915faa52f2793e04cb70c0c9737a96a5e44651504b0b4aff190c4cfd38ee8",
+      "block": 1,
+      "status": 1
+    },
+    {
+      "action": "deploy DemoEntitlementProofModeSource",
+      "hash": "0x3d848b5459eab6191599cbd7fec88735af4a1d44fdcc8dd7e7fda7e31f84093d",
+      "block": 2,
+      "status": 1
+    },
+    {
+      "action": "deploy ProductionProRataAllocatorV2",
+      "hash": "0x6fa915c4c702b31f1ce98380a8e0000454c56eab46bd5fb06c424dfa13251aa3",
+      "block": 3,
+      "status": 1
+    },
+    {
+      "action": "deploy OnchainShortfallReserveV2",
+      "hash": "0x0940f3e6fc3fbb72579dab330b553abc80081d10a43248d91f81e3acfcfc12f3",
+      "block": 4,
+      "status": 1
+    },
+    {
+      "action": "bind ratification authority",
+      "hash": "0xeed93604c1e0c28c021ba8a55a49c984da976bcb43182d583ea3872083c48801",
+      "block": 5,
+      "status": 1
+    },
+    {
+      "action": "bind reserve funding authority",
+      "hash": "0xf31865628faadbc8a31aa74fd6e324937632c30448f01aa4aa2170280b502608",
+      "block": 6,
+      "status": 1
+    },
+    {
+      "action": "mint test tokens",
+      "hash": "0xbf07e16e4bdaad76541f7c81afde551ba40a30a3d002d6fe09539276e391bda6",
+      "block": 7,
+      "status": 1
+    },
+    {
+      "action": "approve deposit",
+      "hash": "0x28020e393c12a4b7cb8f6ceca32f08af082e8b481d11fd43ef540e4146f7268f",
+      "block": 8,
+      "status": 1
+    },
+    {
+      "action": "deposit 100",
+      "hash": "0xf457d05366b27398a588e7b5ba27bab376534f3740a7ea810d9cbbe98611c711",
+      "block": 9,
+      "status": 1
+    },
+    {
+      "action": "Attempt to reserve protected capital",
+      "expected_error": "InsufficientAvailability()",
+      "hash": "0x6794348af5e162f39208f720914065a5f53506338a211991efcfbf9863da7c40",
+      "block": 10,
+      "status": 0
+    },
+    {
+      "action": "reserve 20",
+      "hash": "0x8a509c5388fb519b7fff35bc3f9ced7d0214bbc58b7db34eec1bb170acb1d811",
+      "block": 11,
+      "status": 1
+    },
+    {
+      "action": "Stale operation while reserved",
+      "expected_error": "CommitmentMismatch(bytes32,bytes32)",
+      "hash": "0xa63ac108251ef0e3b9006b5f62ef9c4cca3f81d441542b2465b90ef229841f09",
+      "block": 12,
+      "status": 0
+    },
+    {
+      "action": "release reservation",
+      "hash": "0x11f0a44cec9fdbf667bb739535fe63e5cd9bac8e6d2fad1fc445040bd28c222f",
+      "block": 13,
+      "status": 1
+    },
+    {
+      "action": "Reuse released reservation ID",
+      "expected_error": "InvalidReservation()",
+      "hash": "0x399e6c7c59616416cf63f5a9c1d3c81f6183d139d3a290ce5eedacc868026fcb",
+      "block": 14,
+      "status": 0
+    },
+    {
+      "action": "Release reservation twice",
+      "expected_error": "InvalidReservation()",
+      "hash": "0xfbaccf5cc10f59d5078cbb223e0806cd469f4861d987bc348084801fdc7284bd",
+      "block": 15,
+      "status": 0
+    },
+    {
+      "action": "Stale operation after balances restore",
+      "expected_error": "CommitmentMismatch(bytes32,bytes32)",
+      "hash": "0xa26f58fb9f63918d2d78c0c0c110fba66254d15600cb1da283ee57cbd226219a",
+      "block": 16,
+      "status": 0
+    }
+  ]
+}

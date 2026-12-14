@@ -1,0 +1,98 @@
+{:fixture/schema "prf.notebook-transaction-effects-fixture.v1"
+ :fixture/id :fx-01-same-outcome-different-history
+ :family/id :fx-01-transacting-and-economic-effects
+ :fixture/status :candidate
+ :fixture/semantics :learning-reference-only
+ :fixture/note "Synthetic integer balances for demonstrating ordered transaction effects. The source transaction/effect implementation defines execution behavior; this fixture is not a protocol conformance vector or deployed transaction. The linked protected-capital EVM trace is a separate local reservation sequence, not execution of these synthetic histories."
+ :participants
+ {:alice {:quantity-root "sha256:0000000000000000000000000000000000000000000000000000000000000001"
+          :opening 100}
+  :bob {:quantity-root "sha256:0000000000000000000000000000000000000000000000000000000000000002"
+        :opening 0}
+  :carol {:quantity-root "sha256:0000000000000000000000000000000000000000000000000000000000000003"
+          :opening 0}}
+ :source
+ {:repository "https://github.com/protocol-robustness/protocol-robustness-framework.git"
+  :revision "1b78c9a1d18be920539a40eb10130a3428a66376"
+  :transaction-implementation "framework/src/resolver_sim/pro_rata/transact.clj"
+  :effect-implementation "pro-rata/contract-source/resolver_sim/pro_rata/contract.clj"}
+ :presentation
+ {:artifacts
+  [{:artifact/id :transaction-effects-notebook
+    :path "notebooks/anatomy_of_a_transaction.clj"
+    :sha256 "4694b8d8afc1a5f8eb4be85498a54a43cc44a9d2131739541e5e8e5c25d64cb1"
+    :category :executable-presentation}
+   {:artifact/id :transaction-effects-notebook-render
+    :path "qualifications/anatomy-of-a-transaction.edn"
+    :sha256 "27a7c46d09ea74db2da7d9a6116df52fc3c838ba41f231de723db2454641e955"
+    :category :local-render-evidence}
+   {:artifact/id :protected-capital-reservation-progression
+    :path "notebooks/pro_rata_programme_progression.clj"
+    :sha256 "eb273947f5a6d03f4a0cde0a589a5e3a107f830e9e0c11597bccbb0244b957b0"
+    :category :executable-presentation}
+   {:artifact/id :protected-capital-reservation-fixture
+    :path "data/reference-fixtures/protected-capital-reservation-v1.edn"
+    :sha256 "07dddae3f0b1074321f7c28d27575e1dcfce5648661cb008211f8d4b98d0bd2d"
+    :category :local-execution-summary}
+   {:artifact/id :protected-capital-reservation-local-run
+    :path "data/reference-fixtures/protected-capital-reservation-local-run-v1.json"
+    :sha256 "d02e25699c85617cb2ac37108d320f00c4b274230716b820ed45dd1a9247e2b3"
+    :category :retained-local-evm-observation}
+   {:artifact/id :protected-capital-reservation-runner-adaptation
+    :path "data/reference-fixtures/protected-capital-reservation-runner-adaptation-v1.patch"
+    :sha256 "29035be89ffbdabbaed5f1d297ab1918a0f07a7d706a6bd264e5c9c2969e28fb"
+    :category :candidate-runner-adaptation}
+   {:artifact/id :protected-capital-reservation-progression-render
+    :path "qualifications/pro-rata-programme-progression.edn"
+    :sha256 "c28ce69d54771675a29c5f3f4a90d6074441470a3a6a00c0130de6810a149927"
+    :category :local-render-evidence}]}
+ :histories
+ [{:history/id :transaction-a
+   :category :baseline
+   :operations [{:participant :alice :delta -40}
+                {:participant :bob :delta 40}
+                {:participant :bob :delta -30}
+                {:participant :carol :delta 30}]}
+  {:history/id :transaction-b
+   :category :equivalent-outcome-variation
+   :operations [{:participant :alice :delta -10}
+                {:participant :bob :delta 10}
+                {:participant :alice :delta -30}
+                {:participant :carol :delta 30}]
+   :relationship {:relation :same-net-effects-different-history
+                  :related-to :transaction-a}}
+  {:history/id :transaction-a-reversed
+   :category :rejected-order-variation
+   :operations [{:participant :bob :delta -30}
+                {:participant :carol :delta 30}
+                {:participant :alice :delta -40}
+                {:participant :bob :delta 40}]
+   :relationship {:relation :reorders-and-rejects-at-intermediate-underflow
+                  :related-to :transaction-a}}]
+ :relationships
+ [{:history/id :transaction-a
+   :artifact/id :transaction-effects-notebook
+   :relation :demonstrated-by}
+  {:artifact/id :transaction-effects-notebook
+   :related-to :protected-capital-reservation-progression
+   :relation :complemented-by-separate-local-evm-sequence}
+  {:fixture/id :protected-capital-reservation-v1
+   :artifact/id :protected-capital-reservation-fixture
+   :relation :local-execution-summary}
+  {:artifact/id :protected-capital-reservation-progression
+   :related-to :protected-capital-reservation-local-run
+   :relation :reports-retained-local-evm-observation}
+  {:artifact/id :protected-capital-reservation-progression
+   :related-to :protected-capital-reservation-progression-render
+   :relation :locally-rendered-as}
+  {:artifact/id :protected-capital-reservation-local-run
+   :related-to :protected-capital-reservation-runner-adaptation
+   :relation :requires-candidate-adaptation}
+  {:artifact/id :transaction-effects-notebook
+   :related-to :transaction-effects-notebook-render
+   :relation :locally-rendered-as}]
+ :expected
+ {:final-balances {:alice 60 :bob 10 :carol 30}
+  :total-conserved? true
+  :reversed-history-rejected? true
+  :rejection-reason :intermediate-underflow}}

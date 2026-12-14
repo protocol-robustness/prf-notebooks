@@ -1,5 +1,5 @@
-;; # Protocol Robustness Quickstart
-;; ### From Dispute Lifecycle to Evidence Bundle
+;; # Sew Protocol Research Quickstart
+;; ### Using PRF simulation and evidence capabilities in a Sew application
 ;;
 ;; **Pipeline:**
 ;; Scenario → Simulation Run → Event Trace → Outcome Metrics → Invariant Evidence

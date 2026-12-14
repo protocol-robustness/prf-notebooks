@@ -101,13 +101,31 @@
     (json/read reader :key-fn keyword)))
 (def observed-states (into {} (map (juxt :action identity) (:states reservation-report))))
 (def observed-transactions (into {} (map (juxt :action identity) (:transactions reservation-report))))
+(def reservation-invariant-checks
+  (mapv (fn [[invariant passed?]]
+          {:label (-> invariant name (str/replace #"[-?]" " ") str/capitalize)
+           :status (if passed? :pass :fail)
+           :detail "Recorded invariant result in protected-capital-reservation-v1.edn"})
+        (:invariants reservation-fixture)))
+(defn- reservation-snapshot [state]
+  (when state
+    (into {} (map (fn [metric]
+                    [metric {:value (get state metric)
+                             :unit (if (= :revision metric) "" "synthetic units")}])
+                  [:gross :protected :reserved :available :revision]))))
 
 (def reservation-progression
   {:selected-step 0
    :steps
-   (mapv (fn [{:keys [action result error gross protected reserved available revision]}]
+   (mapv (fn [index {:keys [action result error gross protected reserved available revision]}]
            (let [observed-state (or (get observed-states action)
                                     (when (= "Attempt to reserve protected capital" action)
+                                      (get observed-states "Baseline: deposit 100; protect 10")))
+                 previous-state (or (some (fn [{prior-action :action}]
+                                           (get observed-states prior-action))
+                                         (reverse (subvec (vec (:observed-sequence reservation-fixture))
+                                                          0 index)))
+                                    (when (pos? index)
                                       (get observed-states "Baseline: deposit 100; protect 10")))
                  matching-transaction
                  (some (fn [[tx-action tx]]
@@ -128,15 +146,17 @@
                           :reserved {:value reserved :unit "synthetic units"}
                           :available {:value available :unit "synthetic units"}
                           :revision {:value revision :unit ""}})
+              :before (reservation-snapshot previous-state)
+              :after (reservation-snapshot (if rejected? previous-state observed-state))
               :operation action :actor "Not recorded"
               :policy "Protected capital floor and reservation revision checks"
-              :checks []
+              :checks reservation-invariant-checks
               :evidence [{:label "protected-capital-reservation-local-run-v1.json"
                           :status :observed}]
               :failure (when rejected? (str "Expected rejection: " error))
               :recovery (when rejected?
                           "The rejected operation has no retained intermediate state; the next recorded state is shown as its own step.")}))
-         (:observed-sequence reservation-fixture))})
+         (range) (:observed-sequence reservation-fixture))})
 
 (def adversarial-cases
   (vec (for [comparison order-results
@@ -167,47 +187,76 @@
 (def manifest-reference
   (edn/read-string (slurp (io/resource
                            "data/reference-fixtures/manifest-application-v1.edn"))))
-(def manifest-graph
-  {:nodes [{:id :manifest-catalogue :label "Manifest catalogue"
-            :type :fixture-reference :identity "manifest-catalogue"
-            :definition "Relationship source recorded by the retained manifest fixture."
-            :status :declared :evidence "manifest-application-v1.edn"}
-           {:id :foundation-manifest :label "Foundation concepts manifest"
-            :type :manifest :identity "foundation-concepts-manifest"
-            :definition "Pinned concept-manifest artifact referenced by the fixture."
-            :status :declared :evidence "manifest-application-v1.edn"}
-           {:id :pro-rata-use-case :label "Pro-rata use case"
-            :type :fixture-reference :identity "pro-rata-use-case"
-            :definition "Fixture relationship source for a separate application definition."
-            :status :declared :evidence "manifest-application-v1.edn"}
-           {:id :use-case-definition :label "Use-case definition"
-            :type :application :identity "pro-rata-use-case-definition"
-            :definition "Separate use-case definition; the fixture defers application-profile binding."
-            :status :declared :evidence "manifest-application-v1.edn"}
-           {:id :happy-path :label "A vs B + C example"
-            :type :fixture-reference :identity "a-vs-b-plus-c-happy-path"
-            :definition "Fixture identity for a successful executable example."
-            :status :declared :evidence "manifest-application-v1.edn"}
-           {:id :failure-path :label "Proportionality failure example"
-            :type :fixture-reference :identity "a-vs-b-plus-c-proportionality-failure"
-            :definition "Fixture identity for an adversarial executable variation."
-            :status :declared :evidence "manifest-application-v1.edn"}
-           {:id :allocation-generator :label "Allocation vector generator"
-            :type :capability :identity "allocation-vector-generator"
-            :definition "Executable example identity referenced by both fixture cases."
-            :status :declared :evidence "manifest-application-v1.edn"}]
-   :edges [{:id :manifest-resolves :source :manifest-catalogue :target :foundation-manifest
-            :relation "resolves-through-pinned-catalogue"
-            :status :declared :evidence "manifest-application-v1.edn"}
-           {:id :separate-application-definition :source :pro-rata-use-case :target :use-case-definition
-            :relation "separate-application-definition"
-            :status :declared :evidence "manifest-application-v1.edn"}
-           {:id :happy-example-generator :source :happy-path :target :allocation-generator
-            :relation "successful-executable-example"
-            :status :declared :evidence "manifest-application-v1.edn"}
-           {:id :adversarial-example-generator :source :failure-path :target :allocation-generator
-            :relation "adversarial-executable-variation"
-            :status :declared :evidence "manifest-application-v1.edn"}]})
+(defn fixture-relationship-graph
+  "Adapt retained fixture relationship records without changing their meaning."
+  [fixture]
+  (let [relationships (:relationships fixture)
+        endpoints (distinct
+                   (mapcat (fn [relationship]
+                             [(or (:fixture/id relationship) (:artifact/id relationship))
+                              (or (and (:fixture/id relationship) (:artifact/id relationship))
+                                  (:related-to relationship))])
+                           relationships))
+        endpoint-label (fn [id] (-> id name (str/replace #"[-_]" " ")))]
+    {:nodes (mapv (fn [id]
+                    {:id id :label (endpoint-label id)
+                     :type (if (some #(= id (:fixture/id %)) relationships)
+                             :fixture-reference :artifact)
+                     :identity (name id)
+                     :definition "Identity recorded by the retained fixture; this relationship does not imply execution or verification."
+                     :status :declared :evidence (name (:fixture/id fixture))
+                     :evidence-href "/notebooks/manifest_to_outcome"})
+                  endpoints)
+     :edges (mapv (fn [index relationship]
+                    (let [source (or (:fixture/id relationship) (:artifact/id relationship))
+                          target (or (and (:fixture/id relationship) (:artifact/id relationship))
+                                     (:related-to relationship))]
+                      {:id (keyword (str "fixture-relation-" index))
+                       :source source :target target
+                       :relation (name (:relation relationship))
+                       :status :declared :evidence (name (:fixture/id fixture))
+                       :evidence-href "/notebooks/manifest_to_outcome"}))
+                  (range) relationships)}))
+
+(def manifest-graph (fixture-relationship-graph manifest-reference))
+
+(def model-evidence-graph
+  {:nodes [{:id :reference-case :label "Retained withdrawal case" :type :input
+            :identity "resolver-sim.research.withdrawal/reference-case"
+            :definition "Synthetic input with 100 total requests, 70 available and 10 restricted units."
+            :status :observed :evidence "resolver-sim.research.withdrawal/reference-case"
+            :evidence-href "/notebooks/withdrawal_policy_comparison"}
+           {:id :baseline-output :label "FCFS model output" :type :model-output
+            :identity "resolver-sim.research.withdrawal/all-orders · Alice → Bob → Carol"
+            :definition (pr-str baseline-payments)
+            :status :observed :evidence "resolver-sim.research.withdrawal/all-orders"
+            :evidence-href "/notebooks/withdrawal_policy_comparison"}
+           {:id :protected-output :label "Protected pro-rata output" :type :model-output
+            :identity "resolver-sim.research.withdrawal/protected-allocation"
+            :definition (pr-str protected-payments)
+            :status :observed :evidence "resolver-sim.research.withdrawal/protected-allocation"
+            :evidence-href "/notebooks/withdrawal_policy_comparison"}
+           {:id :comparison-output :label "Comparison result" :type :comparison
+            :identity "exact-owner-payment-delta"
+            :definition (pr-str (:exact-owner-payment-delta baseline-result))
+            :status :observed :evidence "resolver-sim.research.withdrawal/all-orders"
+            :evidence-href "/notebooks/withdrawal_policy_comparison"}]
+   :edges [{:id :case-to-baseline :source :reference-case :target :baseline-output
+            :relation "input to FCFS model" :status :observed
+            :evidence "resolver-sim.research.withdrawal/all-orders"
+            :evidence-href "/notebooks/withdrawal_policy_comparison"}
+           {:id :case-to-protected :source :reference-case :target :protected-output
+            :relation "input to protected pro-rata model" :status :observed
+            :evidence "resolver-sim.research.withdrawal/protected-allocation"
+            :evidence-href "/notebooks/withdrawal_policy_comparison"}
+           {:id :outputs-to-comparison :source :baseline-output :target :comparison-output
+            :relation "compared by exact owner payment delta" :status :observed
+            :evidence "resolver-sim.research.withdrawal/all-orders"
+            :evidence-href "/notebooks/withdrawal_policy_comparison"}
+           {:id :candidate-in-comparison :source :protected-output :target :comparison-output
+            :relation "compared by exact owner payment delta" :status :observed
+            :evidence "resolver-sim.research.withdrawal/all-orders"
+            :evidence-href "/notebooks/withdrawal_policy_comparison"}]})
 
 (def exact-capital-rows
   [{:position "Gross synthetic assets" :amount (:gross case-input) :classification "Opening case"}
@@ -236,6 +285,7 @@
         [:h2 "Where does the capital go?"]
         [:p.prf-caption "Protected pro-rata model output. Selecting a flow shows exact amount, classification, policy, operation and evidence reference."]
         (charts/economic-flow capital-flow)
+        [:p.prf-note "The 10 units are restricted cash, not a recorded refund. Participant amounts are model allocations, not settled or realised payments; this retained run does not contain withdrawal settlement evidence."]
         (ui/data-table {:columns [{:id :position :label "Capital position"}
                                   {:id :amount :label "Exact amount"}
                                   {:id :classification :label "Classification"}]
@@ -268,8 +318,12 @@
       :content [:div.prf-grid.prf-grid-2
                 [:section.prf-card
                  [:h2 "Manifest relationship explorer"]
-                 [:p.prf-caption "Fixture-declared and model-observed relationships retain distinct meanings and statuses."]
+                 [:p.prf-caption "These are the separate pro-rata application relationships recorded in manifest-application-v1.edn. They are fixture-declared, not the protected-withdrawal application's own manifest."]
                  (cytoscape/relationship-graph manifest-graph)]
+                [:section.prf-card
+                 [:h2 "Observed model evidence graph"]
+                 [:p.prf-caption "This graph follows the retained synthetic case through the two model outputs into their exact comparison. Observed model relationships do not imply independent verification."]
+                 (cytoscape/relationship-graph model-evidence-graph)]
                 [:section.prf-card
                  [:h2 "Canonical inputs and evidence"]
                  (evidence/artifact-inspector
@@ -277,6 +331,12 @@
                    :title "Synthetic withdrawal input"
                    :status :observed :media-type "model input"
                    :content (pr-str case-input)})
+                 (evidence/artifact-inspector
+                  {:identity "data/reference-fixtures/manifest-application-v1.edn"
+                   :title "Separate pro-rata manifest relationship fixture"
+                   :status :candidate :media-type "reference fixture"
+                   :content (pr-str manifest-reference)
+                   :href "/notebooks/manifest_to_outcome"})
                  (ui/evidence-drawer {:title "Qualification limits"
                                       :artifacts [{:label "Manifest fixture status"
                                                    :status :unknown
@@ -289,4 +349,4 @@
                                                    :identity "Not exercised in the local reservation reference"}]})]]}])
    (ui/provenance-footer {:source-revision "1b78c9a1d18be920539a40eb10130a3428a66376"
                           :run-root "Deterministic model reference; local-EVM report retained at data/reference-fixtures/protected-capital-reservation-local-run-v1.json"
-                          :reproduction "From the repository root: bin/prf-notebooks run withdrawal-policy-comparison --with-prf-host"})]))
+                          :reproduction "From the repository root: bin/prf-notebooks run withdrawal-observatory --with-prf-host"})]))

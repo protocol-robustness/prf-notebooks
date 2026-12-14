@@ -23,7 +23,7 @@ Key workbenches include:
 
 | File | Purpose | Audience |
 |------|---------|----------|
-| `notebooks/report.clj` | Evidence dashboard — suite-level pass/fail statistics, parameter sweeps, confidence tiers | Project leads, grant reviewers |
+| `notebooks/blocked/report.clj` | Evidence dashboard — suite-level pass/fail statistics, parameter sweeps, confidence tiers (blocked under the current pinned host) | Project leads, grant reviewers |
 | `notebooks/dispute_resolution.clj` | Dispute resolution validation workbench — lifecycle, state machine, adversarial coverage, invariants, escalation, Kleros integration, open gaps | Protocol reviewers, integrators, security researchers |
 | `notebooks/invariant_failures.clj` | Invariant failure inspector — per-scenario violation drilldown, trace replay, failure classification | Engineers debugging invariant regressions |
 | `notebooks/game_theory_artifact.clj` | Game theory — validation story with equilibrium analysis | Protocol researchers |

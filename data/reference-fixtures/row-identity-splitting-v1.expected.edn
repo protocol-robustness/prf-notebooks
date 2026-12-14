@@ -1,0 +1,10 @@
+{:fixture/schema "prf.notebook-row-identity-splitting-expectation.v1"
+ :fixture/id :row-identity-splitting-rounding-001
+ :expected
+ {:baseline-row-allocations {:claim/alice 0N :claim/bob 1N}
+  :split-row-allocations {:claim/alice 1N :claim/bob-1 0N :claim/bob-2 0N}
+  :baseline-beneficiary-totals {"Alice" 0N "Bob" 1N}
+  :split-beneficiary-totals {"Alice" 1N "Bob" 0N}
+  :baseline-result-root "ab234f8bf76dfc07540c2cbaca7d74545ada18a5102506c91172eda1ab6d6dde"
+  :split-result-root "ed4b251ec9bef4472bc7967e222f1134b36e94c0b26758224db1365a6c1a84c4"
+  :allocated-total 1N}}

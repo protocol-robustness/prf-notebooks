@@ -1,4 +1,4 @@
-{:paths ["." "src"]
+{:paths ["." "src" "resources"]
  :deps {org.clojure/clojure {:mvn/version "1.12.0"}
         io.github.nextjournal/clerk {:mvn/version "0.18.1158"}
         org.clojure/data.json {:mvn/version "2.4.0"}
@@ -12,7 +12,11 @@
   {:extra-deps
    {protocol-robustness/framework
     {:git/url "https://github.com/protocol-robustness/protocol-robustness-framework.git"
-     :git/sha "d9566159940e834096829bd0790d4da176378469"}}}
+     :git/sha "1b78c9a1d18be920539a40eb10130a3428a66376"}
+    org.protocol-robustness/prf-concepts
+    {:git/url "https://github.com/protocol-robustness/prf-extensions.git"
+     :git/sha "0078ab6c8e4b07d281629ce78a20a76fa8624bd4"
+     :deps/root "concepts"}}}
 
   ;; Runtime code uses local roots from the managed cache; this Git coordinate
   ;; is the revision contract validated by scripts/notebooks.clj.
@@ -39,4 +43,4 @@
 
   :build-clerk
   {:exec-fn nextjournal.clerk/build!
-   :exec-args {:paths ["notebooks/report.clj"]}}}}
+   :exec-args {:paths ["notebooks/blocked/report.clj"]}}}}

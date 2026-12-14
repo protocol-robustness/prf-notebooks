@@ -107,9 +107,9 @@
           created-s  (subs (str created-at) 0 (min 19 (count (str created-at))))
           eng-ver    (get-in manifest [:framework :version] "—")]
       [:div.prov-root
-       [:h1 {:style {:fontSize "1.6rem" :fontWeight 900 :color "#ffffff" :marginBottom "4px"}} "PROTOCOL PROVENANCE"]
+       [:h1 {:style {:fontSize "1.6rem" :fontWeight 900 :color "#ffffff" :marginBottom "4px"}} "EXECUTION & EVIDENCE PROVENANCE"]
        [:div {:style {:fontSize "12px" :color "#7ADDDC" :marginBottom "24px" :opacity "0.7"}}
-        "Evidence cockpit — Sew Protocol · Manifest Management v1"]
+        "Evidence cockpit — Run manifests · dependency lineage · reproducibility"]
 
        [:div.hero-strip
         [:div.hero-card

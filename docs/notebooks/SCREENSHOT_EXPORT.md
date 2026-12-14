@@ -185,7 +185,7 @@ so the site can be refreshed without touching the Clerk server. To publish, uplo
  :timeout-ms  60000
  :default     {:modes [:full]}                    ; fallback when a notebook has no override
  :notebooks
- [{:path "notebooks/report.clj"  :modes [:sections] :section-level 2}
+ [{:path "notebooks/blocked/report.clj"  :modes [:sections] :section-level 2}
   {:path "notebooks/demo_short_circuit.clj" :modes [:full :sections]}
   {:path "notebooks/evidence_graph_viewer.clj" :modes [:full] :interactive true}]
  :exclude ["notebooks/_template.clj"]}

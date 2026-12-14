@@ -1,0 +1,11 @@
+{:expectation/schema "prf.notebook-fixture-expectation.v1"
+ :fixture/id :multi-funder-additional-liquidity-001
+ :expectation/status :candidate
+ :expectation/note "Expected results are separate from the allocator input. The pinned portable allocator remains authoritative for the result."
+ :expected
+ {:contribution-total 90N
+  :allocations [{:row/id :claim/alice :allocated 45N}
+                {:row/id :claim/bob :allocated 27N}
+                {:row/id :claim/carol :allocated 18N}]
+  :allocated-total 90N
+  :unallocated-residual 0N}}

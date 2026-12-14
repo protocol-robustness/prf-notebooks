@@ -60,7 +60,7 @@
 ^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
 (def passing-proof
   "A genuinely produced, passing, all-active allocation proof (a-vs-b-plus-c)."
-  (let [input (json/read-str (slurp "scenarios/allocation/a-vs-b-plus-c/kernel-input.json")
+  (let [input (json/read-str (slurp "evaluation/scenarios/allocation/a-vs-b-plus-c/kernel-input.json")
                              :key-fn str)]
     (kernel/run-kernel input)))
 

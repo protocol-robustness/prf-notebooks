@@ -18,7 +18,9 @@
 (ns notebooks.reachability-and-ratification
   (:require [nextjournal.clerk :as clerk]
             [resolver-sim.assurance.subject-decisions :as decisions]
-            [resolver-sim.evidence.reachability :as reachability])
+            [resolver-sim.evidence.reachability :as reachability]
+            [resolver-sim.benchmark.signing :as signing]
+            [resolver-sim.evidence.finalization-signature :as signatures])
   (:import [java.security KeyFactory]
            [java.security.spec PKCS8EncodedKeySpec X509EncodedKeySpec]
            [java.util Base64 HexFormat]))
@@ -47,6 +49,18 @@
                       "\n-----END PUBLIC KEY-----\n")}))
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
+(def signature-operations
+  {:canonical-public-key (fn [pem]
+                           (let [key (signing/parse-public-key-content pem)]
+                             (str "-----BEGIN PUBLIC KEY-----\n"
+                                  (.encodeToString (Base64/getEncoder) (.getEncoded key))
+                                  "\n-----END PUBLIC KEY-----\n")))
+   :build-envelope signatures/build-envelope*
+   :verify-envelope (fn [profile envelope pem]
+                      (signatures/verify-envelope*
+                       profile envelope (signing/parse-public-key-content pem)))})
+
+^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
 (def reviewer-key
   (test-key "9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60"
             "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a"))
@@ -68,6 +82,7 @@
 ^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
 (def review-policy
   (decisions/policy
+   signature-operations
    {:domain :demo/research
     :purpose :demo/content-adoption
     :scope review-scope
@@ -120,7 +135,7 @@
 ;; each decision, and ratification names the exact acceptance record.
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
-(def initial-state (decisions/initial-state review-policy))
+(def initial-state (decisions/initial-state signature-operations review-policy))
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
 (def unsigned-accept
@@ -128,14 +143,14 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
 (def accept-event
-  (decisions/sign-decision unsigned-accept (:private reviewer-key)))
+  (decisions/sign-decision signature-operations unsigned-accept (:private reviewer-key)))
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
 (def accepted-history [accept-event])
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
 (def accepted-state
-  (decisions/reconstruct review-policy research-verifier subjects accepted-history))
+  (decisions/reconstruct signature-operations review-policy research-verifier subjects accepted-history))
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
 (def unsigned-ratification
@@ -143,14 +158,14 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
 (def ratification-event
-  (decisions/sign-decision unsigned-ratification (:private ratifier-key)))
+  (decisions/sign-decision signature-operations unsigned-ratification (:private ratifier-key)))
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
 (def complete-history (conj accepted-history ratification-event))
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
 (def reconstructed-state
-  (decisions/reconstruct review-policy research-verifier subjects complete-history))
+  (decisions/reconstruct signature-operations review-policy research-verifier subjects complete-history))
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
 (def ratification-root (:artifact/root ratification-event))
@@ -225,13 +240,14 @@
 ^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
 (def premature-ratification
   (decisions/sign-decision
+   signature-operations
    (decisions/decision review-policy initial-state research-verifier research-basis :ratify)
    (:private ratifier-key)))
 
 ^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (def fail-closed-example
   (try
-    (decisions/reconstruct review-policy research-verifier subjects [premature-ratification])
+    (decisions/reconstruct signature-operations review-policy research-verifier subjects [premature-ratification])
     {:rejected? false}
     (catch clojure.lang.ExceptionInfo error
       {:rejected? true :reason (-> error ex-data :reason)})))

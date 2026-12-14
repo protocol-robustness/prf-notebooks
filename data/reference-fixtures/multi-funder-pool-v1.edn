@@ -1,0 +1,38 @@
+{:fixture/schema "prf.notebook-multi-funder-pool.v1"
+ :fixture/id :multi-funder-shared-pool-001
+ :fixture/status :candidate
+ :fixture/semantics :illustrative-application-composition
+ :fixture/note "This constructed learning fixture declares a pooling policy and two integer contributions, then supplies their sum as available input to the portable allocator. It does not establish an implemented custody path, contributor ownership enforcement, or settlement."
+ :asset {:identity :fixture-token-units
+         :base-unit-scale 1}
+ :pooling-policy {:id :pool-all-authorized-contributions
+                  :authorization :explicit-in-this-example}
+ :funders [{:funder/id :funder/cedar :contribution 40}
+           {:funder/id :funder/maple :contribution 30}]
+ :available 70
+ :allocator-request
+ {:schema-version "pro-rata-allocation-request.v1"
+  :mechanism/version 1
+  :allocation/id :notebooks/multi-funder-pool-v1
+  :available 70N
+  :rows [{:row/id :claim/alice
+          :obligation/id :obligation/alice
+          :requested 50N
+          :weight 50N
+          :cap nil}
+         {:row/id :claim/bob
+          :obligation/id :obligation/bob
+          :requested 30N
+          :weight 30N
+          :cap nil}
+         {:row/id :claim/carol
+          :obligation/id :obligation/carol
+          :requested 20N
+          :weight 20N
+          :cap nil}]
+  :rounding-policy :largest-remainder
+  :tie-break-policy :canonical-row-id
+  :redistribution-policy :unallocated}
+ :beneficiary-map [{:row/id :claim/alice :beneficiary "Alice"}
+                   {:row/id :claim/bob :beneficiary "Bob"}
+                   {:row/id :claim/carol :beneficiary "Carol"}]}

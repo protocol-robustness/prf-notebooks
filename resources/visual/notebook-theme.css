@@ -1,0 +1,101 @@
+/*
+  PRF notebook theme tokens are adapted from daisyUI 4.12.24's `night` and
+  `light` theme definitions. Only these scoped token values are carried here;
+  daisyUI's global base/reset stylesheet is deliberately excluded so Clerk's
+  host styles remain intact. Source: daisyui@4.12.24/dist/themes.css (MIT).
+*/
+.prf-visual[data-theme="night"], .prf-visual[data-theme="auto"] {
+  color-scheme: dark;
+  --p: 75.3513% 0.138989 232.66148;
+  --s: 68.0113% 0.158303 276.934902;
+  --a: 72.3603% 0.176218 350.048739;
+  --n: 27.9495% 0.036848 260.030984;
+  --b1: 20.7682% 0.039824 265.754874;
+  --b2: 19.3144% 0.037037 265.754874;
+  --b3: 17.8606% 0.034249 265.754874;
+  --bc: 84.1536% 0.007965 265.754874;
+  --pc: 15.0703% 0.027798 232.66148;
+  --sc: 13.6023% 0.031661 276.934902;
+  --ac: 14.4721% 0.035244 350.048739;
+  --nc: 85.5899% 0.00737 260.030984;
+  --su: 78.452% 0.132529 181.911977;
+  --wa: 83.2428% 0.139558 82.95003;
+  --er: 71.7858% 0.170255 13.11834;
+  --rounded-box: 1rem;
+  --rounded-btn: 0.5rem;
+  --rounded-badge: 1.9rem;
+}
+
+.prf-visual[data-theme="light"], html:not(.dark) .prf-visual[data-theme="auto"] {
+  color-scheme: light;
+  --p: 49.12% 0.3096 275.75;
+  --s: 69.71% 0.329 342.55;
+  --a: 76.76% 0.184 183.61;
+  --n: 32.1785% 0.02476 255.701624;
+  --b1: 100% 0 0;
+  --b2: 96.1151% 0 0;
+  --b3: 92.4169% 0.00108 197.137559;
+  --bc: 27.8078% 0.029596 256.847952;
+  --pc: 89.824% 0.06192 275.75;
+  --sc: 98.71% 0.0106 342.55;
+  --ac: 15.352% 0.0368 183.61;
+  --nc: 89.4994% 0.011585 252.096176;
+  --su: 64.8% 0.150 160;
+  --wa: 84.71% 0.199 83.87;
+  --er: 71.76% 0.221 22.18;
+  --rounded-box: 1rem;
+  --rounded-btn: 0.5rem;
+  --rounded-badge: 1.9rem;
+}
+
+.prf-visual {
+  --prf-bg: oklch(var(--b1));
+  --prf-bg-raised: oklch(var(--b2));
+  --prf-bg-hover: oklch(var(--b3));
+  --prf-ink: oklch(var(--bc));
+  --prf-muted: color-mix(in srgb, var(--prf-ink) 68%, transparent);
+  --prf-line: color-mix(in srgb, var(--prf-ink) 16%, transparent);
+  --prf-primary: oklch(var(--p));
+  --prf-accent: oklch(var(--a));
+  color: var(--prf-ink);
+  background: var(--prf-bg);
+  color-scheme: inherit;
+  font: 14px/1.5 Inter, ui-sans-serif, system-ui, sans-serif;
+  max-width: 1180px;
+  margin-inline: auto;
+}
+.prf-visual *, .prf-visual *::before, .prf-visual *::after { box-sizing: border-box; }
+.prf-visual :focus-visible { outline: 2px solid var(--prf-accent); outline-offset: 2px; }
+.prf-visual a { color: var(--prf-primary); }
+.prf-visual h1, .prf-visual h2, .prf-visual h3, .prf-visual p { color: inherit; }
+.prf-visual .prf-eyebrow { color: var(--prf-accent); font-size: 11px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+.prf-visual .prf-hero { padding: 36px 0 26px; border-bottom: 1px solid var(--prf-line); }
+.prf-visual .prf-hero h1 { font-size: clamp(30px, 4vw, 48px); line-height: 1.06; letter-spacing: -.04em; margin: 10px 0; }
+.prf-visual .prf-lede { max-width: 760px; color: var(--prf-muted); font-size: 16px; }
+.prf-visual .prf-grid { display: grid; gap: 14px; }
+.prf-visual .prf-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.prf-visual .prf-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.prf-visual .prf-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.prf-visual .prf-card { background: var(--prf-bg-raised); border: 1px solid var(--prf-line); border-radius: var(--rounded-box); padding: 18px; min-width: 0; }
+.prf-visual .prf-card-title { font-size: 12px; color: var(--prf-muted); }
+.prf-visual .prf-metric { font-variant-numeric: tabular-nums; font-size: 26px; font-weight: 750; letter-spacing: -.03em; margin: 8px 0 2px; }
+.prf-visual .prf-caption { color: var(--prf-muted); font-size: 12px; }
+.prf-visual .prf-tabs { display: flex; flex-wrap: wrap; gap: 5px; border-bottom: 1px solid var(--prf-line); margin: 16px 0; }
+.prf-visual .prf-tab { padding: 9px 13px; border: 1px solid transparent; border-radius: var(--rounded-btn) var(--rounded-btn) 0 0; color: var(--prf-muted); text-decoration: none; }
+.prf-visual .prf-tab[aria-current="page"], .prf-visual .prf-tab:hover { color: var(--prf-ink); background: var(--prf-bg-hover); border-color: var(--prf-line); }
+.prf-visual .prf-pill { display: inline-flex; align-items: center; border-radius: var(--rounded-badge); border: 1px solid var(--prf-line); padding: 3px 9px; font-size: 11px; font-weight: 650; }
+.prf-visual .prf-table-wrap { overflow-x: auto; }
+.prf-visual .prf-table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+.prf-visual .prf-table th, .prf-visual .prf-table td { padding: 9px 10px; border-bottom: 1px solid var(--prf-line); text-align: right; white-space: nowrap; }
+.prf-visual .prf-table th:first-child, .prf-visual .prf-table td:first-child { text-align: left; }
+.prf-visual .prf-table th { color: var(--prf-muted); font-weight: 650; }
+.prf-visual .prf-select, .prf-visual .prf-button { background: var(--prf-bg-raised); color: var(--prf-ink); border: 1px solid var(--prf-line); border-radius: var(--rounded-btn); padding: 8px 11px; }
+.prf-visual .prf-button { cursor: pointer; }
+.prf-visual .prf-button[aria-pressed="true"] { border-color: var(--prf-primary); color: var(--prf-primary); }
+.prf-visual .prf-detail { border-top: 1px solid var(--prf-line); margin-top: 15px; padding-top: 13px; }
+.prf-visual .prf-detail summary { cursor: pointer; color: var(--prf-primary); font-weight: 650; }
+.prf-visual .prf-note { border-left: 3px solid var(--prf-accent); padding: 8px 12px; color: var(--prf-muted); font-size: 12px; }
+.prf-visual .prf-chart { width: 100%; min-height: 280px; }
+.prf-visual .prf-graph { width: 100%; height: 470px; border: 1px solid var(--prf-line); border-radius: 12px; background: var(--prf-bg); }
+@media (max-width: 760px) { .prf-visual .prf-grid-2, .prf-visual .prf-grid-3, .prf-visual .prf-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .prf-visual .prf-hero { padding-top: 24px; } }
+@media (max-width: 480px) { .prf-visual .prf-grid-2, .prf-visual .prf-grid-3, .prf-visual .prf-grid-4 { grid-template-columns: 1fr; } }

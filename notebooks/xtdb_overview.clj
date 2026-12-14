@@ -110,4 +110,4 @@
            [:ul {:style {:margin "6px 0 0 18px"}}
             [:li [:a {:href "/notebooks/invariant_failures"} "Open Invariant Failure Triage"]]
             [:li [:a {:href "/notebooks/telemetry"} "Open Telemetry Trial Timeline"]]
-            [:li [:a {:href "/notebooks/report"} "Open Report Notebook"]]]])]))]))
+            [:li "The report notebook is retained for review and is not currently published."]]])]))]))

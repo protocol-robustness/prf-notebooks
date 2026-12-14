@@ -1,0 +1,11 @@
+--- a/scripts/demos/protected_capital_reservation.py
++++ b/scripts/demos/protected_capital_reservation.py
+@@ -230,6 +230,8 @@
+         receipt, _ = chain.send(chain.transaction(address, signature, *args))
+         transactions.append({"action": action, **receipt})
+ 
++    send("bind ratification authority", reserve, "bindRatificationAuthority(address)", chain.sender)
++
+     def snapshot():
+         economic = words(chain.call(reserve, "economicState(bytes32)", prepared))
+         require(len(economic) == 9, "Unexpected economicState ABI")

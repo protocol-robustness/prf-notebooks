@@ -1,0 +1,50 @@
+{:fixture/schema "prf.notebook-reference-fixture.v1"
+ :fixture/id :fx-06-research-economics-and-accountability
+ :fixture/status :partial
+ :fixture/semantics :presentation-reference-only
+ :fixture/note "This candidate index relates existing research, ratification and Sew appeal notebooks by exact source digest. It is not a unified economic model or qualification: the appeal analysis belongs to the separate Sew application, demonstrations use local/test evidence, and real researcher independence is not inferred."
+ :source
+ {:repository "prf-notebooks"
+  :revision "working-tree-content-pinned-candidate"
+  :artifacts
+  [{:artifact/id :authenticated-ratification-demo
+    :path "notebooks/reachability_and_ratification.clj"
+    :sha256 "bf5fde2e85f05e7693f311a55b60502ca29a4d838177d2945a40a4e0cc2c893a"
+    :category :learning}
+   {:artifact/id :researcher-interaction-topology
+    :path "notebooks/researcher_interaction_topology.clj"
+    :sha256 "b9accd72536cb9e7b2218c31ce0bb16e0f601e6575995f7ac278b765ee8c682f"
+    :category :application}
+   {:artifact/id :research-network-work-binding
+    :path "notebooks/research_network_work_binding.clj"
+    :sha256 "05de50ac3a61590755b3b0ce6dfe2bcf6a5ae791b975d945e238b56239b32a0c"
+    :category :application}
+   {:artifact/id :sew-appeal-bond-analysis
+    :path "notebooks/appeal_analysis.clj"
+    :sha256 "f49e5672bb8f396abad3e04a20d34fcce5f83afb03796cdc03dcaf25e72a9b4d"
+    :category :external-application}
+   {:artifact/id :research-reproduction-comparability
+    :path "notebooks/reproduction_comparability.clj"
+    :sha256 "d0fb086b3d409ee003fc06e51da4ab5950ba6f6328042efc22c49042f3ffa15c"
+    :category :conformance}]}
+ :relationships
+ [{:fixture/id :ratification
+   :artifact/id :authenticated-ratification-demo
+   :relation :separate-reviewer-and-ratifier-test-keys}
+  {:fixture/id :researcher-relationships
+   :artifact/id :researcher-interaction-topology
+   :relation :maps-declared-interaction-topology}
+  {:fixture/id :work-binding
+   :artifact/id :research-network-work-binding
+   :relation :binds-research-work-to-network-context}
+  {:fixture/id :appeal-bond-economics
+   :artifact/id :sew-appeal-bond-analysis
+   :relation :external-sew-application-only}
+  {:fixture/id :reproduction-comparability
+   :artifact/id :research-reproduction-comparability
+   :relation :compares-frozen-research-scopes}]
+ :coverage
+ {:included [:ratification-example :declared-research-relationships
+              :sew-appeal-bond-analysis-reference :reproduction-comparability]
+  :deferred [:integrated-incentive-model :real-world-researcher-independence
+             :independent-third-party-qualification]}}

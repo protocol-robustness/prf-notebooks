@@ -79,7 +79,7 @@
              :layoutIterations 32
              :emphasis {:focus "adjacency"}
              :lineStyle {:color "gradient" :curveness 0.5}
-             :label {:color "#dbe5f3" :fontSize 12}
+             :label {:fontSize 12}
              :unit (str unit)}]})
 
 (defn comparison-options
@@ -148,13 +148,28 @@
                !observer (reagent.core/atom nil)
                !window-handler (reagent.core/atom nil)
                !selected (reagent.core/atom nil)
+               themed-options (fn [element options]
+                                (let [root (.closest element ".prf-visual")
+                                      ink (.. js/window (getComputedStyle root)
+                                              (getPropertyValue "--prf-ink") trim)
+                                      ink (if (seq ink) ink "#1f2937")]
+                                  (-> options
+                                      (assoc :textStyle {:color ink})
+                                      (update :series
+                                              (fn [series]
+                                                (mapv (fn [item]
+                                                        (cond-> item
+                                                          (:label item)
+                                                          (assoc-in [:label :color] ink)))
+                                                      series))))))
                ref-fn (fn [element]
                         (if element
                           (let [instance (.init echarts element)
                                 observer (when (exists? js/ResizeObserver)
                                            (js/ResizeObserver. (fn [_] (.resize instance))))
                                 resize-handler (fn [] (.resize instance))]
-                            (.setOption instance (clj->js (:options data)))
+                            (.setOption instance
+                                        (clj->js (themed-options element (:options data))))
                             (.on instance "click"
                                  (fn [event]
                                    (when-let [item (.-data event)]
@@ -177,7 +192,9 @@
            (fn [data]
              (js/setTimeout
               (fn [] (when @!chart
-                       (.setOption @!chart (clj->js (:options data)) true)))
+                       (.setOption @!chart
+                                   (clj->js (themed-options
+                                             (.getDom @!chart) (:options data))) true)))
               0)
              (theme/frame
               :auto

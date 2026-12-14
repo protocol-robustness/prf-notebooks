@@ -1,0 +1,230 @@
+{:catalog/schema "prf.notebook-reference-fixture-catalog.v1"
+ :catalog/version 1
+ :catalog/status :candidate
+ :catalog/semantics :presentation-reference-only
+ :catalog/note "This catalog relates existing fixture identities for notebook use. Fixture inputs, results, policies and hashes remain authoritative only under the source package's own schema and release manifest. No source fixture is copied or redefined here."
+ :source
+ {:repository "https://github.com/protocol-robustness/prf-pro-rata-allocation"
+  :revision "cf38de1ea4ef03654ee3de8bead56c32ef078b10"
+  :fixture-root "clj/test/fixtures/portable-pro-rata-contract"
+  :manifest
+  {:path "clj/test/fixtures/portable-pro-rata-contract/allocation-fixtures.v1.edn"
+   :sha256 "21b541bcc7958f96821927ebe10c16030e0461247afe0dcb82d622e2c4142157"}}
+ :fixture-categories
+ {:learning "Small examples that explain a single allocation property."
+  :application "Policy examples that can be related to a financial application."
+  :adversarial "Invalid or mutated inputs that should be rejected."
+  :conformance "Source package vectors intended for implementation conformance."
+  :canonical-encoding "Pinned canonical result bytes referenced from the package manifest."
+  :forensic "Separate source-pinned execution and accounting records linked to an allocation example without replacing its normative allocator inputs or results."}
+ :families
+ [{:family/id :fx-02-multi-actor-pro-rata
+   :family/status :partial
+   :purpose "Connect existing portable allocation vectors into a learnable pro-rata fixture family."
+   :covered-scope [:allocation :rounding :caps :invalid-inputs :policy-outcomes
+                   :multi-funder-arithmetic-composition :fragmented-funding
+                   :allocation-identity :row-identity-splitting :additional-liquidity
+                   :non-monotonic-rounding :canonical-encoding]
+   :deferred-scope [:funding-provenance-enforcement :settlement :entitlements
+                    :withdrawals]
+   :fixtures
+   [{:fixture/id :allocation-rounding-001
+     :path "vectors/allocation-rounding-001.edn"
+     :sha256 "f2552365434868de77589ef81392bd267a74f2b0739db7230e7d5d072e64ccab"
+     :categories [:learning :conformance]
+     :relationships []}
+    {:fixture/id :floor-residual-001
+     :path "vectors/floor-residual-001.edn"
+     :sha256 "aab12ca1e22692c82f4fd1232bafff5c82c0b81052604d2528b28ef5ea4538b0"
+     :categories [:learning :conformance]
+     :relationships
+     [{:relation :policy-and-order-variation
+       :related-to :allocation-rounding-001
+       :changes [:rounding-policy :input-row-order]}]}
+    {:fixture/id :cap-clamping-001
+     :path "vectors/cap-clamping-001.edn"
+     :sha256 "77b285e2ef70d80ef26f331c74feae4fb61987ae59461e7e9284cd3b74034c1b"
+     :categories [:application :conformance]
+     :relationships []}
+    {:fixture/id :redistribute-cap-excess-001
+     :path "vectors/redistribute-cap-excess-001.edn"
+     :sha256 "a8a3fb649ad1867ce6968ec6156fb5b5a1ed7ba05065fe3cc7c9b89bcdc08d45"
+     :categories [:application :conformance]
+     :relationships
+     [{:relation :policy-variation
+       :related-to :cap-clamping-001
+       :changes [:redistribution-policy]}]}
+    {:fixture/id :negative-allocation-001
+     :path "vectors/negative-allocation-001.edn"
+     :sha256 "c340eb444ea42cabbffde3eba756ede37c4d8e56d2631bacfd7c6c601ad604d3"
+     :categories [:adversarial :conformance]
+     :relationships
+     [{:relation :mutation-set-for
+       :related-to :cap-clamping-001
+       :changes [:duplicate-row-identity :policy-substitution :projection-mismatch]}]}
+    {:fixture/id :zero-weight-001
+     :path "vectors/zero-weight-001.edn"
+     :sha256 "74a0ff9ebdffb185ceb912ba997176e98c8c037146255d3a1ca0f852a9894227"
+     :categories [:learning :conformance]
+     :relationships []}
+    {:fixture/id :policy-outcome-conformance-v1
+     :path "vectors/policy-outcome-conformance-v1.edn"
+     :sha256 "ff618c6d661e2217f6203a0f758b62c739a6fad5b332c2f36c4019630aafbc46"
+     :categories [:conformance]
+     :relationships
+     [{:relation :cross-policy-outcome-suite
+       :related-to :allocation-rounding-001
+       :changes [:weights :rounding-policy :redistribution-policy :caps]}]}
+    {:fixture/id :allocation-rounding-001-result-bytes
+     :path "canonical-bytes/allocation-result-001.hex"
+     :sha256 "e9d7c2a8e3adc1ad5eb6378a9175bca0ae4049f5b87a474a8d89be923061251b"
+     :categories [:conformance :canonical-encoding]
+     :relationships [{:relation :canonical-result-for
+                      :related-to :allocation-rounding-001}]}
+    {:fixture/id :cap-clamping-001-result-bytes
+     :path "canonical-bytes/cap-clamping-001.allocation-result.hex"
+     :sha256 "4ba01ea2b4edbca55225fffd4cbaa0282a0eb6b9f8373ae10d84ecf592d552fe"
+     :categories [:conformance :canonical-encoding]
+     :relationships [{:relation :canonical-result-for
+                      :related-to :cap-clamping-001}]}
+    {:fixture/id :floor-residual-001-result-bytes
+     :path "canonical-bytes/floor-residual-001.allocation-result.hex"
+     :sha256 "72072f8e84383e3d7bcfee5d08aab58bae1a93958ffb859656277988273ad238"
+     :categories [:conformance :canonical-encoding]
+     :relationships [{:relation :canonical-result-for
+                      :related-to :floor-residual-001}]}
+    {:fixture/id :redistribute-cap-excess-001-result-bytes
+     :path "canonical-bytes/redistribute-cap-excess-001.allocation-result.hex"
+     :sha256 "0303118ccfaa61ec9e7bec3516496d5f2f895f22bca3b335f88358232ca5872f"
+     :categories [:conformance :canonical-encoding]
+     :relationships [{:relation :canonical-result-for
+                      :related-to :redistribute-cap-excess-001}]}
+    {:fixture/id :zero-weight-001-result-bytes
+     :path "canonical-bytes/zero-weight-001.allocation-result.hex"
+     :sha256 "cbd5179596042b6d5c2e225ce812ce5af2ce994b3f3bafe002e120110f90fcbf"
+     :categories [:conformance :canonical-encoding]
+     :relationships [{:relation :canonical-result-for
+                      :related-to :zero-weight-001}]}]}]
+  :composition-fixtures
+  [{:fixture/id :multi-funder-shared-pool-001
+    :family/id :fx-02-multi-actor-pro-rata
+    :path "data/reference-fixtures/multi-funder-pool-v1.edn"
+    :sha256 "89ec98b8f06b96635dfcda5269a253606dbc83f11db393fb8f9e2e7c5f35a4cc"
+    :expectations {:path "data/reference-fixtures/multi-funder-pool-v1.expected.edn"
+                   :sha256 "810ebc2b93d8371c666c99dba40d4e366938e74cbde3497326b983a8527aed31"}
+    :categories [:learning :application]
+    :relationships []}
+   {:fixture/id :multi-funder-additional-liquidity-001
+    :family/id :fx-02-multi-actor-pro-rata
+    :path "data/reference-fixtures/additional-liquidity-v1.edn"
+    :sha256 "317aa234f07faca33251c430156880b2dce0b864d2ebdc1ffb297c028012215d"
+    :expectations {:path "data/reference-fixtures/additional-liquidity-v1.expected.edn"
+                   :sha256 "ddb162110cc49b7a14755a9ffd99fe81a35fbcef752476e6fbdee47784881470"}
+    :categories [:application :controlled-variation :conformance]
+    :relationships
+    [{:relation :additional-authorized-liquidity
+      :related-to :multi-funder-shared-pool-001
+      :changes [:funders :available]}]}
+   {:fixture/id :non-monotonic-liquidity-001
+    :family/id :fx-02-multi-actor-pro-rata
+    :path "data/reference-fixtures/non-monotonic-liquidity-v1.edn"
+    :sha256 "56369ce2a859d4586059acb053deb49051ce3bc946542d3029caf01496680cb2"
+    :expectations {:path "data/reference-fixtures/non-monotonic-liquidity-v1.expected.edn"
+                   :sha256 "2180a918dd657e6d2e84461260c3767b97ad298383c394a5679cb8c179408e70"}
+    :categories [:learning :application :rounding :non-monotonicity :controlled-variation]
+    :relationships
+    [{:relation :more-liquidity-can-reduce-an-individual-allocation
+      :baseline-case :baseline-four
+      :variation-case :increased-liquidity-five
+      :changes [:available]}]}
+   {:fixture/id :fragmented-funding-rounding-001
+    :family/id :fx-02-multi-actor-pro-rata
+    :path "data/reference-fixtures/fragmented-rounding-v1.edn"
+    :sha256 "8758bee017d4f0004b6c0d87ad476c5b9a4bc0154eb35686c27a9f22324b8c58"
+    :expectations {:path "data/reference-fixtures/fragmented-rounding-v1.expected.edn"
+                   :sha256 "ddca24811ebdd4ef0cda691d9f94e8cb6127a33717a2285a8a6afd6fd5c69a94"}
+    :categories [:application :rounding :fragmented-funding :conformance]
+    :relationships
+    [{:relation :pooling-versus-fragmented-allocation
+      :related-to :multi-funder-shared-pool-001
+      :changes [:allocation-count :funding-fragmentation]}]}
+   {:fixture/id :row-identity-splitting-rounding-001
+    :family/id :fx-02-multi-actor-pro-rata
+    :path "data/reference-fixtures/row-identity-splitting-v1.edn"
+    :sha256 "530081b0bdb9566bde1faf7a8f377cfbc8045ead0db219faa1b69c7f874c4e5d"
+    :expectations {:path "data/reference-fixtures/row-identity-splitting-v1.expected.edn"
+                   :sha256 "a5451ce89274a7956d017c1a6ec107434dd8095e4431748039ee5833df9ce1c9"}
+    :categories [:adversarial :rounding :allocation-identity :conformance]
+    :relationships
+    [{:relation :same-aggregate-weight-different-beneficiary-row-granularity
+      :changes [:row-identities :row-count]}]}]
+ :related-application-evidence
+ {:repository "https://github.com/protocol-robustness/protocol-robustness-framework.git"
+  :revision "1b78c9a1d18be920539a40eb10130a3428a66376"
+  :artifacts
+  [{:artifact/id :multi-party-shortfall-Y06
+    :path "evaluation/scenarios/edn/Y06_multi-party-pro-rata-shortfall.edn"
+    :sha256 "161880e92ff018bc451f39dd7195a36ee4616dee1d68ae4c17dc3d701c8c51b5"
+    :categories [:application :conformance]}
+   {:artifact/id :shared-pool-rounding-Y10
+    :path "evaluation/scenarios/edn/Y10_shared-pool-largest-remainder-pro-rata.edn"
+    :sha256 "54a91650ffe6baf320e942db50b145ccb5a36c2be98077a0806d6a66660acb70"
+    :categories [:application :rounding :conformance]}
+   {:artifact/id :capped-redistribution-Y11
+    :path "evaluation/scenarios/edn/Y11_cap-constrained-pro-rata-redistribution.edn"
+    :sha256 "d8fb3e1f2b8b3a280e374ec9cbbeb4e01bbba1989a73f29c7621034cb4b6c98b"
+    :categories [:application :caps :conformance]}
+   {:artifact/id :yield-reference-suite
+    :path "evaluation/suites/yield-reference-v1/manifest.edn"
+    :sha256 "f157f9ed6eb26fb6e7e6ff4107f8b1da5635e229321a17a1c58a65c9b7d19abd"
+    :categories [:conformance]}]
+  :relationships
+  [{:fixture/id :multi-provider-shortfall
+    :artifact/id :multi-party-shortfall-Y06
+    :relation :two-provider-shared-pool-example}
+   {:fixture/id :equal-provider-rounding
+    :artifact/id :shared-pool-rounding-Y10
+    :relation :largest-remainder-scenario}
+   {:fixture/id :capped-provider-redistribution
+    :artifact/id :capped-redistribution-Y11
+    :relation :cap-constrained-redistribution}
+   {:fixture/id :allocation-rounding-001
+    :artifact/id :shared-pool-rounding-Y10
+    :relation :application-context-for-portable-rounding-vector}]}
+ :related-settlement-evidence
+ {:repository "https://github.com/protocol-robustness/protocol-robustness-framework.git"
+  :revision "1b78c9a1d18be920539a40eb10130a3428a66376"
+  :scope :separate-source-bound-local-evm-run
+  :identity-boundary "The allocation fixture and EVM run have different request, operation, chain and claim identities. The comparison checks the observed amount tuple only; it does not establish common allocation roots, beneficiaries or entitlement leaves."
+  :artifacts
+  [{:artifact/id :partial-fill-beneficiary-transfers
+    :path "examples/partial-fill/evidence/v3-live-context/transfers.json"
+    :sha256 "16a7bfa86045fdb08076b81cbe262eb089a92bf031776f59c090f99257622d55"
+    :categories [:forensic :withdrawal]}
+   {:artifact/id :partial-fill-terminal-claim-state
+    :path "examples/partial-fill/evidence/v3-live-context/terminal-observation.json"
+    :sha256 "c4938e602b69c564df35e534baabf22fbc7f1e8dda62e86148c84f3c8cb53b70"
+    :categories [:forensic :withdrawal]}
+   {:artifact/id :partial-fill-claim-conformance-tests
+    :path "examples/partial-fill/evidence/v3-live-context/source/PartialFillV3Controlled.t.sol"
+    :sha256 "a9501a1aac6e6ad27420c842594711a2d57b78b35a6138231e0d53ef9eee4c2a"
+    :categories [:adversarial :conformance :withdrawal]
+    :tests [{:test/id :claims-close-at-zero-liability
+             :function "test_QualificationWithdrawsAndClosesExactly"}
+            {:test/id :duplicate-and-over-withdrawals-revert
+             :function "test_RejectOverWithdrawalAndDuplicateConsumption"}]}]
+  :relationships
+  [{:fixture/id :multi-funder-shared-pool-001
+    :artifact/id :partial-fill-beneficiary-transfers
+    :relation :claim-amount-tuple-matches-allocation-by-value-only}
+   {:fixture/id :multi-funder-shared-pool-001
+    :artifact/id :partial-fill-claim-conformance-tests
+    :relation :separate-run-demonstrates-claim-closure-and-duplicate-rejection}
+   {:fixture/id :multi-funder-shared-pool-001
+    :artifact/id :partial-fill-terminal-claim-state
+    :relation :separate-run-records-closed-operation-and-zero-liability}]}
+ :coverage
+ {:included-categories [:learning :application :adversarial :conformance
+                        :canonical-encoding :forensic]
+  :deferred-categories []
+  :deferred-families []}}

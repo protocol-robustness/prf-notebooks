@@ -59,7 +59,6 @@
     (show-notebook! root "xtdb_overview.clj")
     (show-notebook! root "invariant_failures.clj")
     (show-notebook! root "telemetry.clj")
-    (show-notebook! root "report.clj")
     (show-notebook! root "workbench_v2.clj")
     (show-notebook! root "yield_scenarios_workbench.clj")
     (show-notebook! root "canonical_framing.clj")

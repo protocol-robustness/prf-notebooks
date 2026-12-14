@@ -55,12 +55,12 @@
   ;;   :deeper-id      larger notebook a demo points to ("See the deeper analysis")
   :notebooks
   [{:id             :report
-    :path           "notebooks/report.clj"
+    :path           "notebooks/blocked/report.clj"
    :title          "Evidence Workbook"
    :summary        "At-a-glance evidence surface for a validation run. Status indicators paired with source artifacts and known limitations."
    :categories     [:security-validation :evidence-artifacts]
    :audience       [:reviewer :auditor :researcher]
-   :status         :verified
+   :status         :requires-review
    :risk           :high
    :protocol-areas [:dispute-resolution :invariants :escrow]
    :threats        [:resolver-cartelization :escalation-abuse]
@@ -71,8 +71,8 @@
 
   {:id             :protocol-provenance
    :path           "notebooks/protocol_provenance.clj"
-   :title          "Protocol Provenance"
-   :summary        "Manifest management cockpit: evidence bundles, replay provenance, benchmark runs, scenario lineage, publication state."
+   :title          "Execution and Evidence Provenance"
+   :summary        "Inspect run manifests, dependency lineage, replay evidence, benchmark runs, scenario history, and reproducibility status. Application-specific evidence remains identified as such."
    :categories     [:provenance :security-validation]
    :audience       [:auditor :grant-reviewer :researcher]
    :status         :verified
@@ -181,8 +181,8 @@
 
    {:id             :withdrawal-observatory
    :path           "notebooks/withdrawal_observatory.clj"
-   :title          "Withdrawal & Claimable Balance Observatory"
-   :summary        "Observable safety of withdrawal and claimable balance calculations under concurrent and adversarial conditions."
+   :title          "Protected Withdrawal Research Observatory"
+   :summary        "Compare synthetic withdrawal outcomes, explore retained progression states and inspect bounded adversarial cases with traceable evidence."
    :categories     [:yield-liquidity :security-validation]
    :audience       [:researcher :auditor]
    :status         :partial
@@ -601,33 +601,33 @@
                      :question "Follow one state transition end-to-end: escrow, dispute, refund — with the evidence trail."}}
 
   {:id             :ef-demo-pro-rata-allocation
-   :path           "notebooks/ef_demo_pro_rata_allocation.clj"
-   :title          "EF Demo — Pro-Rata Allocation with Evidence DAG"
-   :summary        "Pro-rata allocation computation, content-addressed attestations, DAG-structured evidence nodes with typed references, and attestation resolution."
-   :categories     [:demos :evidence-artifacts]
+   :path           "notebooks/external/ef_demo_pro_rata_allocation.clj"
+   :title          "Sew Application — Pro-Rata Slash Evidence"
+   :summary        "A Sew-specific slash-allocation example using separately pinned Sew model and economics packages with Sew's declared compatible PRF core; local external-profile validation does not establish shared-server compatibility or deployed settlement."
+   :categories     [:demos :evidence-artifacts :economic-analysis]
    :audience       [:grant-reviewer :researcher]
-   :status         :verified
+   :status         :requires-review
    :risk           :medium
    :protocol-areas [:bonding :accounting]
-    :tags           ["demo" "EF" "pro-rata" "attestation" "DAG" "resolution"]
+    :tags           ["demo" "Sew-specific" "external-application" "pro-rata" "attestation" "DAG" "resolution"]
     :presentation   {:theme :allocation-liquidity :kind :demo
                      :audience-level :intro
-                     :question "How is pro-rata allocation computed and attested, end to end?"}}
+                     :question "How does a Sew-specific application use PRF allocation and evidence layers?"}}
 
   {:id             :not-governance
    :path           "notebooks/not_governance.clj"
-   :title          "Protocol Robustness Quickstart"
-   :summary        "From dispute lifecycle to evidence bundle: happy-path lifecycle, malicious resolver, slashing distribution, pro-rata allocation, strategy comparison, detection sweeps, and invariant checks."
+   :title          "Sew Protocol Research Quickstart"
+   :summary        "A Sew application walkthrough from dispute lifecycle to evidence bundle, using PRF simulation and evidence capabilities."
    :categories     [:demos :security-validation]
    :audience       [:grant-reviewer :researcher]
    :status         :verified
    :risk           :medium
    :protocol-areas [:dispute-resolution :bonding :invariants]
    :threats        [:resolver-cartelization :economic-extraction]
-    :tags           ["quickstart" "dispute" "slash" "allocation" "invariants"]
+    :tags           ["quickstart" "Sew-specific" "external-application" "dispute" "slash" "allocation" "invariants"]
     :presentation   {:theme :disputes-governance :kind :demo
                      :audience-level :intro
-                     :question "From dispute to evidence bundle — the happy path in one place."}}
+                     :question "How does a Sew application use PRF simulation and evidence capabilities?"}}
 
   {:id             :not-admitted
    :path           "notebooks/not_admitted.clj"
@@ -854,6 +854,134 @@
    :tags           ["canonical" "portable-package" "encoding" "hash"]
    :presentation   {:theme :evidence-reproducibility :kind :demo
                     :audience-level :intermediate}}
+
+  {:id             :withdrawal-policy-comparison
+   :path           "notebooks/withdrawal_policy_comparison.clj"
+   :title          "Withdrawal Order Under Shortfall — FCFS vs Pro-Rata"
+   :summary        "Runs the pinned bounded withdrawal model across all six claim orders, explicitly comparing the declared baseline with a deterministic worst-case ordering variation for the most exposed participant, plus FCFS/pro-rata outcomes, accounting checks, reproduction steps and synthetic-model limits."
+   :categories     [:economic-analysis :yield-liquidity :adversarial]
+   :audience       [:grant-reviewer :researcher :auditor]
+   :status         :draft
+   :risk           :medium
+   :protocol-areas [:accounting :withdrawal :allocation]
+   :threats        [:liquidity-shortfall :same-block-ordering]
+   :tags           ["withdrawal" "liquidity" "pro-rata" "first-come" "order-variation"]
+   :presentation   {:theme :simulation-scenarios :kind :analysis
+                    :audience-level :intro
+                    :featured? true
+                    :start-here-rank 3
+                    :question "When funds are short, does claim order decide who gets paid?"}}
+
+  {:id             :anatomy-of-a-transaction
+   :path           "notebooks/anatomy_of_a_transaction.clj"
+   :title          "Anatomy of a Transaction"
+   :summary        "Uses PRF's ordered transaction witness and canonical effect kernel to show operation-by-operation balances, compare equal outcomes with different histories and reject a reordered transaction at its negative intermediate balance."
+   :categories     [:economic-analysis :replay-determinism :adversarial]
+   :audience       [:engineer :researcher :grant-reviewer]
+   :status         :draft
+   :risk           :informational
+   :protocol-areas [:transaction :accounting :allocation]
+   :threats        [:replay-divergence :same-block-ordering]
+   :tags           ["transaction" "effects" "ordering" "atomicity" "intermediate-state"]
+   :presentation   {:theme :simulation-scenarios :kind :demo
+                    :audience-level :intro
+                    :featured? true
+                    :start-here-rank 5
+                    :question "Can two different transaction histories end at the same balances?"}}
+
+  {:id             :manifest-to-outcome
+   :path           "notebooks/manifest_to_outcome.clj"
+   :title          "From Manifest to Outcome"
+   :summary        "Inspects the pinned PRF concept-catalogue manifest, verifies the shared fixture's manifest/use-case/kernel artifact digests, executes named allocation vectors, and identifies the missing application-manifest binding."
+   :categories     [:provenance :economic-analysis :evidence-artifacts]
+   :audience       [:developer :researcher :grant-reviewer]
+   :status         :partial
+   :risk           :informational
+   :protocol-areas [:manifest :allocation :evidence]
+   :tags           ["manifest" "use-case" "allocation" "execution" "evidence"]
+   :presentation   {:theme :evidence-reproducibility :kind :demo
+                    :audience-level :intro
+                    :featured? true
+                    :start-here-rank 2
+                    :question "Can we follow a real application definition to a reproducible outcome?"}}
+
+  {:id             :pro-rata-programme-progression
+   :path           "notebooks/pro_rata_programme_progression.clj"
+   :title          "Pro-Rata Programme Progression"
+   :summary        "Connects a candidate local protected-capital reservation trace to the retained source-bound shortfall fixture, Clojure/Rust reconstruction, SP1 proof/admission, beneficiary transfers and accounting. The reservation trace uses a recorded local runner adaptation because the pinned upstream demo omits a required authority binding; no public-chain qualification is claimed."
+   :categories     [:economic-analysis :allocation :settlement :evidence-artifacts :findings]
+   :audience       [:engineer :researcher :auditor :grant-reviewer]
+   :status         :partial
+   :risk           :informational
+   :protocol-areas [:allocation :admission :settlement :accounting]
+   :tags           ["pro-rata" "progression" "shortfall" "protected-capital" "reservation" "stale-state" "proof" "settlement" "qualification" "forensics" "incident-reconstruction"]
+   :presentation   {:theme :evidence-reproducibility :kind :progression
+                    :audience-level :intro
+                    :featured? true
+                    :start-here-rank 6
+                    :question "Can we follow a shortfall allocation through proof, payment and examination?"}}
+
+  {:id             :pro-rata-multi-actor-rounding
+   :path           "notebooks/pro_rata_multi_actor_rounding.clj"
+   :title          "Multi-Actor Pro-Rata — Pooling, Caps and Rounding"
+   :summary        "Runs a constructed two-contribution pool request, pooled-versus-fragmented rounding, and a controlled beneficiary-row-splitting variation through the pinned portable allocator alongside retained Y06/Y10/Y11 yield replays. It shows how row granularity changes indivisible-unit outcomes while keeping funder ownership, custody/settlement and deployment-scoped claim identity explicitly unrepresented."
+   :categories     [:economic-analysis :allocation :yield-liquidity :settlement]
+   :audience       [:engineer :researcher :auditor :grant-reviewer]
+   :status         :partial
+   :risk           :informational
+   :protocol-areas [:allocation :accounting :withdrawal]
+   :tags           ["pro-rata" "multi-actor" "multiple-funders" "rounding" "caps" "shared-pool"]
+   :presentation   {:theme :evidence-reproducibility :kind :progression
+                    :audience-level :intermediate
+                    :featured? true
+                    :start-here-rank 7
+                    :question "How do pooled liquidity, rounding and caps affect multiple participants?"}}
+
+  {:id             :independently-examine-allocation
+   :path           "notebooks/independently_examine_allocation.clj"
+   :title          "Independently Examine a Pro-Rata Allocation"
+   :summary        "Replays the pinned largest-remainder vector, checks row-order invariance, compares a deliberately mutated result, and links to the pinned Rust conformance test without presenting it as a researcher attestation."
+   :categories     [:economic-analysis :allocation :evidence-artifacts :findings]
+   :audience       [:researcher :auditor :reviewer]
+   :status         :partial
+   :risk           :informational
+   :protocol-areas [:allocation :research-assurance :evidence]
+   :tags           ["pro-rata" "independent-examination" "conformance" "challenge"]
+   :presentation   {:theme :evidence-reproducibility :kind :analysis
+                    :audience-level :intermediate
+                    :featured? true
+                    :start-here-rank 8
+                    :question "Can a second implementation reproduce this exact allocation?"}}
+
+  {:id             :portable-pro-rata-allocation
+   :path           "notebooks/portable_pro_rata_allocation.clj"
+   :title          "Portable Pro-Rata Allocation Package"
+   :summary        "Calls the pinned extracted allocation API directly with an illustrative capped request, verifies its result and root, and rejects a tampered result without loading the PRF host or Sew."
+   :categories     [:economic-analysis :allocation :tooling :evidence-artifacts]
+   :audience       [:developer :researcher :reviewer]
+   :status         :partial
+   :risk           :informational
+   :protocol-areas [:allocation :evidence]
+   :tags           ["pro-rata" "portable-package" "caps" "rounding" "tamper-detection"]
+   :presentation   {:theme :allocation-liquidity :kind :demo
+                    :audience-level :intermediate
+                    :featured? true
+                    :start-here-rank 9
+                    :question "Can I use the portable allocator without loading the PRF host?"}}
+
+  {:id             :cross-application-pro-rata-capability
+   :path           "notebooks/cross_application_pro_rata_capability.clj"
+   :title          "One Pro-Rata Capability Across Applications"
+   :summary        "Executes financial and research examples against the pinned PRF host and relates them to the separately tested Sew adapter. It records that Sew's package pin conflicts with the notebook host and does not claim a unified runtime."
+   :categories     [:economic-analysis :evidence-artifacts]
+   :audience       [:researcher :developer :auditor]
+   :status         :partial
+   :risk           :informational
+   :protocol-areas [:allocation :research-assurance :evidence]
+   :tags           ["pro-rata" "shared-capability" "cross-application" "financial" "research" "sew" "dependency-boundary"]
+   :presentation   {:theme :evidence-reproducibility :kind :analysis
+                    :audience-level :intermediate
+                    :question "Do financial, research and Sew applications use the same allocation capability?"}}
 
   ]
  :archived-notebooks

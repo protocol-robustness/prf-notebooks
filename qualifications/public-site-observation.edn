@@ -1,0 +1,32 @@
+{:qualification/schema "prf.notebook-public-site-observation.v1"
+ :qualification/id :prf-public-site-observation-2026-12-13-0300
+ :qualification/status :stale-site-content-observed
+ :observation/method :read-only-http-get
+ :observation/checked-at "2026-12-13T03:00:06Z"
+ :observation/routes
+ [{:url "https://prf.intrinsic.global/"
+   :http/status 200}
+  {:url "https://prf.intrinsic.global/lab/"
+   :http/status 200
+   :html/sha256 "7fbc8c44a1ad687c6dfbd7a1bed0704719a528ea21cd9985c479bd3d1e9e2d02"
+   :visible-heading-markers ["Sew Protocol Research" "Navigation Hub"]
+   :expected-prf-lab-title? false
+   :source-marker "notebooks/index.clj"}
+  {:url "https://prf.intrinsic.global/lab/notebooks/protocol_provenance"
+   :http/status 200
+   :html/sha256 "41477e517653b9acb2438fcfc13c41a9f4d43c7bd7e323ea321aa626b558a1ab"
+   :classification :legacy-notebook-route}
+  {:url "https://prf.intrinsic.global/lab/notebooks/manifest_to_outcome"
+   :http/status 404
+   :classification :featured-candidate-route
+   :response "Could not find notebook at \"notebooks/manifest_to_outcome\"."
+   :body/sha256 "44e1f6e27e34f698268c483430c0599abf55b8cfb329938770d7403603a06b68"}]
+ :deployment-identity
+ {:source-revision :not-verified
+  :immutable-notebooks-revision :not-verified
+  :relation-to-current-candidate :unverified}
+ :limitations
+ ["HTTP reachability and response content do not establish deployed source identity."
+  "The observed public Clerk content does not match the current Research Lab homepage candidate."
+  "The local homepage build passed on 2026-12-13, but the public deployment still serves the legacy Sew heading and does not serve the featured Manifest to Outcome route."
+  "No deployment or infrastructure files were changed by this observation."]}

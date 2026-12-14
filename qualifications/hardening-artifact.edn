@@ -1,15 +1,19 @@
-{:evaluation/output
+{:source/registry-sha256
+ "ea44cdd263feea91deb65fc8998b3130f8c73eaf73a53ea062c69a9454ad73cd",
+ :evaluation/output
  {:html-files ["index.html"],
   :edn-output-files ["index.edn"],
   :expected-markers ["HARDENING EVIDENCE"],
   :markers-found? true,
   :canonical/example-root nil,
   :sha256
-  {"index.html"
-   "0b79da771d101fa4a22179b1e56262bbf6cab78194ee52265230113f1d12c04e",
-   "index.edn"
-   "cd5596429083be046dd366f741f7dc14108374272d8e5cd893cd2238566cf521"}},
+  {"index.edn"
+   "b02c159dc4afd60647b4a87c99570d64df3c8d7d6811def9b0a2ae95408530a6",
+   "index.html"
+   "d010c534074ed8095babbddc27c9a7777c38a5b2fa863bbaebf90fd76546ce6f"}},
  :resource/root "repo:",
+ :source/runner-sha256
+ "36f20624b5070029b07c50adcf9c43210762adbeefc42875381587b55d6a993c",
  :fixture/identities nil,
  :dependency/classpath
  ["repo:"
@@ -59,12 +63,16 @@
   "maven:org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar"
   "maven:com/taoensso/truss/1.11.0/truss-1.11.0.jar"
   "maven:org/nibor/autolink/autolink/0.11.0/autolink-0.11.0.jar"],
- :source/revision "db6291c35bbffcd6a10fd23b98537fb074dbcad8",
+ :source/revision "14b1103173a67299fbcf09fe2209e408d0167351",
  :resource/root-source-revision nil,
  :namespace-check nil,
  :notebook/class :standalone,
  :prf-host/revision nil,
  :notebook/id :hardening-artifact,
+ :source/notebook-sha256
+ "f921bb2e3dea46935a64d35a80036bc1a83413783f6dd5f31f98d635c3986c0f",
  :notebook/path "notebooks/hardening_artifact.clj",
  :dependency/source-pins {},
+ :source/runtime-lock-sha256
+ "6327ebd8c965c7ee5239b6af51b12cbf617b8e14a8721429a51106089d2c4f40",
  :evaluation/status :passed}

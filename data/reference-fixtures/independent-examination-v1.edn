@@ -1,0 +1,82 @@
+{:fixture/schema "prf.notebook-reference-fixture.v1"
+ :fixture/id :fx-05-independent-examination
+ :fixture/status :candidate
+ :fixture/semantics :presentation-reference-only
+ :fixture/note "This candidate examination relates independent Clojure/Rust replay identities to retained negative source derivations. The mutation outcomes are recorded local evidence, not public-chain observations or independent third-party attestations."
+ :source
+ {:repository "https://github.com/protocol-robustness/protocol-robustness-framework.git"
+  :revision "1b78c9a1d18be920539a40eb10130a3428a66376"
+  :artifacts
+  [{:artifact/id :reserve-identity
+    :path "examples/partial-fill/evidence/v3-live-context/identity.json"
+    :sha256 "e42180fe4621681f3e958cc1133d22b37474e3a30eb71ff04c41d3b6bc87f70e"
+    :category :forensic}
+   {:artifact/id :clojure-independent-replay
+    :path "examples/partial-fill/evidence/v3-live-context/clojure-replay.json"
+    :sha256 "048e86a26e49e5ec56756d6ca77755df8d2ee1f8555dc2548ba7170d0e6e75d9"
+    :category :conformance}
+   {:artifact/id :rust-independent-replay
+    :path "examples/partial-fill/evidence/v3-live-context/rust-replay.json"
+    :sha256 "da3b6ab9922ad05c1eafbe2cf49ac31dddaa03cca26c0d5ddf2c97cec0c36aa3"
+    :category :conformance}
+   {:artifact/id :negative-derivation-results
+    :path "examples/partial-fill/evidence/negative-source/results.json"
+    :sha256 "3dae96159dceefbeb97ba05d2a9291965e46cd64f88d74a05ed7b5b95074421d"
+    :category :adversarial}
+   {:artifact/id :changed-request
+    :path "examples/partial-fill/evidence/negative-source/changed-request.json"
+    :sha256 "4e99262e1b267d0de11d3e8e50f116cd143c5bc485514b7c781db433a398ff3e"
+    :category :adversarial}
+   {:artifact/id :changed-disposition-policy
+    :path "examples/partial-fill/evidence/negative-source/changed-disposition-policy.json"
+    :sha256 "7dea6d5432de85c749af01d5f45a91cc0f2ea495010f66706a9bd89e3e0de4e4"
+    :category :adversarial}
+   {:artifact/id :changed-source-commitment
+    :path "examples/partial-fill/evidence/negative-source/changed-source-commitment.json"
+    :sha256 "83973b709491318ebe7bbbe43fad641ec2dc90f59d780b8b5037a00a5ad53d29"
+    :category :adversarial}
+   {:artifact/id :caller-supplied-allocation
+    :path "examples/partial-fill/evidence/negative-source/caller-supplied-allocation.json"
+    :sha256 "81b34adcca0f8a1397ee6b1c71cd5ef511eae371cbe6faa58560307832669216"
+    :category :adversarial}]}
+ :related-allocation-evidence
+ {:repository "https://github.com/protocol-robustness/prf-pro-rata-allocation"
+  :revision "cf38de1ea4ef03654ee3de8bead56c32ef078b10"
+  :artifacts
+  [{:artifact/id :portable-allocation-rounding-vector
+    :path "clj/test/fixtures/portable-pro-rata-contract/vectors/allocation-rounding-001.edn"
+    :sha256 "f2552365434868de77589ef81392bd267a74f2b0739db7230e7d5d072e64ccab"
+    :category :conformance}
+   {:artifact/id :rust-independent-allocation-test
+    :path "rust/src/result.rs"
+    :sha256 "6bb9c180c635fb26533d56c02a957bb38824fa794ad24d6b7fec085d922e91f4"
+    :test "result_roots_match_frozen_allocation_vectors"
+    :expected-allocation-root "7ca6b7b57766a0c2ec92058f0a6fcbc2ff23c01de93904593839d8a449a48454"
+    :category :independent-conformance}]}
+ :relationships
+ [{:fixture/id :fx-04-protected-capital-and-withdrawal
+   :artifact/id :reserve-identity
+   :relation :examines-the-same-reserve-instance}
+  {:fixture/id :clojure-independent-replay
+   :artifact/id :rust-independent-replay
+   :relation :compares-the-same-source-bound-projection}
+  {:fixture/id :changed-request
+   :artifact/id :negative-derivation-results
+   :relation :rejected-mutation}
+  {:fixture/id :changed-disposition-policy
+   :artifact/id :negative-derivation-results
+   :relation :rejected-mutation}
+  {:fixture/id :changed-source-commitment
+   :artifact/id :negative-derivation-results
+   :relation :rejected-mutation}
+  {:fixture/id :caller-supplied-allocation
+   :artifact/id :negative-derivation-results
+   :relation :rejected-mutation}
+  {:fixture/id :allocation-rounding-001
+   :artifact/id :portable-allocation-rounding-vector
+   :relation :independently-examined-in-nme-07}]
+ :coverage
+ {:included [:source-identity :cross-runtime-replay :mutated-input-rejection
+              :artifact-reproduction :pro-rata-allocation-reproduction]
+  :deferred [:third-party-attestation :public-chain-observation
+             :independent-auditor-endorsement]}}

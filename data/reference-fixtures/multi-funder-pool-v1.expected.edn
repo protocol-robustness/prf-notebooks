@@ -1,0 +1,11 @@
+{:expectation/schema "prf.notebook-fixture-expectation.v1"
+ :fixture/id :multi-funder-shared-pool-001
+ :expectation/status :candidate
+ :expectation/note "Expected outputs are separated from the executable request so an independent reproduction can be performed without loading this record first. The pinned portable allocator remains authoritative for the computation."
+ :expected
+ {:contribution-total 70
+  :allocations [{:row/id :claim/alice :allocated 35}
+                {:row/id :claim/bob :allocated 21}
+                {:row/id :claim/carol :allocated 14}]
+  :allocated-total 70
+  :unallocated-residual 0}}

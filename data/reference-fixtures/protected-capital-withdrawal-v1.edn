@@ -1,0 +1,58 @@
+{:fixture/schema "prf.notebook-reference-fixture.v1"
+ :fixture/id :fx-04-protected-capital-and-withdrawal
+ :fixture/status :candidate
+ :fixture/semantics :presentation-reference-only
+ :fixture/note "This reference relates a pinned local partial-fill reserve and settlement exercise. It demonstrates protected-capital accounting and beneficiary claim settlement; it does not implement individually refundable depositor credits or qualify a public-chain deployment."
+ :source
+ {:repository "https://github.com/protocol-robustness/protocol-robustness-framework.git"
+  :revision "1b78c9a1d18be920539a40eb10130a3428a66376"
+  :artifacts
+  [{:artifact/id :source-bound-operation
+    :path "examples/partial-fill/evidence/v3-live-context/manifest.json"
+    :sha256 "48afd9aa8553076ba24b017344d07dc3cb7fa2756a5e591caf4f2881feb05798"
+    :category :application}
+   {:artifact/id :accounting-reconciliation
+    :path "examples/partial-fill/evidence/v3-live-context/reconciliation.json"
+    :sha256 "d588c78c27775575858a182ad6ecfe1397bf9fb713aec9477e3d6c59782cc79b"
+    :category :forensic}
+   {:artifact/id :beneficiary-transfer-observations
+    :path "examples/partial-fill/evidence/v3-live-context/transfers.json"
+    :sha256 "16a7bfa86045fdb08076b81cbe262eb089a92bf031776f59c090f99257622d55"
+    :category :forensic}
+   {:artifact/id :terminal-liability-observation
+    :path "examples/partial-fill/evidence/v3-live-context/terminal-observation.json"
+    :sha256 "c4938e602b69c564df35e534baabf22fbc7f1e8dda62e86148c84f3c8cb53b70"
+    :category :forensic}
+   {:artifact/id :reserve-implementation
+    :path "examples/partial-fill/evidence/v3-live-context/source/OnchainShortfallReserveV3.sol"
+    :sha256 "91bee42d54fc4d843cbb90cd3dd0e4b71c9d8dcaaa65a9eb541d07e42c2c8921"
+    :category :application}
+   {:artifact/id :controlled-settlement-tests
+    :path "examples/partial-fill/evidence/v3-live-context/source/PartialFillV3Controlled.t.sol"
+    :sha256 "a9501a1aac6e6ad27420c842594711a2d57b78b35a6138231e0d53ef9eee4c2a"
+    :category :conformance}
+   {:artifact/id :settlement-conformance-manifest
+    :path "pro-rata/evm-v2-conformance/manifest.edn"
+    :sha256 "2b962b5af2aff786a5405cab8d9a0d9f3c0187a9103486d6e86f9d561c857ecc"
+    :category :conformance}]}
+ :relationships
+ [{:fixture/id :pro-rata-programme-progression
+   :artifact/id :source-bound-operation
+   :relation :renders-the-retained-operation}
+  {:fixture/id :protected-capital-reservation-v1
+   :artifact/id :reservation-run-report
+   :relation :records-prior-reservation-and-stale-state-protection}
+  {:fixture/id :beneficiary-claims
+   :artifact/id :beneficiary-transfer-observations
+   :relation :claim-transfers-reconcile-to-activated-liabilities}
+  {:fixture/id :terminal-closure
+   :artifact/id :terminal-liability-observation
+   :relation :all-claims-consumed-and-liability-zero}
+  {:fixture/id :evm-v2-conformance
+   :artifact/id :settlement-conformance-manifest
+   :relation :separate-settlement-conformance-fixture}]
+ :coverage
+ {:included [:capital-reservation :atomic-activation :beneficiary-claims
+              :liability-reconciliation :local-evm-evidence]
+  :deferred [:depositor-credit-ownership :pre-activation-refunds
+             :proposal-lock-consent :public-chain-finality]}}

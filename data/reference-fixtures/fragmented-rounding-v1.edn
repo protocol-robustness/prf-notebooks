@@ -1,0 +1,57 @@
+{:fixture/schema "prf.notebook-fragmented-rounding.v1"
+ :fixture/id :fragmented-funding-rounding-001
+ :fixture/status :candidate
+ :fixture/semantics :illustrative-allocation-comparison
+ :fixture/note "Compares one pooled three-unit request with three one-unit requests using the same canonical beneficiaries and existing allocator policy. Contributions are declared inputs, not deposited or custody-verified funds."
+ :asset {:identity :fixture-token-units :base-unit-scale 1}
+ :rounding-policy :largest-remainder
+ :tie-break-policy :canonical-row-id
+ :redistribution-policy :unallocated
+ :pooled-request
+ {:schema-version "pro-rata-allocation-request.v1"
+  :mechanism/version 1
+  :allocation/id :notebooks/pooled-three-units
+  :available 3N
+  :rows [{:row/id :beneficiary/alice :obligation/id :obligation/alice
+          :requested 3N :weight 1N :cap nil}
+         {:row/id :beneficiary/bob :obligation/id :obligation/bob
+          :requested 3N :weight 1N :cap nil}
+         {:row/id :beneficiary/carol :obligation/id :obligation/carol
+          :requested 3N :weight 1N :cap nil}]
+  :rounding-policy :largest-remainder
+  :tie-break-policy :canonical-row-id
+  :redistribution-policy :unallocated}
+ :contributions [{:contribution/id :contribution/one :amount 1N}
+                 {:contribution/id :contribution/two :amount 1N}
+                 {:contribution/id :contribution/three :amount 1N}]
+ :fragmented-requests
+ [{:contribution/id :contribution/one
+   :request {:schema-version "pro-rata-allocation-request.v1"
+             :mechanism/version 1
+             :allocation/id :notebooks/fragment-one
+             :available 1N
+             :rows [{:row/id :beneficiary/alice :obligation/id :obligation/alice :requested 1N :weight 1N :cap nil}
+                    {:row/id :beneficiary/bob :obligation/id :obligation/bob :requested 1N :weight 1N :cap nil}
+                    {:row/id :beneficiary/carol :obligation/id :obligation/carol :requested 1N :weight 1N :cap nil}]
+             :rounding-policy :largest-remainder :tie-break-policy :canonical-row-id
+             :redistribution-policy :unallocated}}
+  {:contribution/id :contribution/two
+   :request {:schema-version "pro-rata-allocation-request.v1"
+             :mechanism/version 1
+             :allocation/id :notebooks/fragment-two
+             :available 1N
+             :rows [{:row/id :beneficiary/alice :obligation/id :obligation/alice :requested 1N :weight 1N :cap nil}
+                    {:row/id :beneficiary/bob :obligation/id :obligation/bob :requested 1N :weight 1N :cap nil}
+                    {:row/id :beneficiary/carol :obligation/id :obligation/carol :requested 1N :weight 1N :cap nil}]
+             :rounding-policy :largest-remainder :tie-break-policy :canonical-row-id
+             :redistribution-policy :unallocated}}
+  {:contribution/id :contribution/three
+   :request {:schema-version "pro-rata-allocation-request.v1"
+             :mechanism/version 1
+             :allocation/id :notebooks/fragment-three
+             :available 1N
+             :rows [{:row/id :beneficiary/alice :obligation/id :obligation/alice :requested 1N :weight 1N :cap nil}
+                    {:row/id :beneficiary/bob :obligation/id :obligation/bob :requested 1N :weight 1N :cap nil}
+                    {:row/id :beneficiary/carol :obligation/id :obligation/carol :requested 1N :weight 1N :cap nil}]
+             :rounding-policy :largest-remainder :tie-break-policy :canonical-row-id
+             :redistribution-policy :unallocated}}]}

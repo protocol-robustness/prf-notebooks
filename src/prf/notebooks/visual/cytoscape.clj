@@ -29,7 +29,7 @@
         (throw (ex-info "Relationship graph has an unsupported evidence status"
                         {:edge id :status status}))))
     {:nodes
-     (mapv (fn [{:keys [id label type identity definition status evidence]}]
+     (mapv (fn [{:keys [id label type identity definition status evidence evidence-href]}]
              (when (and status (not (contains? supported-statuses status)))
                (throw (ex-info "Relationship graph has an unsupported node status"
                                {:node id :status status})))
@@ -38,15 +38,17 @@
                      :identity (or identity (str id))
                      :definition (or definition "Definition not recorded")
                      :status (name (or status :unknown))
-                     :evidence (or evidence "Not recorded")}})
+                     :evidence (or evidence "Not recorded")
+                     :evidence-href evidence-href}})
            nodes)
      :edges
-     (mapv (fn [{:keys [id source target relation status evidence]}]
+     (mapv (fn [{:keys [id source target relation status evidence evidence-href]}]
              {:group "edges"
               :data {:id (str id) :source (str source) :target (str target)
                      :relation (str relation)
                      :status (name (or status :unknown))
-                     :evidence (or evidence "Not recorded")}})
+                     :evidence (or evidence "Not recorded")
+                     :evidence-href evidence-href}})
            edges)}))
 
 (defn- distinct-values [items key]
@@ -89,7 +91,17 @@
                                                  "element" "none")))))))
                ref-fn (fn [element]
                         (if element
-                          (let [cy (cytoscape
+                          (let [root (.closest element ".prf-visual")
+                                computed (js/window.getComputedStyle root)
+                                ink (.. computed (getPropertyValue "--prf-ink") trim)
+                                bg (.. computed (getPropertyValue "--prf-bg") trim)
+                                raised (.. computed (getPropertyValue "--prf-bg-raised") trim)
+                                line (.. computed (getPropertyValue "--prf-line") trim)
+                                ink (if (seq ink) ink "#1f2937")
+                                bg (if (seq bg) bg "#ffffff")
+                                raised (if (seq raised) raised "#f5f5f5")
+                                line (if (seq line) line "#94a3b8")
+                                cy (cytoscape
                                     (clj->js
                                      {:container element
                                       :elements (concat (:nodes data) (:edges data))
@@ -99,12 +111,12 @@
                                       :style [{:selector "node"
                                                :style {:label "data(label)"
                                                        :text-wrap "wrap" :text-max-width 120
-                                                       :font-size 11 :color "#e6edf7"
+                                                       :font-size 11 :color ink
                                                        :text-valign "center" :text-halign "center"
                                                        :width 142 :height 62
-                                                       :background-color "#355178"
+                                                       :background-color raised
                                                        :border-width 2
-                                                       :border-color "#738bb0"
+                                                       :border-color line
                                                        :shape "round-rectangle"}}
                                               {:selector "node[status = 'verified'], node[status = 'passed']"
                                                :style {:border-color "#39b982"}}
@@ -114,12 +126,12 @@
                                                :style {:border-style "dashed"}}
                                               {:selector "edge"
                                                :style {:label "data(relation)"
-                                                       :font-size 9 :color "#aab8cc"
+                                                       :font-size 9 :color ink
                                                        :curve-style "bezier"
                                                        :target-arrow-shape "triangle"
-                                                       :target-arrow-color "#788ba6"
-                                                       :line-color "#536982"
-                                                       :text-background-color "#101a29"
+                                                       :target-arrow-color line
+                                                       :line-color line
+                                                       :text-background-color bg
                                                        :text-background-opacity 1
                                                        :text-background-padding 2}}
                                               {:selector ".faded"
@@ -211,7 +223,10 @@
                          :when (get @!selected field)]
                      ^{:key (name field)}
                      [:div [:dt.prf-card-title (name field)]
-                      [:dd (str (get @!selected field))]])]])])))))])})
+                      [:dd (if (and (= :evidence field) (:evidence-href @!selected))
+                             [:a {:href (:evidence-href @!selected)}
+                              (str (get @!selected field))]
+                             (str (get @!selected field))) ]])]])])))))])})
 
 (defn relationship-graph [graph]
   (let [{:keys [nodes edges]} (graph-elements graph)

@@ -1,0 +1,50 @@
+{:fixture/schema "prf.notebook-row-identity-splitting.v1"
+ :fixture/id :row-identity-splitting-rounding-001
+ :fixture/status :candidate
+ :fixture/semantics :illustrative-allocation-comparison
+ :fixture/note "Compares one equal-weight beneficiary row with two rows mapped to the same beneficiary, preserving total available units and aggregate beneficiary weights. It demonstrates that row granularity can alter an indivisible-unit tie-break; it does not establish authorization to change obligations or beneficiary identity."
+ :asset {:identity :fixture-token-units
+         :base-unit-scale 1}
+ :shared-policy {:available 1N
+                 :rounding-policy :largest-remainder
+                 :tie-break-policy :canonical-row-id
+                 :redistribution-policy :unallocated
+                 :total-weight 4N}
+ :baseline
+ {:request
+  {:schema-version "pro-rata-allocation-request.v1"
+   :mechanism/version 1
+   :allocation/id :notebooks/identity-baseline
+   :available 1N
+   :rows [{:row/id :claim/alice
+           :obligation/id :obligation/alice
+           :requested 1N :weight 2N :cap nil}
+          {:row/id :claim/bob
+           :obligation/id :obligation/bob
+           :requested 1N :weight 2N :cap nil}]
+   :rounding-policy :largest-remainder
+   :tie-break-policy :canonical-row-id
+   :redistribution-policy :unallocated}
+  :beneficiary-map [{:row/id :claim/alice :beneficiary "Alice"}
+                    {:row/id :claim/bob :beneficiary "Bob"}]}
+ :split-variation
+ {:request
+  {:schema-version "pro-rata-allocation-request.v1"
+   :mechanism/version 1
+   :allocation/id :notebooks/identity-split
+   :available 1N
+   :rows [{:row/id :claim/alice
+           :obligation/id :obligation/alice
+           :requested 1N :weight 2N :cap nil}
+          {:row/id :claim/bob-1
+           :obligation/id :obligation/bob-1
+           :requested 1N :weight 1N :cap nil}
+          {:row/id :claim/bob-2
+           :obligation/id :obligation/bob-2
+           :requested 1N :weight 1N :cap nil}]
+   :rounding-policy :largest-remainder
+   :tie-break-policy :canonical-row-id
+   :redistribution-policy :unallocated}
+  :beneficiary-map [{:row/id :claim/alice :beneficiary "Alice"}
+                    {:row/id :claim/bob-1 :beneficiary "Bob"}
+                    {:row/id :claim/bob-2 :beneficiary "Bob"}]}}

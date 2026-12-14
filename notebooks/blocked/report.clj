@@ -37,7 +37,7 @@
 ^{:nextjournal.clerk/toc true
   :nextjournal.clerk/dark-mode true
   :nextjournal.clerk/visibility {:code :fold}}
-(ns notebooks.report
+(ns notebooks.blocked.report
   (:require [nextjournal.clerk :as clerk]
             [clojure.java.io :as io]
             [clojure.java.shell :as sh]

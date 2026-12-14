@@ -1,0 +1,41 @@
+{:fixture/schema "prf.notebook-multi-funder-pool.v1"
+ :fixture/id :multi-funder-additional-liquidity-001
+ :fixture/status :candidate
+ :fixture/semantics :illustrative-application-composition
+ :fixture/note "Controlled variation of the shared-pool baseline: an additional explicitly declared contribution increases available integer units from 70 to 90 while preserving the beneficiary request, weights, rounding policy and tie-break. The portable allocator remains authoritative; this does not establish custody or settlement."
+ :related-to :multi-funder-shared-pool-001
+ :changes [:additional-authorized-contribution :available]
+ :asset {:identity :fixture-token-units
+         :base-unit-scale 1}
+ :pooling-policy {:id :pool-all-authorized-contributions
+                  :authorization :explicit-in-this-example}
+ :funders [{:funder/id :funder/cedar :contribution 40}
+           {:funder/id :funder/maple :contribution 30}
+           {:funder/id :funder/pine :contribution 20}]
+ :available 90
+ :allocator-request
+ {:schema-version "pro-rata-allocation-request.v1"
+  :mechanism/version 1
+  :allocation/id :notebooks/multi-funder-additional-liquidity-v1
+  :available 90N
+  :rows [{:row/id :claim/alice
+          :obligation/id :obligation/alice
+          :requested 50N
+          :weight 50N
+          :cap nil}
+         {:row/id :claim/bob
+          :obligation/id :obligation/bob
+          :requested 30N
+          :weight 30N
+          :cap nil}
+         {:row/id :claim/carol
+          :obligation/id :obligation/carol
+          :requested 20N
+          :weight 20N
+          :cap nil}]
+  :rounding-policy :largest-remainder
+  :tie-break-policy :canonical-row-id
+  :redistribution-policy :unallocated}
+ :beneficiary-map [{:row/id :claim/alice :beneficiary "Alice"}
+                   {:row/id :claim/bob :beneficiary "Bob"}
+                   {:row/id :claim/carol :beneficiary "Carol"}]}

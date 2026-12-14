@@ -2,7 +2,7 @@
 
 | Artifact | Owner | Notes |
 |---|---|---|
-| Clerk notebook sources, notebook server entry point, registry and authoring guidance | `prf-notebooks` | This repository owns their source and history. |
+| Clerk notebook sources, notebook server entry point, registry, authoring guidance, and notebook-local illustrative models | `prf-notebooks` | This repository owns their source and history. Locally authored model code is not a PRF or external-application implementation. |
 | PRF notebook presentation/data-view helpers under `resolver-sim.notebook-support.*` | PRF integration workspace | PRF-hosted notebooks load these through the pinned host checkout; they are not vendored here. |
 | PRF simulator, allocation, yield and assurance implementations | PRF integration workspace and their extracted package owners | Notebooks call these namespaces; no semantic implementation is copied here. |
 | Scenario definitions and scenario fixtures | PRF integration workspace pending scenario-level separation | Not moved with notebooks. |

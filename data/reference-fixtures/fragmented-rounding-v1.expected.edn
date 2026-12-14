@@ -1,0 +1,15 @@
+{:expectation/schema "prf.notebook-fixture-expectation.v1"
+ :fixture/id :fragmented-funding-rounding-001
+ :expectation/status :candidate
+ :expectation/note "Expected comparison for an independently run portable allocator. This fixture is illustrative; the pinned allocation package owns the arithmetic and tie-breaking semantics."
+ :expected
+ {:contribution-total 3N
+  :pooled-allocations [{:row/id :beneficiary/bob :allocated 1N}
+                       {:row/id :beneficiary/alice :allocated 1N}
+                       {:row/id :beneficiary/carol :allocated 1N}]
+  :fragmented-beneficiary-totals [{:row/id :beneficiary/bob :allocated 3N}
+                                  {:row/id :beneficiary/alice :allocated 0N}
+                                  {:row/id :beneficiary/carol :allocated 0N}]
+  :allocated-total 3N
+  :residual 0N
+  :unique-allocation-identities 4}}

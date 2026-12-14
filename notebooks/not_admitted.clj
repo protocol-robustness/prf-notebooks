@@ -11,7 +11,7 @@
 
 ^{:nextjournal.clerk/toc true
   :nextjournal.clerk/dark-mode true
-  :nextjournal.clerk/visibility {:code :hidden :result :show}}
+  :nextjournal.clerk/visibility {:code :hide :result :show}}
 (ns notebooks.not-admitted
   (:require [clojure.string :as str]
             [nextjournal.clerk :as clerk]

@@ -366,8 +366,8 @@
 (def forensic-source-files
   ["notebooks/yield_shortfall_partial_withdrawal_fills.clj"
    "notebooks/util/yield_demo.clj"
-   "src/resolver_sim/yield/partial_fill.clj"
-   "src/resolver_sim/yield/position.clj"
+   "yield_runtime_src/resolver_sim/yield/partial_fill.clj"
+   "yield_runtime_src/resolver_sim/yield/position.clj"
    "deps.edn"])
 
 (def forensic-record
@@ -397,7 +397,7 @@
                                      [:total-principal :available-liquidity :fulfilled-total
                                       :deferred-total :shortfall?])
      :reproduction {:render "bb demo:public-lab --nb notebooks/yield_shortfall_partial_withdrawal_fills.clj --out site/out/lab"
-                    :interactive "clojure -M:with-sew -m notebooks.serve"
+                    :interactive "clojure -M:prf-host:serve"
                     :url "http://localhost:7777/notebooks/yield_shortfall_partial_withdrawal_fills"}}))
 
 (clerk/html

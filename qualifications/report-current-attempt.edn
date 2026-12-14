@@ -1,0 +1,18 @@
+{:qualification-attempt/schema "prf.notebook-qualification-attempt.v1"
+ :notebook/id :report
+ :notebook/path "notebooks/blocked/report.clj"
+ :attempt/status :failed
+ :attempt/command ["bin/prf-notebooks" "run" "report" "--with-prf-host"]
+ :attempt/profile [:cli :with-concepts]
+ :source/revision "14b1103173a67299fbcf09fe2209e408d0167351"
+ :source/notebook-sha256 "4f9dc26a230d4b19ff4c86ca1a6e8aa89826c5940402ba72ec90744ae16e1c2c"
+ :prf-host/revision "1b78c9a1d18be920539a40eb10130a3428a66376"
+ :failure/stage :namespace-resolution
+ :failure/missing-namespace "resolver-sim.protocols.sew.invariant-scenarios"
+ :failure/exception "Could not locate resolver_sim/protocols/sew/invariant_scenarios on the pinned host classpath."
+ :previous-record
+ {:path "qualifications/report.edn"
+  :evaluation/status :passed
+  :source/revision "db6291c35bbffcd6a10fd23b98537fb074dbcad8"
+  :prf-host/revision "0c0134c4b34f121c8b2201657270198425f89f28"
+  :note "Historical pass from an older source and host revision; it does not override this failed current-profile attempt."}}

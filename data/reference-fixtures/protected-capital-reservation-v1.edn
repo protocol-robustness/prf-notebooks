@@ -1,0 +1,59 @@
+{:fixture/schema "prf.notebook-reference-fixture.v1"
+ :fixture/id :protected-capital-reservation-v1
+ :family/id :fx-04-protected-capital-and-withdrawal
+ :fixture/status :candidate
+ :fixture/semantics :locally-executed-candidate
+ :source
+ {:repository "https://github.com/protocol-robustness/protocol-robustness-framework.git"
+  :revision "1b78c9a1d18be920539a40eb10130a3428a66376"
+  :demo-path "scripts/demos/protected_capital_reservation.py"
+  :demo-sha256 "8afc3ba04f55f140a4e5de29693961d54e044d7cb69051199ecfe295171e58db"
+  :evm-repository "https://github.com/protocol-robustness/prf-evm"
+  :evm-revision "6cf687d76aa3df87a7f8d092a09686cc3591c311"
+  :evm-worktree-status :clean}
+ :execution
+ {:chain-id 31337
+  :network :local-anvil
+  :report-path "data/reference-fixtures/protected-capital-reservation-local-run-v1.json"
+  :report-sha256 "d02e25699c85617cb2ac37108d320f00c4b274230716b820ed45dd1a9247e2b3"
+  :proof-admission-exercised? false
+  :temporary-chain-history-retained? false
+  :runner-status :candidate-adaptation-passed
+  :upstream-runner-status :blocked
+  :adaptation
+  {:runner-sha256 "be20a82f4280fc2fa2d2c15cd806b9dc37c762431ed898ecc4a23232e4014bcc"
+   :patch-path "data/reference-fixtures/protected-capital-reservation-runner-adaptation-v1.patch"
+   :patch-sha256 "29035be89ffbdabbaed5f1d297ab1918a0f07a7d706a6bd264e5c9c2969e28fb"
+   :change "After reserve deployment, bind the ratification authority to the local test sender."
+   :reason "The pinned reserve requires its one-time ratification-authority binding before ratifyAndFund; the pinned demo runner omits it."}}
+ :observed-sequence
+ [{:action "Baseline: deposit 100; protect 10"
+   :gross 100 :protected 10 :reserved 0 :available 90 :revision 0}
+  {:action "Attempt to reserve protected capital"
+   :result :rejected :error "InsufficientAvailability()"}
+  {:action "Reserve 20"
+   :gross 100 :protected 10 :reserved 20 :available 70 :revision 1}
+  {:action "Stale operation while reserved"
+   :result :rejected :error "CommitmentMismatch(bytes32,bytes32)"}
+  {:action "Release 20; custody stays in reserve"
+   :gross 100 :protected 10 :reserved 0 :available 90 :revision 2}
+  {:action "Reuse released reservation ID"
+   :result :rejected :error "InvalidReservation()"}
+  {:action "Release reservation twice"
+   :result :rejected :error "InvalidReservation()"}
+  {:action "Stale operation after balances restore"
+   :result :rejected :error "CommitmentMismatch(bytes32,bytes32)"}]
+ :invariants
+ {:gross-custody-equals-100-throughout? true
+  :protected-floor-equals-10-throughout? true
+  :rejected-transactions-preserve-observed-state? true
+  :same-balances-after-release-have-new-revision-and-commitment? true
+  :allocator-balance-and-allowance-zero-at-observations? true}
+ :limitations
+ [:candidate-runner-adaptation-not-upstream
+  :synthetic-operation-and-allocation-identities
+  :no-proof-admission-or-successful-funding
+  :no-beneficiary-activation-or-claims
+  :local-chain-only
+  :temporary-chain-history-not-retained
+  :not-depositor-owned-refundable-credit-semantics]}

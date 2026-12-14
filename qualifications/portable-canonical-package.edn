@@ -1,4 +1,6 @@
-{:evaluation/output
+{:source/registry-sha256
+ "ea44cdd263feea91deb65fc8998b3130f8c73eaf73a53ea062c69a9454ad73cd",
+ :evaluation/output
  {:html-files ["index.html"],
   :edn-output-files ["index.edn"],
   :expected-markers ["Portable canonical package example"],
@@ -6,11 +8,13 @@
   :canonical/example-root
   "0937f59db7f2eb1089af353ac0b66fda237aaecbfc60eb6cd39caed8d296629b",
   :sha256
-  {"index.html"
-   "ce3b2ea04d45ab3330c1e7766002689e4762da20b81b0305857b8e7737b701cb",
-   "index.edn"
-   "57d682be6464b42fbd091b6ba9831bf03550171a34d5033c43bb60617225e7cc"}},
+  {"index.edn"
+   "38c5e3e61cae0fe02d1f41dc78b0b549c79a33000563d925ce5db67bda804b3c",
+   "index.html"
+   "a776a3939634ac53a3874ea05a2782e5b2e783b83ad19823d92b52fa4b615e93"}},
  :resource/root "repo:",
+ :source/runner-sha256
+ "36f20624b5070029b07c50adcf9c43210762adbeefc42875381587b55d6a993c",
  :fixture/identities nil,
  :dependency/classpath
  ["repo:"
@@ -21,7 +25,7 @@
   "maven:org/clojure/clojure/1.12.0/clojure-1.12.0.jar"
   "maven:org/clojure/data.json/2.4.0/data.json-2.4.0.jar"
   "managed:canonical/5e2b520feca812b049ba397b7b3681963c66a48c/clj/src"
-  "managed:allocation/48e0b362748cd39d09994a8aa1496c668199aa74/clj/src"
+  "managed:allocation/cf38de1ea4ef03654ee3de8bead56c32ef078b10/clj/src"
   "maven:babashka/fs/0.5.27/fs-0.5.27.jar"
   "maven:babashka/process/0.4.16/process-0.4.16.jar"
   "maven:borkdude/edamame/1.4.28/edamame-1.4.28.jar"
@@ -45,6 +49,7 @@
   "maven:org/clojure/test.check/1.1.1/test.check-1.1.1.jar"
   "maven:org/clojure/core.specs.alpha/0.4.74/core.specs.alpha-0.4.74.jar"
   "maven:org/clojure/spec.alpha/0.5.238/spec.alpha-0.5.238.jar"
+  "maven:org/bouncycastle/bcprov-jdk18on/1.86/bcprov-jdk18on-1.86.jar"
   "maven:org/clojure/tools.reader/1.5.2/tools.reader-1.5.2.jar"
   "maven:io/methvin/directory-watcher/0.17.3/directory-watcher-0.17.3.jar"
   "maven:com/taoensso/encore/3.112.0/encore-3.112.0.jar"
@@ -62,14 +67,18 @@
   "maven:org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar"
   "maven:com/taoensso/truss/1.11.0/truss-1.11.0.jar"
   "maven:org/nibor/autolink/autolink/0.11.0/autolink-0.11.0.jar"],
- :source/revision "db6291c35bbffcd6a10fd23b98537fb074dbcad8",
+ :source/revision "14b1103173a67299fbcf09fe2209e408d0167351",
  :resource/root-source-revision nil,
  :namespace-check {:prf.canonical :unique-on-classpath},
  :notebook/class :package-dependent,
  :prf-host/revision nil,
  :notebook/id :portable-canonical-package,
+ :source/notebook-sha256
+ "e6a4d877dbbe0e5f6f47c464fa57ad867ca505095c171ed5ee6eee2af858eb6c",
  :notebook/path "notebooks/portable_canonical_package.clj",
  :dependency/source-pins
  {:canonical "5e2b520feca812b049ba397b7b3681963c66a48c",
-  :allocation "48e0b362748cd39d09994a8aa1496c668199aa74"},
+  :allocation "cf38de1ea4ef03654ee3de8bead56c32ef078b10"},
+ :source/runtime-lock-sha256
+ "6327ebd8c965c7ee5239b6af51b12cbf617b8e14a8721429a51106089d2c4f40",
  :evaluation/status :passed}

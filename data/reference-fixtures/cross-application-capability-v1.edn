@@ -1,0 +1,51 @@
+{:fixture/schema "prf.notebook-cross-application-capability.v1"
+ :fixture/id :cross-application-pro-rata-capability-001
+ :family/id :fx-08-cross-application-capability
+ :fixture/status :candidate
+ :purpose "Relate financial, research and Sew applications to their shared portable pro-rata capability without claiming the host runtime loads Sew."
+ :shared-capability
+ {:api "resolver-sim.extensions.api.pro-rata.v1"
+  :host-repository "https://github.com/protocol-robustness/protocol-robustness-framework.git"
+  :host-revision "1b78c9a1d18be920539a40eb10130a3428a66376"
+  :allocation-source
+  {:path "framework/src/resolver_sim/pro_rata/allocation.clj"
+   :use "Canonical request normalization, deterministic allocation and result validation."}
+  :versioned-api-source
+  {:path "framework/src/resolver_sim/extensions/api/pro_rata/v1.clj"
+   :sha256 "ad1e62401f9ea5e08db4fa824b7d6e94273927ceb65f76a7c2c8e761d383961b"}}
+ :applications
+ [{:application/id :financial-shortfall
+   :source-path "framework/src/resolver_sim/demos/liquidity_shortfall/scenario.clj"
+   :source-sha256 "080aba7d55f7769c6c459ba20f6d18b84b6fff070a5bb8e71c8b8ac0d2266642"
+   :relationship :calls-shared-allocation-engine}
+  {:application/id :research-shortfall-pilot
+   :source-path "framework/src/resolver_sim/research/shortfall_pilot.clj"
+   :source-sha256 "fa30a3ff8720e4bd75b9229e832e8c3da1f9b9d3b9d54145c6a68a1c8760a3f4"
+   :relationship :recomputes-policy-comparison-through-shared-allocation-engine}
+  {:application/id :sew-slash-economics
+   :repository "https://github.com/Sew-Protocol/prf-sew-model-extensions.git"
+   :revision "ec84dc9831329a77bdf3a23d720c167fb83314f6"
+   :package-path "extensions/sew-pro-rata-economics"
+   :declared-prf-core-revision "4c4b9ac4b3bbbac3e44a47cb4df7d5197bee7dc3"
+   :adapter-path "extensions/sew-pro-rata-economics/src/resolver_sim/protocols/sew/pro_rata/economics.clj"
+   :adapter-sha256 "647e787bda8c712830efdd388e9132d15654191c66b380fc62a99758c2c0b06c"
+   :test-path "extensions/sew-pro-rata-economics/test/resolver_sim/protocols/sew/pro_rata/economics_adapter_test.clj"
+   :test-sha256 "78106d743324502eaea3c24d57f17d6bde13fe529a43f140850c39c24c8d3397"
+   :relationship :adapter-delegates-to-versioned-pro-rata-api
+   :separate-package-test {:status :passed-locally
+                           :tests 6
+                           :assertions 35
+                           :scope :source-pinned-adapter-package
+                           :command "clojure -Srepro -M:test -e (require 'resolver-sim.protocols.sew.pro-rata.economics-adapter-test)(let [r (clojure.test/run-tests 'resolver-sim.protocols.sew.pro-rata.economics-adapter-test)] (System/exit (if (zero? (+ (:fail r) (:error r))) 0 1)))"
+                           :working-directory "extensions/sew-pro-rata-economics"
+                           :observed "Ran 6 tests containing 35 assertions. 0 failures, 0 errors."}
+   :standard-host-runtime-status :not-compatible-with-sew-declared-prf-core
+   :external-profile-status :passed-locally-with-declared-prf-core
+   :external-profile-prf-core-revision "4c4b9ac4b3bbbac3e44a47cb4df7d5197bee7dc3"
+   :limitation "Sew examples use a separately pinned local runtime based on Sew's declared PRF core. This does not establish that the shared notebook host loads Sew or qualifies public hosting."}]
+ :boundaries
+ {:shared-arithmetic? true
+  :shared-beneficiary-or-authority-policy? false
+  :shared-custody-or-settlement? false
+  :sew-hosted-runtime-qualified? false
+  :source-records-are-independent-runtime-evidence? false}}

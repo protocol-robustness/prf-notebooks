@@ -1,0 +1,24 @@
+{:expectation/schema "prf.notebook-fixture-expectation.v1"
+ :fixture/id :non-monotonic-liquidity-001
+ :expectation/status :candidate
+ :expectation/note "Expected allocations and totals are separately pinned after execution through the portable allocator; the fixture does not equate the PRF host contract's projection root with the extracted package's root domain, and records no funding or settlement."
+ :expected
+ {:cases [{:case/id :baseline-four
+           :available 4N
+           :allocations [{:row/id :claim/alice :allocated 2N}
+                         {:row/id :claim/bob :allocated 1N}
+                         {:row/id :claim/carol :allocated 1N}]
+           :allocated-total 4N
+           :unallocated-residual 0N}
+          {:case/id :increased-liquidity-five
+           :available 5N
+           :allocations [{:row/id :claim/alice :allocated 3N}
+                         {:row/id :claim/bob :allocated 2N}
+                         {:row/id :claim/carol :allocated 0N}]
+           :allocated-total 5N
+           :unallocated-residual 0N}]
+  :property {:same-rows-and-policy? true
+             :total-available-increases? true
+             :alice-does-not-decrease? true
+             :bob-does-not-decrease? true
+             :carol-decreases? true}}}

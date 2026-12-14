@@ -1,0 +1,40 @@
+{:fixture/schema "prf.notebook-non-monotonic-liquidity.v1"
+ :fixture/id :non-monotonic-liquidity-001
+ :family/id :fx-02-multi-actor-pro-rata
+ :fixture/status :candidate
+ :fixture/semantics :illustrative-allocation-policy-example
+ :fixture/note "Controlled largest-remainder example where increasing the declared allocation pool from four to five units decreases Carol's allocation from one unit to zero. The allocator is authoritative for both results; this does not claim that additional liquidity was funded or settled."
+ :asset {:identity :fixture-token-units
+         :base-unit-scale 1}
+ :beneficiary-map [{:row/id :claim/alice :beneficiary "Alice"}
+                   {:row/id :claim/bob :beneficiary "Bob"}
+                   {:row/id :claim/carol :beneficiary "Carol"}]
+ :baseline
+ {:funders [{:funder/id :funder/cedar :contribution 2N}
+            {:funder/id :funder/maple :contribution 2N}]
+  :allocator-request
+  {:schema-version "pro-rata-allocation-request.v1"
+   :mechanism/version 1
+   :allocation/id :notebooks/non-monotonic-liquidity-four
+   :available 4N
+   :rows [{:row/id :claim/alice :obligation/id :obligation/alice :requested 10N :weight 5N :cap nil}
+          {:row/id :claim/bob :obligation/id :obligation/bob :requested 10N :weight 3N :cap nil}
+          {:row/id :claim/carol :obligation/id :obligation/carol :requested 10N :weight 1N :cap nil}]
+   :rounding-policy :largest-remainder
+   :tie-break-policy :canonical-row-id
+   :redistribution-policy :unallocated}}
+ :increased-liquidity
+ {:funders [{:funder/id :funder/cedar :contribution 2N}
+            {:funder/id :funder/maple :contribution 2N}
+            {:funder/id :funder/pine :contribution 1N}]
+  :allocator-request
+  {:schema-version "pro-rata-allocation-request.v1"
+   :mechanism/version 1
+   :allocation/id :notebooks/non-monotonic-liquidity-five
+   :available 5N
+   :rows [{:row/id :claim/alice :obligation/id :obligation/alice :requested 10N :weight 5N :cap nil}
+          {:row/id :claim/bob :obligation/id :obligation/bob :requested 10N :weight 3N :cap nil}
+          {:row/id :claim/carol :obligation/id :obligation/carol :requested 10N :weight 1N :cap nil}]
+   :rounding-policy :largest-remainder
+   :tie-break-policy :canonical-row-id
+   :redistribution-policy :unallocated}}}
