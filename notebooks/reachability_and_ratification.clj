@@ -60,6 +60,16 @@
                       (signatures/verify-envelope*
                        profile envelope (signing/parse-public-key-content pem)))})
 
+(defn- decision-call
+  "Call the pinned host API, injecting signature operations when supported."
+  [function-var args]
+  (let [supports-injected-signatures?
+        (some #(= (inc (count args)) (count %)) (:arglists (meta function-var)))
+        args (if supports-injected-signatures?
+               (into [signature-operations] args)
+               args)]
+    (apply @function-var args)))
+
 ^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
 (def reviewer-key
   (test-key "9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60"
@@ -81,15 +91,15 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
 (def review-policy
-  (decisions/policy
-   signature-operations
-   {:domain :demo/research
-    :purpose :demo/content-adoption
-    :scope review-scope
-    :subject-schema "demo-research-basis.v1"
-    :validation-root validation-root
-    :reviewer {:id "test-reviewer" :public-key (:public-pem reviewer-key)}
-    :ratifier {:id "test-ratifier" :public-key (:public-pem ratifier-key)}}))
+  (decision-call
+   #'decisions/policy
+   [{:domain :demo/research
+     :purpose :demo/content-adoption
+     :scope review-scope
+     :subject-schema "demo-research-basis.v1"
+     :validation-root validation-root
+     :reviewer {:id "test-reviewer" :public-key (:public-pem reviewer-key)}
+     :ratifier {:id "test-ratifier" :public-key (:public-pem ratifier-key)}}]))
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
 (def evidence-root
@@ -135,7 +145,8 @@
 ;; each decision, and ratification names the exact acceptance record.
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
-(def initial-state (decisions/initial-state signature-operations review-policy))
+(def initial-state
+  (decision-call #'decisions/initial-state [review-policy]))
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
 (def unsigned-accept
@@ -143,14 +154,16 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
 (def accept-event
-  (decisions/sign-decision signature-operations unsigned-accept (:private reviewer-key)))
+  (decision-call #'decisions/sign-decision
+                 [unsigned-accept (:private reviewer-key)]))
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
 (def accepted-history [accept-event])
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
 (def accepted-state
-  (decisions/reconstruct signature-operations review-policy research-verifier subjects accepted-history))
+  (decision-call #'decisions/reconstruct
+                 [review-policy research-verifier subjects accepted-history]))
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
 (def unsigned-ratification
@@ -158,14 +171,16 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
 (def ratification-event
-  (decisions/sign-decision signature-operations unsigned-ratification (:private ratifier-key)))
+  (decision-call #'decisions/sign-decision
+                 [unsigned-ratification (:private ratifier-key)]))
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
 (def complete-history (conj accepted-history ratification-event))
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
 (def reconstructed-state
-  (decisions/reconstruct signature-operations review-policy research-verifier subjects complete-history))
+  (decision-call #'decisions/reconstruct
+                 [review-policy research-verifier subjects complete-history]))
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
 (def ratification-root (:artifact/root ratification-event))
@@ -239,15 +254,15 @@
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
 (def premature-ratification
-  (decisions/sign-decision
-   signature-operations
-   (decisions/decision review-policy initial-state research-verifier research-basis :ratify)
-   (:private ratifier-key)))
+  (decision-call #'decisions/sign-decision
+                 [(decisions/decision review-policy initial-state research-verifier research-basis :ratify)
+                  (:private ratifier-key)]))
 
 ^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (def fail-closed-example
   (try
-    (decisions/reconstruct signature-operations review-policy research-verifier subjects [premature-ratification])
+    (decision-call #'decisions/reconstruct
+                   [review-policy research-verifier subjects [premature-ratification]])
     {:rejected? false}
     (catch clojure.lang.ExceptionInfo error
       {:rejected? true :reason (-> error ex-data :reason)})))

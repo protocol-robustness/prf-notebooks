@@ -5,7 +5,7 @@
  [{:family/id :fx-01-transacting-and-economic-effects
    :status :candidate
    :path "data/reference-fixtures/transaction-effects-v1.edn"
-   :sha256 "9c124d35078c9e086bcc9bced6208d96b75b67cb8b4d5b6836d87140552baf36"}
+   :sha256 "551769ae203b8d2b267e44666eea0fc155b28660548d45b0c46c3f1f23401c28"}
   {:family/id :fx-02-multi-actor-pro-rata
    :status :partial
    :path "data/reference-fixtures/pro-rata-v1.edn"
@@ -13,7 +13,7 @@
   {:family/id :fx-03-manifest-defined-applications
    :status :candidate
    :path "data/reference-fixtures/manifest-application-v1.edn"
-   :sha256 "6453382948a70dbd0f51073e5d419094682393b1195ee5babcd29ada8488a8dc"}
+   :sha256 "f28d959a0514e13885756ad45451560371dfa5816d3a40ce7d8dc236d9918732"}
   {:family/id :fx-04-protected-capital-and-withdrawal
    :status :candidate
    :path "data/reference-fixtures/protected-capital-withdrawal-v1.edn"
@@ -25,11 +25,11 @@
   {:family/id :fx-06-research-economics-and-accountability
    :status :partial
    :path "data/reference-fixtures/research-accountability-v1.edn"
-   :sha256 "a056a40d6abe3ddd182ce21f6458236bbd74f94ade14e35c98c76efc24cc0020"}
+   :sha256 "079efdd2e891b53603ca54846da5662ed957e614eae202f88b10586991dc3613"}
   {:family/id :fx-07-incident-based-forensic-examination
    :status :candidate
    :path "data/reference-fixtures/incident-forensic-v1.edn"
-   :sha256 "537ad7de71ab1a6b5e062322a12bdd97985f8587bae21b82deb4627e696941be"}
+   :sha256 "0321c39a9fc275830067ec932e0ae393ec568715b63a20af7486422b696375be"}
   {:family/id :fx-08-cross-application-capability
    :status :candidate
    :path "data/reference-fixtures/cross-application-capability-v1.edn"

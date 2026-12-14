@@ -12,7 +12,7 @@
     :category :executable-presentation}
    {:artifact/id :manifest-to-outcome-render
     :path "qualifications/manifest-to-outcome.edn"
-    :sha256 "bc266bd8e0af9d52432f36ac93fec13f5eca7551e2d1a4713e09ecf84766b3d5"
+    :sha256 "3134e3ac9a6b0a59ce558a0a59e20791921a86a9790cdec1d9a34f1c75d10740"
     :category :local-render-evidence}]
   :relationships
   [{:fixture/id :fx-03-manifest-defined-pro-rata-application

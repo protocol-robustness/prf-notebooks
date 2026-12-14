@@ -1,5 +1,5 @@
 {:source/registry-sha256
- "c3992dd63bd5a75032b1f8c1643ab08dbd3f3bf878649e2157b0cf6d2c76f6d2",
+ "5a78451c879cd7fe7462519650623183e3640af97fda39446edf78eae096af7a",
  :evaluation/output
  {:html-files ["index.html"],
   :edn-output-files ["index.edn"],
@@ -8,7 +8,7 @@
   :canonical/example-root nil,
   :sha256
   {"index.edn"
-   "ba47dca7cbb9a221db720f1b2e294937429955935199da860a778581fc309f85",
+   "0635afe093726da71c475914d23c02567df3e92a0e4e997e3a7a31122f7dfa72",
    "index.html"
    "267bdde29bdaf1b4ef6045244ca17095d77ed424b213ca346844ed0d563f21bb"}},
  :resource/root
@@ -45,10 +45,11 @@
   "maven:org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar"
   "maven:org/slf4j/slf4j-simple/1.7.36/slf4j-simple-1.7.36.jar"
   "managed:prf-host-runtime/v3/4c4b9ac4b3bbbac3e44a47cb4df7d5197bee7dc3/packages/accounting-reductions/clj/src"
-  "gitlibs:prf/canonical/5e2b520feca812b049ba397b7b3681963c66a48c/clj/src"
+  "/tmp/prf-gitlibs/libs/prf/canonical/5e2b520feca812b049ba397b7b3681963c66a48c/clj/src"
   "repo:"
   "repo:src"
-  "gitlibs:prf/pro-rata-allocation/cf38de1ea4ef03654ee3de8bead56c32ef078b10/clj/src"
+  "repo:resources"
+  "/tmp/prf-gitlibs/libs/prf/pro-rata-allocation/cf38de1ea4ef03654ee3de8bead56c32ef078b10/clj/src"
   "managed:prf-host-runtime/v3/4c4b9ac4b3bbbac3e44a47cb4df7d5197bee7dc3/src"
   "managed:prf-host-runtime/v3/4c4b9ac4b3bbbac3e44a47cb4df7d5197bee7dc3/yield_runtime_src"
   "managed:prf-host-runtime/v3/4c4b9ac4b3bbbac3e44a47cb4df7d5197bee7dc3/pro-rata/contract-source"
@@ -156,7 +157,7 @@
   "maven:org/nibor/autolink/autolink/0.11.0/autolink-0.11.0.jar"
   "maven:org/clojure/core.cache/1.1.234/core.cache-1.1.234.jar"
   "maven:org/clojure/data.priority-map/1.2.0/data.priority-map-1.2.0.jar"],
- :source/revision "14b1103173a67299fbcf09fe2209e408d0167351",
+ :source/revision "f39edb1403544aa99c920890025e9b6bf2d89468",
  :resource/root-source-revision
  "4c4b9ac4b3bbbac3e44a47cb4df7d5197bee7dc3",
  :namespace-check nil,
@@ -170,5 +171,5 @@
  {:prf-host "4c4b9ac4b3bbbac3e44a47cb4df7d5197bee7dc3",
   :sew-model-extensions "ec84dc9831329a77bdf3a23d720c167fb83314f6"},
  :source/runtime-lock-sha256
- "4950a2068df98843c7b74c25d086409f00f1c44f5d7d05922a666dc8eea70da6",
+ "5bd2c9f4cf874047f39b0485f08c55edfaa26185f2c3b4b784c7eac8d0794afd",
  :evaluation/status :passed}

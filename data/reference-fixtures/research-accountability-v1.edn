@@ -9,7 +9,7 @@
   :artifacts
   [{:artifact/id :authenticated-ratification-demo
     :path "notebooks/reachability_and_ratification.clj"
-    :sha256 "bf5fde2e85f05e7693f311a55b60502ca29a4d838177d2945a40a4e0cc2c893a"
+    :sha256 "3df407d227cc349ebe7d30711b0a20482d62987657e36fabe000e2d416b37c87"
     :category :learning}
    {:artifact/id :researcher-interaction-topology
     :path "notebooks/researcher_interaction_topology.clj"
