@@ -73,7 +73,7 @@
 
 (def scenario-artifact-checks
   (mapv (fn [{:keys [artifact/id path sha256]}]
-          (let [observed (sha256-file path)]
+          (let [observed (sha256-resource path)]
             {:artifact/id id :path path :expected sha256
              :observed observed :matches? (= sha256 observed)}))
         (get-in fixture-catalog [:related-application-evidence :artifacts])))
@@ -110,9 +110,9 @@
 
 (def shared-pool-cases
   (mapv replay-scenario
-        ["evaluation/scenarios/edn/Y06_multi-party-pro-rata-shortfall.edn"
-         "evaluation/scenarios/edn/Y10_shared-pool-largest-remainder-pro-rata.edn"
-         "evaluation/scenarios/edn/Y11_cap-constrained-pro-rata-redistribution.edn"]))
+        ["resource:evaluation/scenarios/edn/Y06_multi-party-pro-rata-shortfall.edn"
+         "resource:evaluation/scenarios/edn/Y10_shared-pool-largest-remainder-pro-rata.edn"
+         "resource:evaluation/scenarios/edn/Y11_cap-constrained-pro-rata-redistribution.edn"]))
 
 (def multi-funder-result
   (portable-contract/allocate (:allocator-request multi-funder-reference)))
