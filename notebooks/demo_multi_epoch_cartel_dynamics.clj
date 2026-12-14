@@ -36,7 +36,7 @@
  [:div {:style {:background "#020617" :color "#e2e8f0" :padding "28px" :fontFamily "Inter, JetBrains Mono, sans-serif"}}
   [:h1 {:style {:marginTop 0 :color "#ffffff" :fontSize "40px"}} "Demo 3 — Multi-Epoch Cartel Dynamics"]
   [:p {:style {:color "#7ADDDC" :fontWeight 800 :fontSize "18px"}}
-   "Long-horizon incentive stability: repeated strategic interaction, not isolated events."]
+   "Illustrative scenario: manually specified values, not simulator output or measured incentive stability."]
 
   [:div {:style {:display "grid" :gridTemplateColumns "repeat(4,1fr)" :gap "10px" :marginTop "12px"}}
    (metric-card "Audience" "Research" "mechanism design · EF · governance")
@@ -65,14 +65,14 @@
         [:div {:style {:color "#e2e8f0"}} (format "%.2f" rep)]]))]
 
   [:h2 {:style {:color "#03DAC6" :fontSize "28px" :marginTop "26px"}} "Scene 3 — Counterfactual branch"]
-  [:p {:style {:color "#cbd5e1"}} "Increase fraud detection probability, replay, observe profitability collapse."]
+  [:p {:style {:color "#cbd5e1"}} "Illustrative counterfactual: values are manually specified; no replay or causal estimate is performed."]
   [:div {:style {:display "grid" :gridTemplateColumns "1fr 1fr" :gap "12px"}}
    [:div {:style {:background "#0f172a" :border "1px solid #004D59" :borderRadius "8px" :padding "12px"}}
     [:h3 {:style {:marginTop 0 :color "#f8fafc"}} "Baseline"]
-    [:div {:style {:fontSize "13px" :color "#cbd5e1"}} "Detection drifts slowly (0.18 → 0.22), cartel remains profitable."]]
+    [:div {:style {:fontSize "13px" :color "#cbd5e1"}} "Hand-set baseline values: detection 0.18 → 0.22; the example keeps reported profit positive."]]
    [:div {:style {:background "#0f172a" :border "1px solid #03DAC6" :borderRadius "8px" :padding "12px"}}
     [:h3 {:style {:marginTop 0 :color "#f8fafc"}} "Counterfactual: higher detection"]
-    [:div {:style {:fontSize "13px" :color "#cbd5e1"}} "Detection rises (0.35 → 0.46), profitability crosses below zero by epoch 4."]]]
+    [:div {:style {:fontSize "13px" :color "#cbd5e1"}} "Hand-set comparison values: detection 0.35 → 0.46; the example sets profit below zero at epoch 4."]]]
 
   [:div {:style {:background "#0f172a" :border "1px solid #004D59" :borderRadius "8px" :padding "14px" :marginTop "10px"}}
    [:div {:style {:display "grid" :gridTemplateColumns "70px 1fr 120px 120px 120px" :gap "10px" :fontSize "12px" :color "#94a3b8" :marginBottom "8px"}}
@@ -88,4 +88,4 @@
   [:h2 {:style {:color "#03DAC6" :fontSize "28px" :marginTop "26px"}} "Final insight"]
   [:div {:style {:background "#0f172a" :border "1px solid #03DAC6" :borderRadius "8px" :padding "14px"}}
    [:p {:style {:margin 0 :fontSize "16px" :fontWeight 700 :color "#f8fafc"}}
-    "Systems should be evaluated as repeated strategic games. Small detection changes can flip long-horizon cartel incentives from stable profit to structural collapse."]]])
+    "Repeated-game evaluation should model how detection, penalties, reputation, and strategy interact. These hand-set curves illustrate a hypothesis only; they do not show that detection caused a profit collapse. An adversarial study needs explicit player actions, payoffs, information, transition rules, and a search or equilibrium method."]]])

@@ -171,14 +171,32 @@
                             (str "Payment reduced from " reference-payment " to " payment
                                  " when claim order changed"))
           :evidence "model output: all six claim-order permutations"})))
+(def adversarial-target-outcomes
+  (mapv (fn [owner]
+          (let [worst-order (apply min-key #(paid (:baseline %) owner) order-results)
+                worst-payment (paid (:baseline worst-order) owner)
+                protected-payment (paid protected-result owner)]
+            {:target (str/capitalize (name owner))
+             :selected-order (str/join " → " (map name (:order worst-order)))
+             :worst-case-payment worst-payment
+             :protected-payment protected-payment
+             :difference-vs-pro-rata (- protected-payment worst-payment)}))
+        participants))
 (def adversarial-projection
   {:title "How claim order changes participant recovery"
    :x-label "Claim order" :y-label "Participant"
    :cases adversarial-cases
    :search-scope "All six permutations of the three retained claims; deterministic enumeration"
+   :decision-model
+   {:decision-maker "Hypothetical actor who can choose the FCFS claim order"
+    :objective "Minimize one selected claimant's payment"
+    :available-actions "All six permutations of Alice, Bob and Carol's claims"
+    :selection-rule "For each target independently, select the order with the lowest FCFS payment"
+    :limitations "No actor payoff, attack cost, queue authority, mempool timing, coalition behavior or transfer race is modeled. This is an exhaustive ordering stress test, not an executing strategic agent."}
+   :targeted-outcomes adversarial-target-outcomes
    :assumptions ["Request amounts and available liquidity remain fixed."
                  "Only FCFS claim order varies; the protected allocation is recomputed for each order."
-                 "This is a bounded model comparison, not an agent, mempool or execution race."]
+                 "The worst-case row is selected separately for each target; the rows are not one joint attack."]
    :seeds []
    :counterexamples (->> adversarial-cases
                         (filter :counterexample)

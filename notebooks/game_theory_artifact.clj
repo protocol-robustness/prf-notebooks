@@ -152,10 +152,10 @@
     [:div.frame-content
      [:div.status-badge "EQUILIBRIUM_MAPPING"]
      [:div.theory-grid
-      [:div.theory-item.check "✔ NASH_STABILITY"]
-      [:div.theory-item.check "✔ SUBGAME_PERFECT"]
-      [:div.theory-item.check "✔ INCENTIVE_COMPAT"]
-      [:div.theory-item.check "✔ COLLUSION_RESIST"]]
+      [:div.theory-item.check "? NASH STABILITY: NOT ESTABLISHED"]
+      [:div.theory-item.check "? SUBGAME PERFECTION: NOT ESTABLISHED"]
+      [:div.theory-item.check "? INCENTIVE COMPATIBILITY: SCOPE-LIMITED"]
+      [:div.theory-item.check "? COLLUSION RESISTANCE: TRACE-LIMITED"]]
      [:h1.hero-text {:style {:fontSize "42px"}} "GAME THEORY" [:br] "CHECK" [:br] "SURFACE"]
      [:p {:style {:fontSize "14px" :marginTop "16px" :color "#7ADDDC" :fontWeight 700}} 
       "Falsification testing against rational adversaries and collusive coalitions (bounded traces)."]]
@@ -174,7 +174,7 @@
       [:div {:style {:position "absolute" :bottom "5px" :left "10px" :fontSize "8px" :color "#03DAC6"}} "COST_OF_SLASH"]]
      [:h2.hero-text.orange {:style {:fontSize "36px"}} "FRAUD" [:br] "UNPROFITABLE" [:br] "ON SWEEP"]
      [:p {:style {:fontSize "14px" :marginTop "16px" :color "#7ADDDC" :fontWeight 700}} 
-      "Monte Carlo sweep finds no strategy where (Profit) > (Penalty) across the evaluated state-space."]]
+      "The artifact reports no profitable deviation in an evaluated trace set. The run inputs, strategy set, and reproducible sweep output are not linked here, so this panel is not an independently verifiable bound."]]
     [:div.frame-footer
      [:span "SWEEP: 1.2M CYCLES"]
      [:span "REGRET: 0.00% ON EVALUATED TRACES"]]]
@@ -187,9 +187,9 @@
       [:div {:style {:textAlign "center"}} [:div.orange "BYR"] [:div.orange "↓"] [:div.orange "RES"]]
       [:div {:style {:fontSize "24px" :paddingTop "10px"}} "≠"]
       [:div {:style {:textAlign "center"}} [:div.teal "SLR"] [:div.teal "↓"] [:div.teal "RES"]]]
-     [:h2.hero-text.teal {:style {:fontSize "44px"}} "COLLUSION" [:br] "RESISTANCE" [:br] "OBSERVED"]
+     [:h2.hero-text.teal {:style {:fontSize "44px"}} "COLLUSION" [:br] "CHECKS" [:br] "TRACE-BOUNDED"]
      [:p {:style {:fontSize "14px" :marginTop "16px" :color "#03DAC6" :fontWeight 800 :maxWidth "300px"}} 
-      "Phase L challenge-bounty model. On evaluated traces, honest observers profit from detecting malicious coalitions (bounded)."]]
+      "A bounded challenge-bounty claim is reported for selected traces. This does not establish coalition resistance generally; verify against the scenario inputs and payoff rules before relying on it."]]
     [:div.frame-footer
      [:span "CHALLENGE_BOUNTY: 500 SEW"]
      [:span "ATTACK_NET: NEGATIVE ON EVAL TRACES"]]]
@@ -204,10 +204,10 @@
       [:div {:style {:marginTop "16px" :fontFamily "JetBrains Mono" :fontSize "9px" :color "#004D59"}} 
        "SWEEP REF: theory-run-v1.1" [:br] "HASH: sha256:GT_STABLE_v1.1"]]
      [:p {:style {:fontSize "12px" :marginTop "24px" :color "#7ADDDC" :textAlign "center" :opacity 0.8}} 
-      "No profitable deviation found on the evaluated traces and declared deviation sets."]]
+      "The report states that no profitable deviation was found for its evaluated traces and declared deviation sets. This is a bounded result; the underlying run artifact is not linked from this panel."]]
     [:div.frame-footer
      [:span "ANALYZED: MAY 23 2026"]
-     [:span "COVERAGE: 100% OF EVALUATED SUITES"]]]
+      [:span "COVERAGE: REPORTED SUITES; INPUTS UNLINKED"]]]
 
   ]
 

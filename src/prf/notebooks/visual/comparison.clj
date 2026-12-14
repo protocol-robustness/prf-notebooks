@@ -1,6 +1,7 @@
 (ns prf.notebooks.visual.comparison
   "Presentation adapters for existing comparative and adversarial results."
   (:require [clojure.set :as set]
+            [clojure.string :as str]
             [nextjournal.clerk :as clerk]
             [prf.notebooks.visual.components :as components]
             [prf.notebooks.visual.echarts :as echarts]
@@ -86,12 +87,23 @@
       (components/evidence-drawer {:title "Evidence references" :artifacts evidence})])))
 
 (defn strategy-heatmap
-  "Render retained bounded experiment cases and their declared search scope."
-  [{:keys [title x-label y-label cases search-scope assumptions seeds counterexamples]
+  "Render retained bounded experiment cases and their explicit decision model."
+  [{:keys [title x-label y-label cases search-scope assumptions seeds counterexamples
+           decision-model targeted-outcomes]
     :as experiment}]
-  (when-not (and (vector? cases) (seq cases) search-scope (seq assumptions))
-    (throw (ex-info "Adversarial viewer requires cases, search scope and assumptions"
-                    {:case-count (count cases) :search-scope search-scope})))
+  (when-not (and (vector? cases) (seq cases) search-scope (seq assumptions)
+                 (map? decision-model)
+                 (every? (fn [key]
+                           (let [value (get decision-model key)]
+                             (and (string? value) (not (str/blank? value)))))
+                         [:decision-maker :objective :available-actions
+                          :selection-rule :limitations])
+                 (vector? targeted-outcomes)
+                 (seq targeted-outcomes))
+    (throw (ex-info "Adversarial viewer requires cases, scope, assumptions, a decision model and targeted outcomes"
+                    {:case-count (count cases) :search-scope search-scope
+                     :decision-model decision-model
+                     :targeted-outcome-count (count targeted-outcomes)})))
   (let [options (echarts/heatmap-options experiment)]
     (theme/frame
      :auto
@@ -100,6 +112,21 @@
       [:p.prf-caption (str "Declared scope: " search-scope)]
       [:p.prf-caption (str "Observed cases: " (count cases)
                            " · seeds: " (if (seq seeds) (pr-str seeds) "not applicable/not retained"))]
+      [:h3 "Decision model"]
+      [:dl
+       [:dt "Decision-maker"] [:dd (:decision-maker decision-model)]
+       [:dt "Objective"] [:dd (:objective decision-model)]
+       [:dt "Available actions"] [:dd (:available-actions decision-model)]
+       [:dt "Selection rule"] [:dd (:selection-rule decision-model)]
+       [:dt "Limitations"] [:dd (:limitations decision-model)]]
+      [:h3 "Worst case by target claimant"]
+      (components/data-table
+       {:columns [{:id :target :label "Target"}
+                  {:id :selected-order :label "Selected claim order"}
+                  {:id :worst-case-payment :label "FCFS payment"}
+                  {:id :protected-payment :label "Protected pro-rata"}
+                  {:id :difference-vs-pro-rata :label "Recovery gap"}]
+        :rows targeted-outcomes})
       (echarts/chart options {:height 430 :aria-label "Observed bounded adversarial experiment"})
       (components/data-table
        {:columns [{:id :case-id :label "Case"} {:id :x :label x-label}

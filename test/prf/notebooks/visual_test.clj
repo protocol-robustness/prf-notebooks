@@ -68,6 +68,34 @@
     (is (= "Non-comparable" (get-in non-comparable [:series 0 :data 0 :exact-value])))
     (is (= "-" (get-in non-comparable [:series 0 :data 0 :value])))))
 
+(deftest adversarial-heatmap-shows-the-decision-model-and-targeted-worst-cases
+  (let [projection {:title "Claim-order stress test"
+                    :x-label "Claim order" :y-label "Target"
+                    :cases [{:case-id "alice/order-a" :x "A → B" :y "Alice"
+                             :value 4 :evidence "all permutations"}]
+                    :search-scope "All six claim orders"
+                    :assumptions ["Only order varies."]
+                    :seeds []
+                    :counterexamples []
+                    :decision-model {:decision-maker "Hypothetical scheduler"
+                                     :objective "Minimize Alice's payment"
+                                     :available-actions "All six orders"
+                                     :selection-rule "Choose the order with lowest payment"
+                                     :limitations "No scheduling cost or execution race. See limits."}
+                    :targeted-outcomes [{:target "Alice"
+                                         :selected-order "B → A"
+                                         :worst-case-payment 4
+                                         :protected-payment 5
+                                         :difference-vs-pro-rata 1}]}
+        rendered (comparison/strategy-heatmap projection)
+        rendered-text (set (filter string? (tree-seq coll? seq rendered)))]
+    (is (contains? rendered-text "Decision model"))
+    (is (contains? rendered-text "Worst case by target claimant"))
+    (is (contains? rendered-text "Hypothetical scheduler"))
+    (is (contains? rendered-text "Choose the order with lowest payment"))
+    (is (thrown? clojure.lang.ExceptionInfo
+                 (comparison/strategy-heatmap (dissoc projection :decision-model))))))
+
 (deftest progression-preserves-large-integers-and-unavailable-intermediate-states
   (let [data (progression/progression-data
               {:steps [{:id :start :title "Opening" :status :completed
