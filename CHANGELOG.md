@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fixed the independent allocation examination to load its pinned vector as a classpath resource, so Clerk rendering does not depend on the server working directory.
 - Clarified that the multi-epoch cartel curves are hand-set illustrations, labeled game-theory findings as bounded trace reports, and exposed the withdrawal stress test's decision rule and target-wise worst cases.
 - Added the pinned concept-catalogue package to the PRF-hosted server classpath so hosted notebooks can load the same concept bundle resources as the qualified notebook runner.
 - Made the Manifest to Outcome and Pro-Rata Programme Progression notebooks resolve pinned PRF files from classpath resources, with a filesystem fallback for the qualified runner, so they no longer depend on the local server's working directory.

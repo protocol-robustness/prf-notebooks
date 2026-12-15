@@ -3,6 +3,7 @@
   :nextjournal.clerk/width :full}
 (ns notebooks.independently-examine-allocation
   (:require [clojure.edn :as edn]
+            [clojure.java.io :as io]
             [nextjournal.clerk :as clerk]
             [resolver-sim.pro-rata-contract.contract :as portable-contract]
             [resolver-sim.benchmark.research-conclusion :as conclusion]
@@ -16,11 +17,11 @@
 ;; result table as a challenge case. The challenge is a constructed negative
 ;; test, not a report from a real researcher.
 
-(def vector-path "pro-rata/portable-contract/vectors/allocation-rounding-001.edn")
+(def vector-path "data/reference-fixtures/portable-allocation-rounding-v1.edn")
 (def allocation-package-revision
   "cf38de1ea4ef03654ee3de8bead56c32ef078b10")
 (def allocation-vector
-  (-> vector-path slurp edn/read-string))
+  (-> vector-path io/resource slurp edn/read-string))
 (def request (:request allocation-vector))
 (def expected (:expected allocation-vector))
 
