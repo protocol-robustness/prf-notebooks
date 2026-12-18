@@ -534,13 +534,13 @@
  [:section
   [:h2 "Follow the related demonstrations"]
   [:ul
-   [:li [:a {:href "notebooks/manifest_to_outcome"} "From Manifest to Outcome"]
+   [:li [:a {:href "/notebooks/manifest_to_outcome.clj"} "From Manifest to Outcome"]
     " — real catalogue manifest and pro-rata use-case, with the missing application-manifest link shown explicitly."]
-   [:li [:a {:href "notebooks/evaluate_pro-rata-allocation"} "Pro-Rata Evaluation API"]
+   [:li [:a {:href "/notebooks/evaluate_pro_rata_allocation.clj"} "Pro-Rata Evaluation API"]
     " — standalone content-addressed evaluation and tamper check."]
-   [:li [:a {:href "notebooks/withdrawal_policy_comparison"} "Withdrawal Order Under Shortfall"]
+   [:li [:a {:href "/notebooks/withdrawal_policy_comparison.clj"} "Withdrawal Order Under Shortfall"]
     " — a separate synthetic policy comparison; not the source-bound EVM case above."]
-   [:li [:a {:href "notebooks/composed_pro-rata-v2-settlement"} "From Shortfall to Settlement"]
+   [:li [:a {:href "/notebooks/composed_pro_rata_v2_settlement.clj"} "From Shortfall to Settlement"]
     " — a distinct retained prf-evm fixture; its version and qualification boundary are described in that notebook."]
-   [:li [:a {:href "notebooks/protocol_provenance"} "Protocol Provenance"]
+   [:li [:a {:href "/notebooks/protocol_provenance.clj"} "Protocol Provenance"]
     " — inspect the pinned implementation sources and dependency boundaries."]]])
