@@ -30,8 +30,11 @@
 ;; rounding and caps; the yield model supplies the multi-provider execution.
 ;; This is not an independent-funder/obligation settlement or a deployed pool.
 
-(defn- read-edn [path]
-  (edn/read-string (slurp path)))
+(defn- read-edn
+  "Read a PRF-owned EDN file: from the classpath in the viewer, or relative to
+  the PRF root (the working directory) in the runner."
+  [path]
+  (edn/read-string (slurp (or (io/resource path) path))))
 
 (defn- read-resource-edn [path]
   (edn/read-string (slurp (io/resource path))))
@@ -67,9 +70,17 @@
   (some #(when (= :multi-funder-shared-pool-001 (:fixture/id %)) %)
         (:composition-fixtures fixture-catalog)))
 
+(defn- host-bytes
+  "Read a PRF-owned file. The viewer exposes the host root on the classpath; the
+  runner instead sets the working directory to the PRF root."
+  [path]
+  (if-let [resource (io/resource path)]
+    (with-open [input (io/input-stream resource)]
+      (.readAllBytes input))
+    (Files/readAllBytes (Paths/get path (make-array String 0)))))
+
 (defn- sha256-file [path]
-  (let [digest (.digest (MessageDigest/getInstance "SHA-256")
-                        (Files/readAllBytes (Paths/get path (make-array String 0))))]
+  (let [digest (.digest (MessageDigest/getInstance "SHA-256") (host-bytes path))]
     (apply str (map #(format "%02x" (bit-and 0xff %)) digest))))
 
 (defn- sha256-resource [path]

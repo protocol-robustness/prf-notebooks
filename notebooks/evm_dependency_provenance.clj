@@ -26,8 +26,19 @@
 
 (def evidence-dir "examples/partial-fill/evidence")
 
+(defn- host-source
+  "Locate a PRF-owned file. The viewer exposes the host root on the classpath;
+  the runner instead sets the working directory to the PRF root. Returns a URL
+  or File, or nil when the file is absent."
+  [path]
+  (or (io/resource path)
+      (let [file (io/file path)]
+        (when (.isFile file) file))))
+
 (defn- read-json [path]
-  (with-open [reader (io/reader path)]
+  (with-open [reader (io/reader (or (host-source path)
+                                    (throw (ex-info "Pinned PRF host file is missing"
+                                                    {:path path}))))]
     (json/read reader :key-fn keyword)))
 
 (defn- sha256-file [file]
@@ -49,13 +60,12 @@
   (let [prefix "evidence/partial-fill/"]
     (when-not (str/starts-with? manifest-path prefix)
       (throw (ex-info "Unexpected partial-fill evidence path" {:path manifest-path})))
-    (io/file "examples/partial-fill/evidence"
-             (subs manifest-path (count prefix)))))
+    (host-source (str evidence-dir "/" (subs manifest-path (count prefix))))))
 
 (def artifact-checks
   (mapv (fn [{:keys [path sha256]}]
           (let [file (artifact-file path)
-                actual (when (.isFile file) (sha256-file file))]
+                actual (when file (sha256-file file))]
             {:path path
              :expected sha256
              :actual actual

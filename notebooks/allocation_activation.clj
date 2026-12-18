@@ -35,6 +35,7 @@
   #:nextjournal.clerk{:visibility {:code :fold}}
   (:require [nextjournal.clerk :as clerk]
             [clojure.data.json :as json]
+            [clojure.java.io :as io]
             [clojure.string :as str]
             [resolver-sim.allocation.activation :as act]
             [resolver-sim.allocation.realized-statement :as rs]
@@ -42,9 +43,18 @@
             [resolver-sim.pro-rata.allocation :as allocation]))
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
+(defn- host-text
+  "Read a PRF-owned file. The viewer exposes the host root on the classpath; the
+  runner instead sets the working directory to the PRF root."
+  [path]
+  (if-let [resource (io/resource path)]
+    (slurp resource)
+    (slurp path)))
+
+^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
 (def passing-proof
   "A genuinely produced, passing, all-active allocation proof (a-vs-b-plus-c)."
-  (let [input (json/read-str (slurp "evaluation/scenarios/allocation/a-vs-b-plus-c/kernel-input.json")
+  (let [input (json/read-str (host-text "evaluation/scenarios/allocation/a-vs-b-plus-c/kernel-input.json")
                              :key-fn str)]
     (kernel/run-kernel input)))
 
