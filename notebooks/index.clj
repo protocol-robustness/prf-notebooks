@@ -1,8 +1,8 @@
 ^{:nextjournal.clerk/toc true
-  :nextjournal.clerk/visibility {:code :hide :result :show}
+  :nextjournal.clerk/visibility {:code :hide :result :hide}
   :nextjournal.clerk/width :full}
 (ns notebooks.index
-  #:nextjournal.clerk{:visibility {:code :hide, :result :show}}
+  #:nextjournal.clerk{:visibility {:code :hide, :result :hide}}
   (:require [clojure.edn :as edn]
             [clojure.java.io :as io]
             [clojure.string :as str]
