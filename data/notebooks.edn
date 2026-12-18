@@ -1025,6 +1025,20 @@
                     :audience-level :intro
                     :question "Which decision led to this payout, and is there any recorded path to it?"}}
 
+  {:id             :research-conclusion-therefore
+   :path           "notebooks/research_conclusion_therefore.clj"
+   :title          "X, therefore Y: a Research Conclusion You Can Check"
+   :summary        "Shows PRF's canonical research conclusion: a premise, a therefore step and a result, bound to its scope, qualifications, falsifiers and supporting theorem hash. Edits, overstatement and support-without-method are each caught by the checks."
+   :categories     [:evidence-artifacts :findings]
+   :audience       [:researcher :reviewer :auditor]
+   :status         :experimental
+   :risk           :informational
+   :protocol-areas [:evidence :allocation]
+   :tags           ["conclusion" "therefore" "qualifications" "falsifiers" "theorem" "evidence" "readable"]
+   :presentation   {:theme :evidence-reproducibility :kind :analysis
+                    :audience-level :intermediate
+                    :question "What does a research conclusion commit to, and what do the checks refuse?"}}
+
   ]
  :archived-notebooks
  [{:id :workbench-production

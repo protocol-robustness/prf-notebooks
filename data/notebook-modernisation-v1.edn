@@ -929,6 +929,20 @@
    :registry-status :experimental,
    :semantic-owner :prf-core,
    :source-path "notebooks/forensic_reachability.clj",
+   :validation-status :local-build-passed}
+  {:dependency-class :prf-hosted,
+   :dependency-owner :prf-core,
+   :disposition :retain,
+   :disposition-reason :new-readable-conclusion-walkthrough-on-the-pinned-host,
+   :domain :prf-foundations,
+   :evidence-owner :prf-core,
+   :featured? false,
+   :id :research-conclusion-therefore,
+   :intended-audience [:researcher :reviewer :auditor],
+   :owner-status :provisional-pending-owner-confirmation,
+   :registry-status :experimental,
+   :semantic-owner :prf-core,
+   :source-path "notebooks/research_conclusion_therefore.clj",
    :validation-status :local-build-passed}],
  :execution-evidence
  {:previous-blocker
