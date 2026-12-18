@@ -1,0 +1,71 @@
+{
+  "event\/seq": 0,
+  "evidence\/chain-hash-scheme": "link-v1",
+  "evidence\/chain-prev-hash": null,
+  "evidence\/chain-self-hash": "a0a62c8e34e011e5f5f69a850c18cb6af5b569907a27ea35c198817c8e055eb0",
+  "evidence\/chain-seq": 1,
+  "evidence\/context": {
+    "ctx\/event-index": 0,
+    "ctx\/event-type": "yield_deposit",
+    "ctx\/run-id": "Y01_vault-shared-liquidity-run",
+    "ctx\/scenario-id": "Y01_vault-shared-liquidity",
+    "deposit\/module-id": "aave-v3",
+    "deposit\/position-id": "0xOwnerA",
+    "deposit\/token": "USDC"
+  },
+  "evidence\/hash": "887e1154210a850ee05a6ae0a393de1a2c52a3a1ee40bff85eec7e68deb12e5a",
+  "evidence\/importance": "core",
+  "evidence\/schema-version": "event-evidence.v1",
+  "evidence\/type": "yield-deposit",
+  "inputs": {
+    "deposit\/params": {
+      "amount": 1000,
+      "module\/id": "aave-v3",
+      "original-priority": 0,
+      "owner\/id": "0xOwnerA",
+      "token": "USDC"
+    }
+  },
+  "post-state": {
+    "deposit\/after-positions": {
+      "0xOwnerA": {
+        "accrual-dust-remainder": 0,
+        "capital-event-affected?": false,
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 0,
+        "owner\/id": "0xOwnerA",
+        "partial-fill-affected?": false,
+        "position\/id": "0xOwnerA",
+        "principal": 1000,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 1000,
+          "$denominator": 1
+        },
+        "shortfall-affected?": false,
+        "status": "active",
+        "token": "USDC",
+        "unrealized-yield": 0
+      }
+    }
+  },
+  "pre-state": {
+    "deposit\/before-positions": null
+  },
+  "run\/id": "Y01_vault-shared-liquidity-run",
+  "scenario\/id": "Y01_vault-shared-liquidity",
+  "world\/after-full-hash": "b454437134ebe46dfd0017b54eee6aedf32c6a0ad35197b9460dd4721ef26b9a",
+  "world\/after-hash": "87acefe14958bed553d74dfbb9da121d28af05026cb89f8be02b1ab302468dee",
+  "world\/before-full-hash": "85dd0f36f05bd10594b8b7933fc629d71242ddc5d815d92e6a6b2ff5b5e0494e",
+  "world\/before-hash": "32be21ce44daeade1d272c3859ce3e34f86ae13093e59964a78ed6b02fb4139c"
+}

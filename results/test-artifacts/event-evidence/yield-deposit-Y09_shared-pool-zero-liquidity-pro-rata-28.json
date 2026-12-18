@@ -1,0 +1,71 @@
+{
+  "event\/seq": 0,
+  "evidence\/chain-hash-scheme": "link-v1",
+  "evidence\/chain-prev-hash": "365280046ecd9f65f68ae19ee9e867d46a19ee13038b6008846c34420738bb30",
+  "evidence\/chain-self-hash": "6d349eabbc9a7cfef64d892b5241ef3954408610809f647ba42e098bdadde931",
+  "evidence\/chain-seq": 28,
+  "evidence\/context": {
+    "ctx\/event-index": 0,
+    "ctx\/event-type": "yield_deposit",
+    "ctx\/run-id": "Y09_shared-pool-zero-liquidity-pro-rata-run",
+    "ctx\/scenario-id": "Y09_shared-pool-zero-liquidity-pro-rata",
+    "deposit\/module-id": "aave-v3",
+    "deposit\/position-id": "0xAlice",
+    "deposit\/token": "USDC"
+  },
+  "evidence\/hash": "f67daa71181333cfb644aad302c837a2b422c56ff10b0d9d356f1953335b13ac",
+  "evidence\/importance": "core",
+  "evidence\/schema-version": "event-evidence.v1",
+  "evidence\/type": "yield-deposit",
+  "inputs": {
+    "deposit\/params": {
+      "amount": 1000,
+      "module\/id": "aave-v3",
+      "original-priority": 0,
+      "owner\/id": "0xAlice",
+      "token": "USDC"
+    }
+  },
+  "post-state": {
+    "deposit\/after-positions": {
+      "0xAlice": {
+        "accrual-dust-remainder": 0,
+        "capital-event-affected?": false,
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 0,
+        "owner\/id": "0xAlice",
+        "partial-fill-affected?": false,
+        "position\/id": "0xAlice",
+        "principal": 1000,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 1000,
+          "$denominator": 1
+        },
+        "shortfall-affected?": false,
+        "status": "active",
+        "token": "USDC",
+        "unrealized-yield": 0
+      }
+    }
+  },
+  "pre-state": {
+    "deposit\/before-positions": null
+  },
+  "run\/id": "Y09_shared-pool-zero-liquidity-pro-rata-run",
+  "scenario\/id": "Y09_shared-pool-zero-liquidity-pro-rata",
+  "world\/after-full-hash": "88d5eb7f9e1838be29c91e56dc332ca3e3b373bb27c2be3fdcbb4400d26fccaa",
+  "world\/after-hash": "91eb4d37371cb4e1e1b06573f2f14dce7f594823dc62933903afb2e18c43c495",
+  "world\/before-full-hash": "b6ba081e4f5d06f7f4f34ce080436b10f965079bb517753c9e1aa6da9c26b0e7",
+  "world\/before-hash": "32be21ce44daeade1d272c3859ce3e34f86ae13093e59964a78ed6b02fb4139c"
+}

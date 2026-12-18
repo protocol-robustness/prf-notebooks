@@ -1,0 +1,189 @@
+{
+  "event\/seq": 2,
+  "evidence\/chain-hash-scheme": "link-v1",
+  "evidence\/chain-prev-hash": "0316c13e5118d27d35481964389cb637ae54283ee6f0225a99da5ad1f6829ab5",
+  "evidence\/chain-self-hash": "21f9510e537b7f30c9f1c9f9ed40b65cc93c72e32cf982fffc043a11389626e1",
+  "evidence\/chain-seq": 20,
+  "evidence\/context": {
+    "ctx\/event-index": 2,
+    "ctx\/event-type": "yield_withdraw",
+    "ctx\/run-id": "Y05_auto-generated-shortfall-run",
+    "ctx\/scenario-id": "Y05_auto-generated-shortfall",
+    "withdraw\/module-id": "aave-v3",
+    "withdraw\/position-id": "0xOwnerA"
+  },
+  "evidence\/hash": "5c3b70376b16ec3f03b8438ae8f9d78311806485c3b03063ec6a5b4da3e0abdc",
+  "evidence\/importance": "core",
+  "evidence\/schema-version": "event-evidence.v1",
+  "evidence\/type": "yield-withdraw",
+  "inputs": {
+    "withdraw\/params": {
+      "event-time": 1200000,
+      "module\/id": "aave-v3",
+      "owner\/id": "0xOwnerA",
+      "shortfall": {
+        "as-of-index": 1,
+        "available-ratio": {
+          "$type": "ratio",
+          "$numerator": 2,
+          "$denominator": 5
+        },
+        "basis-amount": 1000,
+        "basis-negative-unrealized": 0,
+        "deferred-amount": 600,
+        "fulfilled-amount": 400,
+        "haircut-amount": 0,
+        "reason": "liquidity-shortfall",
+        "settlement-value": 1000,
+        "started-at": 1200000
+      },
+      "token": "USDC"
+    },
+    "withdraw\/partial-fill-decision": {
+      "artifact\/kind": "yield\/partial-fill-decision",
+      "decision\/canonical-bytes": "310e2205746f6b656e220455534443220666696c6c6564310122097072696e636970616c10a0062206706f6c696379310622046d6f64652209776174657266616c6c220a66696c6c2d6f72646572300322097072696e636970616c220e7265616c697a65642d7969656c64220e64656665727265642d7969656c64220f726f756e64696e672d706f6c696379220f666c6f6f722d616e642d63617272792212726573696475616c2d74726561746d656e74220564656665722219706f73742d7061727469616c2d66696c6c2d6163637275616c221d6163637275652d726573696475616c2d61732d756e7265616c697a6564221a756e7265616c697a65642d7969656c642d74726561746d656e74220d6e6f742d636c61696d61626c65220768616972637574310022086465666572726564310122097072696e636970616c10b009220865766964656e63653107220873686f727461676510b009220966696c6c2d6d6f64652209776174657266616c6c220a66696c6c2d6f72646572300322097072696e636970616c220e7265616c697a65642d7969656c64220e64656665727265642d7969656c64220e736368656d612d76657273696f6e20187061727469616c2d66696c6c2d6465636973696f6e2e7631220f726f756e64696e672d706f6c696379220f666c6f6f722d616e642d6361727279220f746f74616c2d72657175657374656410d00f2213617661696c61626c652d6c697175696469747910a00622096d6f64756c652f69642207616176652d76332209726571756573746564310122097072696e636970616c10d00f220a756e7265616c697a65643100220b706f736974696f6e2f6964200830784f776e657241220d61727469666163742f6b696e64221b7969656c642f7061727469616c2d66696c6c2d6465636973696f6e220e736368656d612d76657273696f6e20187061727469616c2d66696c6c2d6465636973696f6e2e7631220f6465636973696f6e2f736f75726365220e7969656c642d7769746864726177220f736574746c656d656e742d6d6f6465220c7061727469616c2d66696c6c",
+      "decision\/canonical-hash": "sha256:f4bf87a46582b1e0e305c4e9a81336a9dc50b8d3f25015bb409baf1c4bbdda85",
+      "decision\/hash": "sha256:f4bf87a46582b1e0e305c4e9a81336a9dc50b8d3f25015bb409baf1c4bbdda85",
+      "decision\/id": "partial-fill-f4bf87a46582b1e0",
+      "decision\/preimage": "{:haircut {}, :artifact\/kind :yield\/partial-fill-decision, :module\/id :aave-v3, :evidence {:schema-version \"partial-fill-decision.v1\", :available-liquidity 400, :total-requested 1000, :shortage 600, :fill-mode :waterfall, :rounding-policy :floor-and-carry, :fill-order [:principal :realized-yield :deferred-yield]}, :schema-version \"partial-fill-decision.v1\", :position\/id \"0xOwnerA\", :policy {:mode :waterfall, :fill-order [:principal :realized-yield :deferred-yield], :unrealized-yield-treatment :not-claimable, :residual-treatment :defer, :post-partial-fill-accrual :accrue-residual-as-unrealized, :rounding-policy :floor-and-carry}, :deferred {:principal 600}, :decision\/source :yield-withdraw, :token :USDC, :settlement-mode :partial-fill, :requested {:principal 1000}, :filled {:principal 400}, :unrealized {}}",
+      "decision\/source": "yield-withdraw",
+      "deferred": {
+        "principal": 600
+      },
+      "evidence": {
+        "available-liquidity": 400,
+        "fill-mode": "waterfall",
+        "fill-order": [
+          "principal",
+          "realized-yield",
+          "deferred-yield"
+        ],
+        "rounding-policy": "floor-and-carry",
+        "schema-version": "partial-fill-decision.v1",
+        "shortage": 600,
+        "total-requested": 1000
+      },
+      "filled": {
+        "principal": 400
+      },
+      "haircut": {},
+      "module\/id": "aave-v3",
+      "policy": {
+        "fill-order": [
+          "principal",
+          "realized-yield",
+          "deferred-yield"
+        ],
+        "mode": "waterfall",
+        "post-partial-fill-accrual": "accrue-residual-as-unrealized",
+        "residual-treatment": "defer",
+        "rounding-policy": "floor-and-carry",
+        "unrealized-yield-treatment": "not-claimable"
+      },
+      "position\/id": "0xOwnerA",
+      "requested": {
+        "principal": 1000
+      },
+      "schema-version": "partial-fill-decision.v1",
+      "settlement-mode": "partial-fill",
+      "token": "USDC",
+      "unrealized": {}
+    }
+  },
+  "post-state": {
+    "withdraw\/after-positions": {
+      "0xOwnerA": {
+        "accrual-dust-remainder": {
+          "$type": "ratio",
+          "$numerator": 0,
+          "$denominator": 1
+        },
+        "capital-event-affected?": false,
+        "current-index": 1,
+        "current-value": 1000,
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "last-accrual-index": 1,
+        "last-accrual-time": 1200000,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 0,
+        "owner\/id": "0xOwnerA",
+        "partial-fill-affected?": true,
+        "position\/id": "0xOwnerA",
+        "principal": 1000,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 1000,
+          "$denominator": 1
+        },
+        "shortfall": {
+          "as-of-index": 1,
+          "available-ratio": {
+            "$type": "ratio",
+            "$numerator": 2,
+            "$denominator": 5
+          },
+          "basis-amount": 1000,
+          "basis-negative-unrealized": 0,
+          "deferred-amount": 600,
+          "fulfilled-amount": 400,
+          "haircut-amount": 0,
+          "reason": "liquidity-shortfall",
+          "settlement-value": 1000,
+          "started-at": 1200000
+        },
+        "shortfall-affected?": false,
+        "status": "unwinding",
+        "token": "USDC",
+        "unrealized-yield": 0
+      }
+    }
+  },
+  "pre-state": {
+    "withdraw\/before-positions": {
+      "0xOwnerA": {
+        "accrual-dust-remainder": 0,
+        "capital-event-affected?": false,
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 0,
+        "owner\/id": "0xOwnerA",
+        "partial-fill-affected?": false,
+        "position\/id": "0xOwnerA",
+        "principal": 1000,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 1000,
+          "$denominator": 1
+        },
+        "shortfall-affected?": false,
+        "status": "active",
+        "token": "USDC",
+        "unrealized-yield": 0
+      }
+    }
+  },
+  "run\/id": "Y05_auto-generated-shortfall-run",
+  "scenario\/id": "Y05_auto-generated-shortfall",
+  "world\/after-full-hash": "b87424227f08c3080a7aa4059b24f75ab315f8a06f1873d48bf9897a3d9ab16a",
+  "world\/after-hash": "4ac796d920e63300a2469a1bede9d9a817295635784b80ed1a7b7356ff46abbe",
+  "world\/before-full-hash": "b61caa1e2f042d7f4a9da1a32109d1b764efe4978c4867937dd27e0362694391",
+  "world\/before-hash": "0fc8641f414b838ac927a7d0be53c9761097eeab34dc4e0ecbc25882133ce986"
+}

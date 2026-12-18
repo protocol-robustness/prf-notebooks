@@ -1,0 +1,2454 @@
+{
+  "event\/seq": 9,
+  "evidence\/chain-hash-scheme": "link-v1",
+  "evidence\/chain-prev-hash": "f4ebf6248c7d1a576e47434e73f38c0c23d65806f69cb7c31a34953484906ff0",
+  "evidence\/chain-self-hash": "c9a639550321784c234a3a20a3a952430b95a30d63079bc87ab20cfada169c4e",
+  "evidence\/chain-seq": 54,
+  "evidence\/context": {
+    "ctx\/event-index": 9,
+    "ctx\/event-type": "yield_withdraw_shared",
+    "ctx\/run-id": "Y14_round-two-shared-liquidity-run",
+    "ctx\/scenario-id": "Y14_round-two-shared-liquidity",
+    "withdraw\/mode": "shared-pro-rata",
+    "withdraw\/module-id": "aave-v3",
+    "withdraw\/position-ids": [
+      "0xAlice"
+    ],
+    "withdraw\/token": "USDC"
+  },
+  "evidence\/hash": "285862ebbc8560ecd85812e50fcddc783016440bd5157b66b5e3676711a0a2f9",
+  "evidence\/importance": "core",
+  "evidence\/schema-version": "event-evidence.v1",
+  "evidence\/type": "yield-withdraw-shared",
+  "inputs": {
+    "withdraw\/params": {
+      "allocation-mode": "pro-rata",
+      "application-order": {
+        "event-id": 0,
+        "execution-id": "Y14_round-two-shared-liquidity-run-execution",
+        "run-id": "Y14_round-two-shared-liquidity-run",
+        "scenario-id": "Y14_round-two-shared-liquidity",
+        "schema-version": "pro-rata-application-order.v2",
+        "step": 10
+      },
+      "available-liquidity": 76,
+      "effective-cap-source": "scenario-fixture",
+      "effective-caps": {
+        "0xAlice": 40
+      },
+      "event-time": 1600000,
+      "module\/id": "aave-v3",
+      "owner-ids": [
+        "0xAlice"
+      ],
+      "token": "USDC"
+    },
+    "withdraw\/partial-fill-decision": {
+      "allocation\/domain": {
+        "block-time": 1600000,
+        "module\/id": "aave-v3",
+        "token": "USDC"
+      },
+      "allocation\/effective-cap-source": "scenario-fixture",
+      "allocation\/effective-caps": {
+        "0xAlice": 40
+      },
+      "allocation\/invocation-context": {
+        "event-time": 1600000,
+        "event\/id": 0,
+        "execution\/id": "Y14_round-two-shared-liquidity-run-execution",
+        "run\/id": "Y14_round-two-shared-liquidity-run",
+        "scenario\/id": "Y14_round-two-shared-liquidity",
+        "schema-version": "pro-rata-invocation-context.v2",
+        "step": 10,
+        "time-claims": {
+          "claim-note": "protocol-time-is-not-proof-of-signing-time",
+          "event-time": 1600000,
+          "signature-status": "unsigned",
+          "signed-at": null,
+          "timestamped-at": null
+        }
+      },
+      "allocation\/ordering": "original-priority-ascending",
+      "allocation\/priority-witness": [
+        {
+          "key": "0xAlice",
+          "obligation-id": "0xAlice",
+          "original-priority": 0,
+          "priority-source": {
+            "field": "position\/original-priority",
+            "position-id": "0xAlice"
+          },
+          "queue\/domain": {
+            "liquidity-pool": "shared-liquidity-pool",
+            "module-id": "aave-v3",
+            "token": "USDC"
+          },
+          "queue\/key": {
+            "original-priority": 0,
+            "secondary-position-id": "sha256:45587a40777f1742453665b250f1c552bf1412a491856873fe6a985fc7b8a2ab"
+          },
+          "source-position-id": "0xAlice\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613"
+        }
+      ],
+      "allocation\/rounding-tie-break": "original-priority-ascending",
+      "allocation\/scope": "shared-liquidity-pool",
+      "artifact\/kind": "yield\/partial-fill-decision",
+      "decision\/canonical-bytes": "31202205746f6b656e220455534443220666696c6c6564310120073078416c69636510502206706f6c696379310822046d6f6465220870726f2d72617461220a66696c6c2d6f72646572300322097072696e636970616c220e7265616c697a65642d7969656c64220e64656665727265642d7969656c64220f726f756e64696e672d706f6c69637922116c6172676573742d72656d61696e6465722212726573696475616c2d74726561746d656e74220564656665722212726f756e64696e672d7469652d627265616b221b6f726967696e616c2d7072696f726974792d617363656e64696e672213616c6c6f636174696f6e2d6f72646572696e67221b6f726967696e616c2d7072696f726974792d617363656e64696e672219706f73742d7061727469616c2d66696c6c2d6163637275616c221d6163637275652d726573696475616c2d61732d756e7265616c697a6564221a756e7265616c697a65642d7969656c642d74726561746d656e74220d6e6f742d636c61696d61626c65220768616972637574310022086465666572726564310120073078416c6963651000220865766964656e6365310f220873686f72746167651000220966696c6c2d6d6f6465220870726f2d72617461220a66696c6c2d6f72646572300322097072696e636970616c220e7265616c697a65642d7969656c64220e64656665727265642d7969656c64220e7265646973747269627574696f6e00220e736368656d612d76657273696f6e20187061727469616c2d66696c6c2d6465636973696f6e2e7631220f616c6c6f636174696f6e2d726f77733001310c2203636170105022036b657920073078416c69636522046f7765641050220666696c6c656410502206776569676874105022086361702d6869743f02220864656665727265641000220a66696c6c2d726174696f310222096e756d657261746f721050220b64656e6f6d696e61746f721050220d6566666563746976652d6361701050220d6f626c69676174696f6e2d696420073078416c696365221066696e616c2d616c6c6f636174696f6e10502212736f757263652d706f736974696f6e2d6964203c3078416c6963652f64656665727265642f322f7669612f70726f2d726174612d70726f7061676174696f6e2d64326231613737386634376363363133220f726573696475616c2d726561736f6e221d726f756e64696e672d726573696475616c2d756e616c6c6f6361746564220f726f756e64696e672d706f6c69637922116c6172676573742d72656d61696e646572220f746f74616c2d72657175657374656410502211616c6c6f636174696f6e2d64657461696c3103220972656d61696e6465721000220b746f74616c2d756e6d65741048220f746f74616c2d616c6c6f636174656410502211616c6c6f636174696f6e2d70617373657330002213617661696c61626c652d6c69717569646974791098012214616c6c6f636174696f6e2d6d656368616e69736d310422096d656368616e69736d310222026964221d6d656368616e69736d2f70726f2d726174612d616c6c6f636174696f6e220776657273696f6e1002220d616c6c6f636174696f6e2f69643002221c7368617265642d7769746864726177616c2d616c6c6f636174696f6e3001300422157368617265642d7769746864726177616c2d726f7720073078416c696365203c3078416c6963652f64656665727265642f322f7669612f70726f2d726174612d70726f7061676174696f6e2d6432623161373738663437636336313320073078416c696365220e736368656d612d76657273696f6e201d70726f2d726174612d616c6c6f636174696f6e2d726573756c742e7631220f616c6c6f636174696f6e2f686173682040363334323033363136333162363661326161626362393336643864376365623731626433623732346166313963363739393531633930666332623930363562632214756e616c6c6f63617465642d726573696475616c1048221d616c6c6f636174696f6e2d6d656368616e69736d2d65766964656e6365310722096d656368616e69736d310222026964221d6d656368616e69736d2f70726f2d726174612d616c6c6f636174696f6e220776657273696f6e1002220b65766964656e63652f69643003221b70726f2d726174612d6d656368616e69736d2d65766964656e63653002221c7368617265642d7769746864726177616c2d616c6c6f636174696f6e3001300422157368617265642d7769746864726177616c2d726f7720073078416c696365203c3078416c6963652f64656665727265642f322f7669612f70726f2d726174612d70726f7061676174696f6e2d6432623161373738663437636336313320073078416c696365204036333432303336313633316236366132616162636239333664386437636562373162643362373234616631396336373939353163393066633262393036356263220d65766964656e63652f68617368204063636166633662353866616564333965646265613566616130353834316439343336373032616535313335316661613562376666366231393030313336666130220e736368656d612d76657273696f6e201e70726f2d726174612d6d656368616e69736d2d65766964656e63652e763122106d656368616e69736d2f726573756c7431112204726f77733001310e2205756e6d657410482206726f772f6964300422157368617265642d7769746864726177616c2d726f7720073078416c696365203c3078416c6963652f64656665727265642f322f7669612f70726f2d726174612d70726f7061676174696f6e2d6432623161373738663437636336313320073078416c696365220677656967687410502209616c6c6f6361746564105022097265717565737465641050220c6465636c617265642d6361701050220d6566666563746976652d6361701050220d696e697469616c2d71756f74613102220f71756f74612f6e756d657261746f7210c02f221171756f74612f64656e6f6d696e61746f721050220d6f626c69676174696f6e2f696420073078416c696365220e72656d61696e6465722d72616e6b00220f6566666563746976652d71756f74613102220f71756f74612f6e756d657261746f7210c02f221171756f74612f64656e6f6d696e61746f7210502210666c6f6f722d616c6c6f636174696f6e105022146672616374696f6e616c2d72656d61696e6465723102221372656d61696e6465722d6e756d657261746f721000221572656d61696e6465722d64656e6f6d696e61746f721050221772656d61696e6465722d756e69742d617761726465643f012209617661696c61626c6510980122096d656368616e69736d310222026964221d6d656368616e69736d2f70726f2d726174612d616c6c6f636174696f6e220776657273696f6e1002220c726571756573742f68617368204031353462663762613731323164633833346637346439353366656235323434363362336465306565623933656536643432353636636531353636316437336262220d616c6c6f636174696f6e2f69643002221c7368617265642d7769746864726177616c2d616c6c6f636174696f6e3001300422157368617265642d7769746864726177616c2d726f7720073078416c696365203c3078416c6963652f64656665727265642f322f7669612f70726f2d726174612d70726f7061676174696f6e2d6432623161373738663437636336313320073078416c696365220e7265646973747269627574696f6e00220e736368656d612d76657273696f6e201d70726f2d726174612d616c6c6f636174696f6e2d726573756c742e7631220f616c6c6f63617465642d746f74616c1050220f616c6c6f636174696f6e2f68617368204036333432303336313633316236366132616162636239333664386437636562373162643362373234616631396336373939353163393066633262393036356263220f726573696475616c2d726561736f6e22046e6f6e65220f726f756e64696e672d706f6c69637922116c6172676573742d72656d61696e64657222107469652d627265616b2d706f6c696379221063616e6f6e6963616c2d726f772d69642211616c6c6f636174696f6e2f726f756e647330013108220671756f746173300131032206726f772f6964300422157368617265642d7769746864726177616c2d726f7720073078416c696365203c3078416c6963652f64656665727265642f322f7669612f70726f2d726174612d70726f7061676174696f6e2d6432623161373738663437636336313320073078416c696365220f71756f74612f6e756d657261746f7210c02f221171756f74612f64656e6f6d696e61746f721050220b726f756e642f696e6465781000220e6163746976652d726f772d6964733001300422157368617265642d7769746864726177616c2d726f7720073078416c696365203c3078416c6963652f64656665727265642f322f7669612f70726f2d726174612d70726f7061676174696f6e2d6432623161373738663437636336313320073078416c6963652210636f6d6d69747465642d62792d63617010502212617661696c61626c652d61742d737461727410980122136163746976652d7765696768742d746f74616c10502214617661696c61626c652d61667465722d636170731048221d6e65776c792d6361702d636f6e73747261696e65642d726f772d6964733001300422157368617265642d7769746864726177616c2d726f7720073078416c696365203c3078416c6963652f64656665727265642f322f7669612f70726f2d726174612d70726f7061676174696f6e2d6432623161373738663437636336313320073078416c696365221163616e6f6e6963616c2d7265717565737431082204726f777330013105220363617010502206726f772f6964300422157368617265642d7769746864726177616c2d726f7720073078416c696365203c3078416c6963652f64656665727265642f322f7669612f70726f2d726174612d70726f7061676174696f6e2d6432623161373738663437636336313320073078416c6963652206776569676874105022097265717565737465641050220d6f626c69676174696f6e2f696420073078416c6963652209617661696c61626c65109801220d616c6c6f636174696f6e2f69643002221c7368617265642d7769746864726177616c2d616c6c6f636174696f6e3001300422157368617265642d7769746864726177616c2d726f7720073078416c696365203c3078416c6963652f64656665727265642f322f7669612f70726f2d726174612d70726f7061676174696f6e2d6432623161373738663437636336313320073078416c696365220e736368656d612d76657273696f6e201e70726f2d726174612d616c6c6f636174696f6e2d726571756573742e7631220f726f756e64696e672d706f6c69637922116c6172676573742d72656d61696e64657222107469652d627265616b2d706f6c696379221063616e6f6e6963616c2d726f772d696422116d656368616e69736d2f76657273696f6e100222157265646973747269627574696f6e2d706f6c69637922177265646973747269627574652d6361702d6578636573732214756e616c6c6f63617465642d726573696475616c100022157265646973747269627574696f6e2d706f6c69637922177265646973747269627574652d6361702d6578636573732225616c6c6f636174696f6e2f6672616374696f6e616c2d72656d61696e6465722d746f74616c31022212726174696f6e616c2f6e756d657261746f7210002214726174696f6e616c2f64656e6f6d696e61746f72100222156d656368616e69736d2f726573756c742d68617368204036333432303336313633316236366132616162636239333664386437636562373162643362373234616631396336373939353163393066633262393036356263221c6d656368616e69736d2f76616c69646174696f6e2d726573756c7473300631022206686f6c64733f022208636c61696d2f6964221a70726f2d726174612f726573756c742d686173682d76616c696431022206686f6c64733f022208636c61696d2f6964221770726f2d726174612f6361702d72657370656374696e6731022206686f6c64733f022208636c61696d2f6964221670726f2d726174612f71756f74612d626f756e64656431022206686f6c64733f022208636c61696d2f6964221d70726f2d726174612f726f756e642d74726163652d636f686572656e7431022206686f6c64733f022208636c61696d2f6964221770726f2d726174612f726573696475616c2d76616c696431032206686f6c64733f02220673746174757322096578657263697365642208636c61696d2f6964222770726f2d726174612f63616e6f6e6963616c2d72656d61696e6465722d61737369676e6d656e7422096d6f64756c652f69642207616176652d76332209726571756573746564310120073078416c6963651050220a756e7265616c697a65643100220b706f736974696f6e2f6964200b7368617265642d706f6f6c220c7061727469636970616e7473300120073078416c696365220d61727469666163742f6b696e64221b7969656c642f7061727469616c2d66696c6c2d6465636973696f6e220e736368656d612d76657273696f6e20187061727469616c2d66696c6c2d6465636973696f6e2e7631220f6465636973696f6e2f736f7572636522157969656c642d77697468647261772d736861726564220f736574746c656d656e742d6d6f6465220966756c6c2d66696c6c2210616c6c6f636174696f6e2f73636f706522157368617265642d6c69717569646974792d706f6f6c2211616c6c6f636174696f6e2f646f6d61696e31032205746f6b656e22045553444322096d6f64756c652f69642207616176652d7633220a626c6f636b2d74696d651080a8c3012213616c6c6f636174696f6e2f6f72646572696e67221b6f726967696e616c2d7072696f726974792d617363656e64696e6722136c69717569646974792f617661696c61626c651098012214726573696475616c2f64657374696e6174696f6e221a72656d61696e2d696e2d7368617265642d6c69717569646974792214726573696475616c2f706f6c6963792d726f6f7420403939633839393031656430663164623531663332653564326530613064383563653165303864343665386233353665373766623533653436366234356133356522186c69717569646974792f736368656d612d76657273696f6e201e6c69717569646974792d6275646765742d70726f76656e616e63652e763122186c69717569646974792f736f757263652d637573746f64791098012219616c6c6f636174696f6e2f6566666563746976652d63617073310120073078416c696365105022196c69717569646974792f617661696c61626c652d726174696f3102220d63616e6f6e6963616c2f68657820073078312e307030220e63616e6f6e6963616c2f747970652007666c6f61743634221b616c6c6f636174696f6e2f7072696f726974792d7769746e6573733001310722036b657920073078416c696365220971756575652f6b6579310222116f726967696e616c2d7072696f72697479100022157365636f6e646172792d706f736974696f6e2d696420477368613235363a34353538376134303737376631373432343533363635623235306631633535326266313431326134393138353638373366653661393835666337623861326162220c71756575652f646f6d61696e31032205746f6b656e22045553444322096d6f64756c652d69642207616176652d7633220e6c69717569646974792d706f6f6c22157368617265642d6c69717569646974792d706f6f6c220d6f626c69676174696f6e2d696420073078416c696365220f7072696f726974792d736f75726365310222056669656c64221a706f736974696f6e2f6f726967696e616c2d7072696f72697479220b706f736974696f6e2d696420073078416c69636522116f726967696e616c2d7072696f7269747910002212736f757263652d706f736974696f6e2d6964203c3078416c6963652f64656665727265642f322f7669612f70726f2d726174612d70726f7061676174696f6e2d64326231613737386634376363363133221b6c69717569646974792f6d61726b65742d73746174652d726f6f74204063316230633431346139393037363563353933373164356561393963316638653538313738616535373930303139386232646164653235313462393838613665221b6c69717569646974792f736f757263652d73746174652d726f6f74204065643036313162363839336162333932646261326238623035346535373134623731393839663862333333316430386437353561386130616162353539323935221c6c69717569646974792f6576616c756174696f6e2d636f6e746578743104220261741080a8c3012205746f6b656e22045553444322096d6f64756c652f69642207616176652d763322116170706c69636174696f6e2d6f726465723102220473746570101422086576656e742d69641000221d616c6c6f636174696f6e2f696e766f636174696f6e2d636f6e7465787431082204737465701014220672756e2f696420225931345f726f756e642d74776f2d7368617265642d6c69717569646974792d72756e22086576656e742f69641000220a6576656e742d74696d651080a8c301220b7363656e6172696f2f6964201e5931345f726f756e642d74776f2d7368617265642d6c6971756964697479220b74696d652d636c61696d73310522097369676e65642d617400220a636c61696d2d6e6f7465222a70726f746f636f6c2d74696d652d69732d6e6f742d70726f6f662d6f662d7369676e696e672d74696d65220a6576656e742d74696d651080a8c301220e74696d657374616d7065642d61740022107369676e61747572652d7374617475732208756e7369676e6564220c657865637574696f6e2f6964202c5931345f726f756e642d74776f2d7368617265642d6c69717569646974792d72756e2d657865637574696f6e220e736368656d612d76657273696f6e201e70726f2d726174612d696e766f636174696f6e2d636f6e746578742e7632221d616c6c6f636174696f6e2f726f756e64696e672d7469652d627265616b221b6f726967696e616c2d7072696f726974792d617363656e64696e67221f616c6c6f636174696f6e2f6566666563746976652d6361702d736f7572636522107363656e6172696f2d66697874757265",
+      "decision\/canonical-hash": "sha256:f74ce517c2905ee2caad97cc2b40e062cd774c72de582145c017f8c901a5f371",
+      "decision\/hash": "sha256:f74ce517c2905ee2caad97cc2b40e062cd774c72de582145c017f8c901a5f371",
+      "decision\/id": "partial-fill-f74ce517c2905ee2",
+      "decision\/preimage": "{:allocation\/rounding-tie-break :original-priority-ascending, :haircut {}, :residual\/policy-root \"99c89901ed0f1db51f32e5d2e0a0d85ce1e08d46e8b356e77fb53e466b45a35e\", :artifact\/kind :yield\/partial-fill-decision, :residual\/destination :remain-in-shared-liquidity, :liquidity\/source-custody 76, :participants [\"0xAlice\"], :liquidity\/schema-version \"liquidity-budget-provenance.v1\", :module\/id :aave-v3, :evidence {:allocation-rows [{:effective-cap 40, :key \"0xAlice\", :cap 40, :fill-ratio {:numerator 40, :denominator 40}, :deferred 0, :obligation-id \"0xAlice\", :source-position-id \"0xAlice\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613\", :weight 40, :owed 40, :cap-hit? true, :filled 40, :final-allocation 40}], :unallocated-residual 36N, :total-requested 40, :shortage 0, :schema-version \"partial-fill-decision.v1\", :fill-order [:principal :realized-yield :deferred-yield], :fill-mode :pro-rata, :allocation-detail {:total-allocated 40N, :total-unmet 36N, :remainder 0N}, :rounding-policy :largest-remainder, :allocation-mechanism {:schema-version \"pro-rata-allocation-result.v1\", :mechanism {:id :mechanism\/pro-rata-allocation, :version 1}, :allocation\/id [:shared-withdrawal-allocation [[:shared-withdrawal-row \"0xAlice\" \"0xAlice\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613\" \"0xAlice\"]]], :allocation\/hash \"63420361631b66a2aabcb936d8d7ceb71bd3b724af19c679951c90fc2b9065bc\"}, :residual-reason :rounding-residual-unallocated, :allocation-passes [], :redistribution nil, :allocation-mechanism-evidence {:schema-version \"pro-rata-mechanism-evidence.v1\", :evidence\/id [:pro-rata-mechanism-evidence [:shared-withdrawal-allocation [[:shared-withdrawal-row \"0xAlice\" \"0xAlice\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613\" \"0xAlice\"]]] \"63420361631b66a2aabcb936d8d7ceb71bd3b724af19c679951c90fc2b9065bc\"], :mechanism {:id :mechanism\/pro-rata-allocation, :version 1}, :mechanism\/result {:mechanism {:id :mechanism\/pro-rata-allocation, :version 1}, :unallocated-residual 0N, :tie-break-policy :canonical-row-id, :allocation\/hash \"63420361631b66a2aabcb936d8d7ceb71bd3b724af19c679951c90fc2b9065bc\", :canonical-request {:schema-version \"pro-rata-allocation-request.v1\", :mechanism\/version 1, :allocation\/id [:shared-withdrawal-allocation [[:shared-withdrawal-row \"0xAlice\" \"0xAlice\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613\" \"0xAlice\"]]], :available 76N, :rows [{:row\/id [:shared-withdrawal-row \"0xAlice\" \"0xAlice\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613\" \"0xAlice\"], :obligation\/id \"0xAlice\", :requested 40N, :weight 40N, :cap 40N}], :rounding-policy :largest-remainder, :tie-break-policy :canonical-row-id, :redistribution-policy :redistribute-cap-excess}, :schema-version \"pro-rata-allocation-result.v1\", :rows [{:remainder-rank nil, :effective-cap 40N, :effective-quota #:quota{:numerator 3040N, :denominator 40N}, :fractional-remainder {:remainder-numerator 0, :remainder-denominator 40N}, :floor-allocation 40N, :remainder-unit-awarded? false, :unmet 36N, :weight 40N, :obligation\/id \"0xAlice\", :initial-quota #:quota{:numerator 3040N, :denominator 40N}, :declared-cap 40N, :row\/id [:shared-withdrawal-row \"0xAlice\" \"0xAlice\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613\" \"0xAlice\"], :requested 40N, :allocated 40N}], :request\/hash \"154bf7ba7121dc834f74d953feb524463b3de0eeb93ee6d42566ce15661d73bb\", :allocated-total 40N, :allocation\/id [:shared-withdrawal-allocation [[:shared-withdrawal-row \"0xAlice\" \"0xAlice\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613\" \"0xAlice\"]]], :rounding-policy :largest-remainder, :available 76N, :residual-reason :none, :redistribution-policy :redistribute-cap-excess, :redistribution nil, :allocation\/rounds [{:round\/index 0, :available-at-start 76N, :active-row-ids [[:shared-withdrawal-row \"0xAlice\" \"0xAlice\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613\" \"0xAlice\"]], :active-weight-total 40N, :quotas [{:row\/id [:shared-withdrawal-row \"0xAlice\" \"0xAlice\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613\" \"0xAlice\"], :quota\/numerator 3040N, :quota\/denominator 40N}], :newly-cap-constrained-row-ids [[:shared-withdrawal-row \"0xAlice\" \"0xAlice\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613\" \"0xAlice\"]], :committed-by-cap 40N, :available-after-caps 36N}], :allocation\/fractional-remainder-total #:rational{:numerator 0, :denominator 1}}, :mechanism\/result-hash \"63420361631b66a2aabcb936d8d7ceb71bd3b724af19c679951c90fc2b9065bc\", :mechanism\/validation-results [{:claim\/id :pro-rata\/result-hash-valid, :holds? true} {:claim\/id :pro-rata\/cap-respecting, :holds? true} {:claim\/id :pro-rata\/quota-bounded, :holds? true} {:claim\/id :pro-rata\/round-trace-coherent, :holds? true} {:claim\/id :pro-rata\/residual-valid, :holds? true} {:claim\/id :pro-rata\/canonical-remainder-assignment, :status :exercised, :holds? true}], :evidence\/hash \"ccafc6b58faed39edbea5faa05841d9436702ae51351faa5b7ff6b1900136fa0\"}, :available-liquidity 76}, :schema-version \"partial-fill-decision.v1\", :position\/id \"shared-pool\", :allocation\/invocation-context {:schema-version \"pro-rata-invocation-context.v2\", :run\/id \"Y14_round-two-shared-liquidity-run\", :execution\/id \"Y14_round-two-shared-liquidity-run-execution\", :scenario\/id \"Y14_round-two-shared-liquidity\", :step 10, :event\/id 0, :event-time 1600000, :time-claims {:event-time 1600000, :signed-at nil, :timestamped-at nil, :signature-status :unsigned, :claim-note :protocol-time-is-not-proof-of-signing-time}}, :liquidity\/available 76, :allocation\/scope :shared-liquidity-pool, :allocation\/effective-cap-source :scenario-fixture, :policy {:mode :pro-rata, :fill-order [:principal :realized-yield :deferred-yield], :unrealized-yield-treatment :not-claimable, :residual-treatment :defer, :post-partial-fill-accrual :accrue-residual-as-unrealized, :rounding-policy :largest-remainder, :allocation-ordering :original-priority-ascending, :rounding-tie-break :original-priority-ascending}, :deferred {\"0xAlice\" 0}, :liquidity\/available-ratio 1.0, :decision\/source :yield-withdraw-shared, :allocation\/ordering :original-priority-ascending, :token :USDC, :settlement-mode :full-fill, :allocation\/priority-witness [{:key \"0xAlice\", :obligation-id \"0xAlice\", :source-position-id \"0xAlice\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613\", :original-priority 0, :priority-source {:position-id \"0xAlice\", :field :position\/original-priority}, :queue\/domain {:module-id :aave-v3, :token :USDC, :liquidity-pool :shared-liquidity-pool}, :queue\/key {:original-priority 0, :secondary-position-id \"sha256:45587a40777f1742453665b250f1c552bf1412a491856873fe6a985fc7b8a2ab\"}}], :liquidity\/market-state-root \"c1b0c414a990765c59371d5ea99c1f8e58178ae57900198b2dade2514b988a6e\", :allocation\/domain {:module\/id :aave-v3, :token :USDC, :block-time 1600000}, :requested {\"0xAlice\" 40}, :filled {\"0xAlice\" 40N}, :liquidity\/source-state-root \"ed0611b6893ab392dba2b8b054e5714b71989f8b3331d08d755a8a0aab559295\", :liquidity\/evaluation-context {:module\/id :aave-v3, :token :USDC, :at 1600000, :application-order {:step 10, :event-id 0}}, :unrealized {}, :allocation\/effective-caps {\"0xAlice\" 40}}",
+      "decision\/source": "yield-withdraw-shared",
+      "deferred": {
+        "0xAlice": 0
+      },
+      "evidence": {
+        "allocation-detail": {
+          "remainder": 0,
+          "total-allocated": 40,
+          "total-unmet": 36
+        },
+        "allocation-mechanism": {
+          "allocation\/hash": "63420361631b66a2aabcb936d8d7ceb71bd3b724af19c679951c90fc2b9065bc",
+          "allocation\/id": [
+            "shared-withdrawal-allocation",
+            [
+              [
+                "shared-withdrawal-row",
+                "0xAlice",
+                "0xAlice\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613",
+                "0xAlice"
+              ]
+            ]
+          ],
+          "mechanism": {
+            "id": "mechanism\/pro-rata-allocation",
+            "version": 1
+          },
+          "schema-version": "pro-rata-allocation-result.v1"
+        },
+        "allocation-mechanism-evidence": {
+          "evidence\/hash": "ccafc6b58faed39edbea5faa05841d9436702ae51351faa5b7ff6b1900136fa0",
+          "evidence\/id": [
+            "pro-rata-mechanism-evidence",
+            [
+              "shared-withdrawal-allocation",
+              [
+                [
+                  "shared-withdrawal-row",
+                  "0xAlice",
+                  "0xAlice\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613",
+                  "0xAlice"
+                ]
+              ]
+            ],
+            "63420361631b66a2aabcb936d8d7ceb71bd3b724af19c679951c90fc2b9065bc"
+          ],
+          "mechanism": {
+            "id": "mechanism\/pro-rata-allocation",
+            "version": 1
+          },
+          "mechanism\/result": {
+            "allocated-total": 40,
+            "allocation\/fractional-remainder-total": {
+              "rational\/denominator": 1,
+              "rational\/numerator": 0
+            },
+            "allocation\/hash": "63420361631b66a2aabcb936d8d7ceb71bd3b724af19c679951c90fc2b9065bc",
+            "allocation\/id": [
+              "shared-withdrawal-allocation",
+              [
+                [
+                  "shared-withdrawal-row",
+                  "0xAlice",
+                  "0xAlice\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613",
+                  "0xAlice"
+                ]
+              ]
+            ],
+            "allocation\/rounds": [
+              {
+                "active-row-ids": [
+                  [
+                    "shared-withdrawal-row",
+                    "0xAlice",
+                    "0xAlice\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613",
+                    "0xAlice"
+                  ]
+                ],
+                "active-weight-total": 40,
+                "available-after-caps": 36,
+                "available-at-start": 76,
+                "committed-by-cap": 40,
+                "newly-cap-constrained-row-ids": [
+                  [
+                    "shared-withdrawal-row",
+                    "0xAlice",
+                    "0xAlice\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613",
+                    "0xAlice"
+                  ]
+                ],
+                "quotas": [
+                  {
+                    "quota\/denominator": 40,
+                    "quota\/numerator": 3040,
+                    "row\/id": [
+                      "shared-withdrawal-row",
+                      "0xAlice",
+                      "0xAlice\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613",
+                      "0xAlice"
+                    ]
+                  }
+                ],
+                "round\/index": 0
+              }
+            ],
+            "available": 76,
+            "canonical-request": {
+              "allocation\/id": [
+                "shared-withdrawal-allocation",
+                [
+                  [
+                    "shared-withdrawal-row",
+                    "0xAlice",
+                    "0xAlice\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613",
+                    "0xAlice"
+                  ]
+                ]
+              ],
+              "available": 76,
+              "mechanism\/version": 1,
+              "redistribution-policy": "redistribute-cap-excess",
+              "rounding-policy": "largest-remainder",
+              "rows": [
+                {
+                  "cap": 40,
+                  "obligation\/id": "0xAlice",
+                  "requested": 40,
+                  "row\/id": [
+                    "shared-withdrawal-row",
+                    "0xAlice",
+                    "0xAlice\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613",
+                    "0xAlice"
+                  ],
+                  "weight": 40
+                }
+              ],
+              "schema-version": "pro-rata-allocation-request.v1",
+              "tie-break-policy": "canonical-row-id"
+            },
+            "mechanism": {
+              "id": "mechanism\/pro-rata-allocation",
+              "version": 1
+            },
+            "redistribution": null,
+            "redistribution-policy": "redistribute-cap-excess",
+            "request\/hash": "154bf7ba7121dc834f74d953feb524463b3de0eeb93ee6d42566ce15661d73bb",
+            "residual-reason": "none",
+            "rounding-policy": "largest-remainder",
+            "rows": [
+              {
+                "allocated": 40,
+                "declared-cap": 40,
+                "effective-cap": 40,
+                "effective-quota": {
+                  "quota\/denominator": 40,
+                  "quota\/numerator": 3040
+                },
+                "floor-allocation": 40,
+                "fractional-remainder": {
+                  "remainder-denominator": 40,
+                  "remainder-numerator": 0
+                },
+                "initial-quota": {
+                  "quota\/denominator": 40,
+                  "quota\/numerator": 3040
+                },
+                "obligation\/id": "0xAlice",
+                "remainder-rank": null,
+                "remainder-unit-awarded?": false,
+                "requested": 40,
+                "row\/id": [
+                  "shared-withdrawal-row",
+                  "0xAlice",
+                  "0xAlice\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613",
+                  "0xAlice"
+                ],
+                "unmet": 36,
+                "weight": 40
+              }
+            ],
+            "schema-version": "pro-rata-allocation-result.v1",
+            "tie-break-policy": "canonical-row-id",
+            "unallocated-residual": 0
+          },
+          "mechanism\/result-hash": "63420361631b66a2aabcb936d8d7ceb71bd3b724af19c679951c90fc2b9065bc",
+          "mechanism\/validation-results": [
+            {
+              "claim\/id": "pro-rata\/result-hash-valid",
+              "holds?": true
+            },
+            {
+              "claim\/id": "pro-rata\/cap-respecting",
+              "holds?": true
+            },
+            {
+              "claim\/id": "pro-rata\/quota-bounded",
+              "holds?": true
+            },
+            {
+              "claim\/id": "pro-rata\/round-trace-coherent",
+              "holds?": true
+            },
+            {
+              "claim\/id": "pro-rata\/residual-valid",
+              "holds?": true
+            },
+            {
+              "claim\/id": "pro-rata\/canonical-remainder-assignment",
+              "holds?": true,
+              "status": "exercised"
+            }
+          ],
+          "schema-version": "pro-rata-mechanism-evidence.v1"
+        },
+        "allocation-passes": [],
+        "allocation-rows": [
+          {
+            "cap": 40,
+            "cap-hit?": true,
+            "deferred": 0,
+            "effective-cap": 40,
+            "fill-ratio": {
+              "denominator": 40,
+              "numerator": 40
+            },
+            "filled": 40,
+            "final-allocation": 40,
+            "key": "0xAlice",
+            "obligation-id": "0xAlice",
+            "owed": 40,
+            "source-position-id": "0xAlice\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613",
+            "weight": 40
+          }
+        ],
+        "available-liquidity": 76,
+        "fill-mode": "pro-rata",
+        "fill-order": [
+          "principal",
+          "realized-yield",
+          "deferred-yield"
+        ],
+        "redistribution": null,
+        "residual-reason": "rounding-residual-unallocated",
+        "rounding-policy": "largest-remainder",
+        "schema-version": "partial-fill-decision.v1",
+        "shortage": 0,
+        "total-requested": 40,
+        "unallocated-residual": 36
+      },
+      "filled": {
+        "0xAlice": 40
+      },
+      "haircut": {},
+      "liquidity\/available": 76,
+      "liquidity\/available-ratio": {
+        "$type": "float64",
+        "$hex": "0x1.0p0"
+      },
+      "liquidity\/evaluation-context": {
+        "application-order": {
+          "event-id": 0,
+          "step": 10
+        },
+        "at": 1600000,
+        "module\/id": "aave-v3",
+        "token": "USDC"
+      },
+      "liquidity\/market-state-root": "c1b0c414a990765c59371d5ea99c1f8e58178ae57900198b2dade2514b988a6e",
+      "liquidity\/schema-version": "liquidity-budget-provenance.v1",
+      "liquidity\/source-custody": 76,
+      "liquidity\/source-state-root": "ed0611b6893ab392dba2b8b054e5714b71989f8b3331d08d755a8a0aab559295",
+      "module\/id": "aave-v3",
+      "participants": [
+        "0xAlice"
+      ],
+      "policy": {
+        "allocation-ordering": "original-priority-ascending",
+        "fill-order": [
+          "principal",
+          "realized-yield",
+          "deferred-yield"
+        ],
+        "mode": "pro-rata",
+        "post-partial-fill-accrual": "accrue-residual-as-unrealized",
+        "residual-treatment": "defer",
+        "rounding-policy": "largest-remainder",
+        "rounding-tie-break": "original-priority-ascending",
+        "unrealized-yield-treatment": "not-claimable"
+      },
+      "position\/id": "shared-pool",
+      "requested": {
+        "0xAlice": 40
+      },
+      "residual\/destination": "remain-in-shared-liquidity",
+      "residual\/policy-root": "99c89901ed0f1db51f32e5d2e0a0d85ce1e08d46e8b356e77fb53e466b45a35e",
+      "schema-version": "partial-fill-decision.v1",
+      "settlement-mode": "full-fill",
+      "token": "USDC",
+      "unrealized": {}
+    },
+    "withdraw\/pro-rata-propagation": {
+      "accounting-entries": [
+        {
+          "account": "shared-liquidity",
+          "delta": -40,
+          "entry\/type": "debit",
+          "token": "USDC"
+        },
+        {
+          "account": "withdrawn",
+          "delta": 40,
+          "entry\/type": "credit",
+          "obligation-id": "0xAlice",
+          "participant-id": "0xAlice",
+          "token": "USDC"
+        }
+      ],
+      "accounting-entry-set-hash": "sha256:0e97d627ec016444e6fbf92df739afd49589934f2da60bdb2c141c9d6aa0e4be",
+      "allocation-kind": "shared-withdrawal-shortfall",
+      "allocation\/invocation-context": {
+        "event-time": 1600000,
+        "event\/id": 0,
+        "execution\/id": "Y14_round-two-shared-liquidity-run-execution",
+        "run\/id": "Y14_round-two-shared-liquidity-run",
+        "scenario\/id": "Y14_round-two-shared-liquidity",
+        "schema-version": "pro-rata-invocation-context.v2",
+        "step": 10,
+        "time-claims": {
+          "claim-note": "protocol-time-is-not-proof-of-signing-time",
+          "event-time": 1600000,
+          "signature-status": "unsigned",
+          "signed-at": null,
+          "timestamped-at": null
+        }
+      },
+      "allocation\/reference": {
+        "allocation\/hash": "63420361631b66a2aabcb936d8d7ceb71bd3b724af19c679951c90fc2b9065bc",
+        "allocation\/id": [
+          "shared-withdrawal-allocation",
+          [
+            [
+              "shared-withdrawal-row",
+              "0xAlice",
+              "0xAlice\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613",
+              "0xAlice"
+            ]
+          ]
+        ],
+        "mechanism": {
+          "id": "mechanism\/pro-rata-allocation",
+          "version": 1
+        },
+        "mechanism-evidence": {
+          "allocation\/hash": "63420361631b66a2aabcb936d8d7ceb71bd3b724af19c679951c90fc2b9065bc",
+          "allocation\/id": [
+            "shared-withdrawal-allocation",
+            [
+              [
+                "shared-withdrawal-row",
+                "0xAlice",
+                "0xAlice\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613",
+                "0xAlice"
+              ]
+            ]
+          ],
+          "evidence\/hash": "ccafc6b58faed39edbea5faa05841d9436702ae51351faa5b7ff6b1900136fa0",
+          "evidence\/id": [
+            "pro-rata-mechanism-evidence",
+            [
+              "shared-withdrawal-allocation",
+              [
+                [
+                  "shared-withdrawal-row",
+                  "0xAlice",
+                  "0xAlice\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613",
+                  "0xAlice"
+                ]
+              ]
+            ],
+            "63420361631b66a2aabcb936d8d7ceb71bd3b724af19c679951c90fc2b9065bc"
+          ],
+          "mechanism": {
+            "id": "mechanism\/pro-rata-allocation",
+            "version": 1
+          },
+          "schema-version": "pro-rata-mechanism-evidence-reference.v1"
+        },
+        "schema-version": "pro-rata-allocation-reference.v1",
+        "source-evidence": {
+          "artifact\/hash": "sha256:f74ce517c2905ee2caad97cc2b40e062cd774c72de582145c017f8c901a5f371",
+          "artifact\/id": "partial-fill-f74ce517c2905ee2"
+        }
+      },
+      "application\/base-propagation": {
+        "accounting-entries": [
+          {
+            "account": "shared-liquidity",
+            "delta": -40,
+            "entry\/type": "debit",
+            "token": "USDC"
+          },
+          {
+            "account": "withdrawn",
+            "delta": 40,
+            "entry\/type": "credit",
+            "obligation-id": "0xAlice",
+            "participant-id": "0xAlice",
+            "token": "USDC"
+          }
+        ],
+        "accounting-entry-set-hash": "sha256:0e97d627ec016444e6fbf92df739afd49589934f2da60bdb2c141c9d6aa0e4be",
+        "allocation-kind": "shared-withdrawal-shortfall",
+        "allocation\/invocation-context": {
+          "event-time": 1600000,
+          "event\/id": 0,
+          "execution\/id": "Y14_round-two-shared-liquidity-run-execution",
+          "run\/id": "Y14_round-two-shared-liquidity-run",
+          "scenario\/id": "Y14_round-two-shared-liquidity",
+          "schema-version": "pro-rata-invocation-context.v2",
+          "step": 10,
+          "time-claims": {
+            "claim-note": "protocol-time-is-not-proof-of-signing-time",
+            "event-time": 1600000,
+            "signature-status": "unsigned",
+            "signed-at": null,
+            "timestamped-at": null
+          }
+        },
+        "allocation\/reference": {
+          "allocation\/hash": "63420361631b66a2aabcb936d8d7ceb71bd3b724af19c679951c90fc2b9065bc",
+          "allocation\/id": [
+            "shared-withdrawal-allocation",
+            [
+              [
+                "shared-withdrawal-row",
+                "0xAlice",
+                "0xAlice\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613",
+                "0xAlice"
+              ]
+            ]
+          ],
+          "mechanism": {
+            "id": "mechanism\/pro-rata-allocation",
+            "version": 1
+          },
+          "mechanism-evidence": {
+            "allocation\/hash": "63420361631b66a2aabcb936d8d7ceb71bd3b724af19c679951c90fc2b9065bc",
+            "allocation\/id": [
+              "shared-withdrawal-allocation",
+              [
+                [
+                  "shared-withdrawal-row",
+                  "0xAlice",
+                  "0xAlice\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613",
+                  "0xAlice"
+                ]
+              ]
+            ],
+            "evidence\/hash": "ccafc6b58faed39edbea5faa05841d9436702ae51351faa5b7ff6b1900136fa0",
+            "evidence\/id": [
+              "pro-rata-mechanism-evidence",
+              [
+                "shared-withdrawal-allocation",
+                [
+                  [
+                    "shared-withdrawal-row",
+                    "0xAlice",
+                    "0xAlice\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613",
+                    "0xAlice"
+                  ]
+                ]
+              ],
+              "63420361631b66a2aabcb936d8d7ceb71bd3b724af19c679951c90fc2b9065bc"
+            ],
+            "mechanism": {
+              "id": "mechanism\/pro-rata-allocation",
+              "version": 1
+            },
+            "schema-version": "pro-rata-mechanism-evidence-reference.v1"
+          },
+          "schema-version": "pro-rata-allocation-reference.v1",
+          "source-evidence": {
+            "artifact\/hash": "sha256:f74ce517c2905ee2caad97cc2b40e062cd774c72de582145c017f8c901a5f371",
+            "artifact\/id": "partial-fill-f74ce517c2905ee2"
+          }
+        },
+        "applications": [
+          {
+            "accounting-entry": {
+              "account": [
+                "participant",
+                "0xAlice",
+                "withdrawn"
+              ],
+              "delta": 40
+            },
+            "allocation-applied": true,
+            "apparent-application": {
+              "accounting-delta": 40,
+              "application-key": [
+                "pro-rata-propagation",
+                "partial-fill-f74ce517c2905ee2",
+                "sha256:f74ce517c2905ee2caad97cc2b40e062cd774c72de582145c017f8c901a5f371",
+                "sha256:bc8a2f2f9e7e9f6e33cfaf948907bc32e3bb3a509d5503afc764dc302caadc05"
+              ],
+              "applied-at-step": 10
+            },
+            "fulfilled": 40,
+            "participant-id": "0xAlice",
+            "shortfall": {
+              "amount": 0,
+              "classification": "deferred",
+              "next-position-ref": null
+            }
+          }
+        ],
+        "calculation-ref": "partial-fill-f74ce517c2905ee2",
+        "module\/id": "aave-v3",
+        "outcome-ref": "sha256:f74ce517c2905ee2caad97cc2b40e062cd774c72de582145c017f8c901a5f371",
+        "participants": [
+          {
+            "allocation-applied": true,
+            "deferred": 0,
+            "effective-cap": 40,
+            "eligible-obligation": 40,
+            "final-allocation": 40,
+            "fulfilled": 40,
+            "initial-allocation": 0,
+            "next-position": null,
+            "obligation-after": 0,
+            "obligation-before": 40,
+            "origin": {
+              "calculation-id": "partial-fill-f74ce517c2905ee2",
+              "obligation-id": "0xAlice",
+              "participant-id": "0xAlice",
+              "sequence": 1,
+              "source-position-id": "0xAlice\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613"
+            },
+            "participant-id": "0xAlice",
+            "position-status": "fulfilled",
+            "redistributed-in": 40,
+            "unmet": 0,
+            "waived": 0
+          }
+        ],
+        "policy-selection": {
+          "requested-policy-id": null,
+          "resolved-policy-id": "shared-withdrawal-propagation",
+          "selection-source": "runtime-default"
+        },
+        "propagation": {
+          "idempotency-key": [
+            "pro-rata-propagation",
+            "partial-fill-f74ce517c2905ee2",
+            "sha256:f74ce517c2905ee2caad97cc2b40e062cd774c72de582145c017f8c901a5f371",
+            "sha256:bc8a2f2f9e7e9f6e33cfaf948907bc32e3bb3a509d5503afc764dc302caadc05"
+          ],
+          "next-state": "withdrawal-claims",
+          "policy": "defer-shortfall",
+          "reallocation-eligible?": true,
+          "rounding-propagation-policy": "independent-rounds"
+        },
+        "propagation-policy": {
+          "policy\/hash": "sha256:bc8a2f2f9e7e9f6e33cfaf948907bc32e3bb3a509d5503afc764dc302caadc05",
+          "policy\/id": "shared-withdrawal-propagation",
+          "policy\/snapshot": {
+            "accounting-contract": {
+              "deferred-position-account": "deferred-withdrawal",
+              "participant-credit-account": "withdrawn",
+              "source-account": "shared-liquidity"
+            },
+            "deferred": {
+              "max-lineage-round": 255,
+              "supported-classes": [
+                "liquidity-shortfall"
+              ]
+            },
+            "fulfilled-position": {
+              "terminal-state": "closed"
+            },
+            "idempotency": {
+              "identity-components": [
+                "calculation-id",
+                "outcome-hash",
+                "policy-hash"
+              ]
+            },
+            "policy\/domain": "shared-withdrawal",
+            "policy\/id": "shared-withdrawal-propagation",
+            "policy\/version": 1,
+            "priority": {
+              "propagation-policy": "preserve-original"
+            },
+            "residual-liquidity": {
+              "destination": "remain-in-shared-liquidity"
+            },
+            "rounding": {
+              "propagation-policy": "independent-rounds"
+            },
+            "schema-version": "pro-rata-propagation-policy.v1",
+            "shortfall": {
+              "classification": "deferred",
+              "deferral-duration-seconds": 2592000,
+              "next-position\/eligibility": "later-liquidity",
+              "next-position\/type": "deferred-withdrawal",
+              "next-round-weight-policy": "residual-entitlement"
+            }
+          },
+          "policy\/version": 1,
+          "schema-version": "pro-rata-propagation-policy.v1"
+        },
+        "propagation\/hash": "sha256:26bf40b1965ccfcf9d5349a5ac7dffa99f1e2a8c2abce4ecc9ff50c1c003d156",
+        "propagation\/id": "pro-rata-propagation-26bf40b1965ccfcf",
+        "reconciliation": {
+          "accounting-reconciled?": true,
+          "all-allocations-applied": true,
+          "allocation-applied?": true,
+          "capacity-reconciled?": true,
+          "residual-reconciled?": true,
+          "shortfalls-preserved?": true
+        },
+        "residual": {
+          "amount": 36,
+          "destination": "remain-in-shared-liquidity",
+          "reason": "rounding-residual-unallocated"
+        },
+        "schema-version": "pro-rata-propagation.v2",
+        "status": "committed",
+        "summary": {
+          "all-allocations-applied": true,
+          "allocated": 40,
+          "available": 76,
+          "deferred": 0,
+          "eligible-obligation": 40,
+          "fulfilled": 40,
+          "obligation-after": 0,
+          "obligation-before": 40,
+          "residual-reason": "rounding-residual-unallocated",
+          "unallocated-residual": 36,
+          "unmet": 0,
+          "waived": 0
+        },
+        "token": "USDC"
+      },
+      "application\/preconditions": [
+        {
+          "classification": "eligible-deferred-request",
+          "deferred-current-amount": 40,
+          "deferred-position-hash": "sha256:eaa01252b19043024781402f1167ec13a08a0b18beb20caa46b56783f74b3a95",
+          "deferred-position-id": "0xAlice\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613",
+          "eligible-obligation": 40,
+          "module-id": "aave-v3",
+          "obligation-id": "0xAlice",
+          "original-priority": 0,
+          "owner-id": "0xAlice",
+          "participant-id": "0xAlice",
+          "position-hash": "sha256:b89b084aff1093b355a605a6cd4e108456d71c7b09f4cca9c49240496d437775",
+          "position-id": "0xAlice",
+          "root-obligation-id": "0xAlice",
+          "schema-version": "pro-rata-application-precondition.v1",
+          "source-position-id": "0xAlice\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613",
+          "status": "unwinding",
+          "token": "USDC"
+        }
+      ],
+      "application\/preconditions-hash": "sha256:03524b99a55176f36ad97caf8f9f40875b142bdec49cf3e293ba6559269c45a7",
+      "application\/time-claims": {
+        "captured-at": null,
+        "claim-note": "protocol-time-is-not-proof-of-signing-time",
+        "event-time": 1600000,
+        "execution-order": {
+          "event-id": 0,
+          "execution-id": "Y14_round-two-shared-liquidity-run-execution",
+          "run-id": "Y14_round-two-shared-liquidity-run",
+          "scenario-id": "Y14_round-two-shared-liquidity",
+          "schema-version": "pro-rata-application-order.v2",
+          "step": 10
+        },
+        "schema-version": "pro-rata-time-claims.v1",
+        "signature-status": "unsigned",
+        "signed-at": null,
+        "timestamped-at": null
+      },
+      "applications": [
+        {
+          "accounting-entry": {
+            "account": [
+              "participant",
+              "0xAlice",
+              "withdrawn"
+            ],
+            "delta": 40
+          },
+          "allocation-applied": true,
+          "apparent-application": {
+            "accounting-delta": 40,
+            "application-key": [
+              "pro-rata-propagation",
+              "partial-fill-f74ce517c2905ee2",
+              "sha256:f74ce517c2905ee2caad97cc2b40e062cd774c72de582145c017f8c901a5f371",
+              "sha256:bc8a2f2f9e7e9f6e33cfaf948907bc32e3bb3a509d5503afc764dc302caadc05"
+            ],
+            "applied-at-step": 10
+          },
+          "fulfilled": 40,
+          "participant-id": "0xAlice",
+          "shortfall": {
+            "amount": 0,
+            "classification": "deferred",
+            "next-position-ref": null
+          }
+        }
+      ],
+      "calculation-ref": "partial-fill-f74ce517c2905ee2",
+      "module\/id": "aave-v3",
+      "outcome-ref": "sha256:f74ce517c2905ee2caad97cc2b40e062cd774c72de582145c017f8c901a5f371",
+      "participants": [
+        {
+          "allocation-applied": true,
+          "deferred": 0,
+          "effective-cap": 40,
+          "eligible-obligation": 40,
+          "final-allocation": 40,
+          "fulfilled": 40,
+          "initial-allocation": 0,
+          "next-position": null,
+          "obligation-after": 0,
+          "obligation-before": 40,
+          "origin": {
+            "calculation-id": "partial-fill-f74ce517c2905ee2",
+            "obligation-id": "0xAlice",
+            "participant-id": "0xAlice",
+            "sequence": 1,
+            "source-position-id": "0xAlice\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613"
+          },
+          "participant-id": "0xAlice",
+          "position-status": "fulfilled",
+          "redistributed-in": 40,
+          "unmet": 0,
+          "waived": 0
+        }
+      ],
+      "policy-selection": {
+        "requested-policy-id": null,
+        "resolved-policy-id": "shared-withdrawal-propagation",
+        "selection-source": "runtime-default"
+      },
+      "propagation": {
+        "idempotency-key": [
+          "pro-rata-propagation",
+          "partial-fill-f74ce517c2905ee2",
+          "sha256:f74ce517c2905ee2caad97cc2b40e062cd774c72de582145c017f8c901a5f371",
+          "sha256:bc8a2f2f9e7e9f6e33cfaf948907bc32e3bb3a509d5503afc764dc302caadc05"
+        ],
+        "next-state": "withdrawal-claims",
+        "policy": "defer-shortfall",
+        "reallocation-eligible?": true,
+        "rounding-propagation-policy": "independent-rounds"
+      },
+      "propagation-policy": {
+        "policy\/hash": "sha256:bc8a2f2f9e7e9f6e33cfaf948907bc32e3bb3a509d5503afc764dc302caadc05",
+        "policy\/id": "shared-withdrawal-propagation",
+        "policy\/snapshot": {
+          "accounting-contract": {
+            "deferred-position-account": "deferred-withdrawal",
+            "participant-credit-account": "withdrawn",
+            "source-account": "shared-liquidity"
+          },
+          "deferred": {
+            "max-lineage-round": 255,
+            "supported-classes": [
+              "liquidity-shortfall"
+            ]
+          },
+          "fulfilled-position": {
+            "terminal-state": "closed"
+          },
+          "idempotency": {
+            "identity-components": [
+              "calculation-id",
+              "outcome-hash",
+              "policy-hash"
+            ]
+          },
+          "policy\/domain": "shared-withdrawal",
+          "policy\/id": "shared-withdrawal-propagation",
+          "policy\/version": 1,
+          "priority": {
+            "propagation-policy": "preserve-original"
+          },
+          "residual-liquidity": {
+            "destination": "remain-in-shared-liquidity"
+          },
+          "rounding": {
+            "propagation-policy": "independent-rounds"
+          },
+          "schema-version": "pro-rata-propagation-policy.v1",
+          "shortfall": {
+            "classification": "deferred",
+            "deferral-duration-seconds": 2592000,
+            "next-position\/eligibility": "later-liquidity",
+            "next-position\/type": "deferred-withdrawal",
+            "next-round-weight-policy": "residual-entitlement"
+          }
+        },
+        "policy\/version": 1,
+        "schema-version": "pro-rata-propagation-policy.v1"
+      },
+      "propagation\/content-hash": "sha256:fe44c4416afd97b54775470e9c97ba378cc275b42dbe4bf0c440f378768e5614",
+      "propagation\/hash": "sha256:26bf40b1965ccfcf9d5349a5ac7dffa99f1e2a8c2abce4ecc9ff50c1c003d156",
+      "propagation\/id": "pro-rata-propagation-26bf40b1965ccfcf",
+      "reconciliation": {
+        "accounting-reconciled?": true,
+        "all-allocations-applied": true,
+        "allocation-applied?": true,
+        "capacity-reconciled?": true,
+        "residual-reconciled?": true,
+        "shortfalls-preserved?": true
+      },
+      "residual": {
+        "amount": 36,
+        "destination": "remain-in-shared-liquidity",
+        "reason": "rounding-residual-unallocated"
+      },
+      "schema-version": "pro-rata-propagation.v2",
+      "status": "committed",
+      "summary": {
+        "all-allocations-applied": true,
+        "allocated": 40,
+        "available": 76,
+        "deferred": 0,
+        "eligible-obligation": 40,
+        "fulfilled": 40,
+        "obligation-after": 0,
+        "obligation-before": 40,
+        "residual-reason": "rounding-residual-unallocated",
+        "unallocated-residual": 36,
+        "unmet": 0,
+        "waived": 0
+      },
+      "token": "USDC"
+    },
+    "withdraw\/pro-rata-propagation-policy": {
+      "policy\/hash": "sha256:bc8a2f2f9e7e9f6e33cfaf948907bc32e3bb3a509d5503afc764dc302caadc05",
+      "policy\/id": "shared-withdrawal-propagation",
+      "policy\/snapshot": {
+        "accounting-contract": {
+          "deferred-position-account": "deferred-withdrawal",
+          "participant-credit-account": "withdrawn",
+          "source-account": "shared-liquidity"
+        },
+        "deferred": {
+          "max-lineage-round": 255,
+          "supported-classes": [
+            "liquidity-shortfall"
+          ]
+        },
+        "fulfilled-position": {
+          "terminal-state": "closed"
+        },
+        "idempotency": {
+          "identity-components": [
+            "calculation-id",
+            "outcome-hash",
+            "policy-hash"
+          ]
+        },
+        "policy\/domain": "shared-withdrawal",
+        "policy\/id": "shared-withdrawal-propagation",
+        "policy\/version": 1,
+        "priority": {
+          "propagation-policy": "preserve-original"
+        },
+        "residual-liquidity": {
+          "destination": "remain-in-shared-liquidity"
+        },
+        "rounding": {
+          "propagation-policy": "independent-rounds"
+        },
+        "schema-version": "pro-rata-propagation-policy.v1",
+        "shortfall": {
+          "classification": "deferred",
+          "deferral-duration-seconds": 2592000,
+          "next-position\/eligibility": "later-liquidity",
+          "next-position\/type": "deferred-withdrawal",
+          "next-round-weight-policy": "residual-entitlement"
+        }
+      },
+      "policy\/version": 1,
+      "schema-version": "pro-rata-propagation-policy.v1"
+    }
+  },
+  "post-state": {
+    "withdraw\/after-positions": {
+      "0xAlice": {
+        "accrual-dust-remainder": {
+          "$type": "ratio",
+          "$numerator": 0,
+          "$denominator": 1
+        },
+        "capital-event-affected?": false,
+        "cumulative-fulfilled": 100,
+        "current-index": 1,
+        "current-value": 100,
+        "deferred-position-history": {
+          "0xAlice\/deferred\/1\/via\/pro-rata-propagation-bb1fed62a8854a82": {
+            "deferred\/class": "liquidity-shortfall",
+            "deferred\/lineage-root": "sha256:45587a40777f1742453665b250f1c552bf1412a491856873fe6a985fc7b8a2ab",
+            "deferred\/original-position": {
+              "module-id": "aave-v3",
+              "original-priority": 0,
+              "owner-id": "0xAlice",
+              "position-id": "0xAlice",
+              "root-obligation-id": "0xAlice",
+              "schema-version": "yield-lineage-origin.v1",
+              "token": "USDC"
+            },
+            "deferred\/predecessor-hash": "sha256:773654e4980515176a5a65e7ddbf65f8b4e014edf204ffaaf5f18f0c9e5dd693",
+            "position\/closed-by-propagation-id": "pro-rata-propagation-d2b1a778f47cc613",
+            "position\/closed-by-transition-hash": "sha256:8251a7e83378481f767bbe3fe0581eaa643a0283f93d06e8fba6e0030cc99385",
+            "position\/closed-event-time": 1400000,
+            "position\/closed-from-amount": 70,
+            "position\/closed-order": {
+              "event-id": 0,
+              "execution-id": "Y14_round-two-shared-liquidity-run-execution",
+              "run-id": "Y14_round-two-shared-liquidity-run",
+              "scenario-id": "Y14_round-two-shared-liquidity",
+              "schema-version": "pro-rata-application-order.v2",
+              "step": 8
+            },
+            "position\/created-by-transition-hash": "sha256:ea910e1a64d3641d231864c9a35869def0fcb82960fc43207f12001bb12a296c",
+            "position\/created-event-time": 1200000,
+            "position\/created-order": {
+              "event-id": 0,
+              "execution-id": "Y14_round-two-shared-liquidity-run-execution",
+              "run-id": "Y14_round-two-shared-liquidity-run",
+              "scenario-id": "Y14_round-two-shared-liquidity",
+              "schema-version": "pro-rata-application-order.v2",
+              "step": 6
+            },
+            "position\/cumulative-fulfilled": 30,
+            "position\/current-amount": 0,
+            "position\/deadline-ts": 3792000,
+            "position\/eligibility": "later-liquidity",
+            "position\/id": "0xAlice\/deferred\/1\/via\/pro-rata-propagation-bb1fed62a8854a82",
+            "position\/origin-propagation-id": "pro-rata-propagation-bb1fed62a8854a82",
+            "position\/original-obligation": 100,
+            "position\/original-priority": 0,
+            "position\/original-priority-source": "from-precondition",
+            "position\/parent-hash": "sha256:773654e4980515176a5a65e7ddbf65f8b4e014edf204ffaaf5f18f0c9e5dd693",
+            "position\/parent-id": "0xAlice",
+            "position\/participant-id": "0xAlice",
+            "position\/pre-closure-hash": "sha256:8a50f6f9932705b6d5dccafcf1a8219adccc66f5b974d37175be12dbc5c3b2f0",
+            "position\/pre-closure-snapshot": {
+              "deferred\/class": "liquidity-shortfall",
+              "deferred\/lineage-root": "sha256:45587a40777f1742453665b250f1c552bf1412a491856873fe6a985fc7b8a2ab",
+              "deferred\/original-position": {
+                "module-id": "aave-v3",
+                "original-priority": 0,
+                "owner-id": "0xAlice",
+                "position-id": "0xAlice",
+                "root-obligation-id": "0xAlice",
+                "schema-version": "yield-lineage-origin.v1",
+                "token": "USDC"
+              },
+              "deferred\/predecessor-hash": "sha256:773654e4980515176a5a65e7ddbf65f8b4e014edf204ffaaf5f18f0c9e5dd693",
+              "position\/created-by-transition-hash": "sha256:ea910e1a64d3641d231864c9a35869def0fcb82960fc43207f12001bb12a296c",
+              "position\/created-event-time": 1200000,
+              "position\/created-order": {
+                "event-id": 0,
+                "execution-id": "Y14_round-two-shared-liquidity-run-execution",
+                "run-id": "Y14_round-two-shared-liquidity-run",
+                "scenario-id": "Y14_round-two-shared-liquidity",
+                "schema-version": "pro-rata-application-order.v2",
+                "step": 6
+              },
+              "position\/cumulative-fulfilled": 30,
+              "position\/current-amount": 70,
+              "position\/deadline-ts": 3792000,
+              "position\/eligibility": "later-liquidity",
+              "position\/id": "0xAlice\/deferred\/1\/via\/pro-rata-propagation-bb1fed62a8854a82",
+              "position\/origin-propagation-id": "pro-rata-propagation-bb1fed62a8854a82",
+              "position\/original-obligation": 100,
+              "position\/original-priority": 0,
+              "position\/original-priority-source": "from-precondition",
+              "position\/parent-hash": "sha256:773654e4980515176a5a65e7ddbf65f8b4e014edf204ffaaf5f18f0c9e5dd693",
+              "position\/parent-id": "0xAlice",
+              "position\/participant-id": "0xAlice",
+              "position\/root-obligation-id": "0xAlice",
+              "position\/round": 1,
+              "position\/status": "active",
+              "position\/token": "USDC",
+              "position\/type": "deferred-withdrawal"
+            },
+            "position\/root-obligation-id": "0xAlice",
+            "position\/round": 1,
+            "position\/status": "closed",
+            "position\/successor-id": "0xAlice\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613",
+            "position\/token": "USDC",
+            "position\/type": "deferred-withdrawal",
+            "schema-version": "deferred-position-closure.v1"
+          },
+          "0xAlice\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613": {
+            "deferred\/class": "liquidity-shortfall",
+            "deferred\/lineage-root": "sha256:45587a40777f1742453665b250f1c552bf1412a491856873fe6a985fc7b8a2ab",
+            "deferred\/original-position": {
+              "module-id": "aave-v3",
+              "original-priority": 0,
+              "owner-id": "0xAlice",
+              "position-id": "0xAlice",
+              "root-obligation-id": "0xAlice",
+              "schema-version": "yield-lineage-origin.v1",
+              "token": "USDC"
+            },
+            "deferred\/predecessor-hash": "sha256:8a50f6f9932705b6d5dccafcf1a8219adccc66f5b974d37175be12dbc5c3b2f0",
+            "position\/closed-by-propagation-id": "pro-rata-propagation-26bf40b1965ccfcf",
+            "position\/closed-by-transition-hash": "sha256:f945a3e45fdf5964d0cbbdc2839ea169cd5dc26f26de011f0f98138fc9489b78",
+            "position\/closed-event-time": 1600000,
+            "position\/closed-from-amount": 40,
+            "position\/closed-order": {
+              "event-id": 0,
+              "execution-id": "Y14_round-two-shared-liquidity-run-execution",
+              "run-id": "Y14_round-two-shared-liquidity-run",
+              "scenario-id": "Y14_round-two-shared-liquidity",
+              "schema-version": "pro-rata-application-order.v2",
+              "step": 10
+            },
+            "position\/created-by-transition-hash": "sha256:8251a7e83378481f767bbe3fe0581eaa643a0283f93d06e8fba6e0030cc99385",
+            "position\/created-event-time": 1400000,
+            "position\/created-order": {
+              "event-id": 0,
+              "execution-id": "Y14_round-two-shared-liquidity-run-execution",
+              "run-id": "Y14_round-two-shared-liquidity-run",
+              "scenario-id": "Y14_round-two-shared-liquidity",
+              "schema-version": "pro-rata-application-order.v2",
+              "step": 8
+            },
+            "position\/cumulative-fulfilled": 60,
+            "position\/current-amount": 0,
+            "position\/deadline-ts": 3992000,
+            "position\/eligibility": "later-liquidity",
+            "position\/id": "0xAlice\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613",
+            "position\/origin-propagation-id": "pro-rata-propagation-d2b1a778f47cc613",
+            "position\/original-obligation": 100,
+            "position\/original-priority": 0,
+            "position\/original-priority-source": "inherited-from-prior-lineage",
+            "position\/parent-hash": "sha256:8a50f6f9932705b6d5dccafcf1a8219adccc66f5b974d37175be12dbc5c3b2f0",
+            "position\/parent-id": "0xAlice\/deferred\/1\/via\/pro-rata-propagation-bb1fed62a8854a82",
+            "position\/participant-id": "0xAlice",
+            "position\/pre-closure-hash": "sha256:eaa01252b19043024781402f1167ec13a08a0b18beb20caa46b56783f74b3a95",
+            "position\/pre-closure-snapshot": {
+              "deferred\/class": "liquidity-shortfall",
+              "deferred\/lineage-root": "sha256:45587a40777f1742453665b250f1c552bf1412a491856873fe6a985fc7b8a2ab",
+              "deferred\/original-position": {
+                "module-id": "aave-v3",
+                "original-priority": 0,
+                "owner-id": "0xAlice",
+                "position-id": "0xAlice",
+                "root-obligation-id": "0xAlice",
+                "schema-version": "yield-lineage-origin.v1",
+                "token": "USDC"
+              },
+              "deferred\/predecessor-hash": "sha256:8a50f6f9932705b6d5dccafcf1a8219adccc66f5b974d37175be12dbc5c3b2f0",
+              "position\/created-by-transition-hash": "sha256:8251a7e83378481f767bbe3fe0581eaa643a0283f93d06e8fba6e0030cc99385",
+              "position\/created-event-time": 1400000,
+              "position\/created-order": {
+                "event-id": 0,
+                "execution-id": "Y14_round-two-shared-liquidity-run-execution",
+                "run-id": "Y14_round-two-shared-liquidity-run",
+                "scenario-id": "Y14_round-two-shared-liquidity",
+                "schema-version": "pro-rata-application-order.v2",
+                "step": 8
+              },
+              "position\/cumulative-fulfilled": 60,
+              "position\/current-amount": 40,
+              "position\/deadline-ts": 3992000,
+              "position\/eligibility": "later-liquidity",
+              "position\/id": "0xAlice\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613",
+              "position\/origin-propagation-id": "pro-rata-propagation-d2b1a778f47cc613",
+              "position\/original-obligation": 100,
+              "position\/original-priority": 0,
+              "position\/original-priority-source": "inherited-from-prior-lineage",
+              "position\/parent-hash": "sha256:8a50f6f9932705b6d5dccafcf1a8219adccc66f5b974d37175be12dbc5c3b2f0",
+              "position\/parent-id": "0xAlice\/deferred\/1\/via\/pro-rata-propagation-bb1fed62a8854a82",
+              "position\/participant-id": "0xAlice",
+              "position\/root-obligation-id": "0xAlice",
+              "position\/round": 2,
+              "position\/status": "active",
+              "position\/token": "USDC",
+              "position\/type": "deferred-withdrawal"
+            },
+            "position\/root-obligation-id": "0xAlice",
+            "position\/round": 2,
+            "position\/status": "closed",
+            "position\/successor-id": null,
+            "position\/token": "USDC",
+            "position\/type": "deferred-withdrawal",
+            "schema-version": "deferred-position-closure.v1"
+          }
+        },
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "last-accrual-index": 1,
+        "last-accrual-time": 1200000,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 0,
+        "owner\/id": "0xAlice",
+        "partial-fill-affected?": true,
+        "position\/id": "0xAlice",
+        "principal": 100,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 100,
+          "$denominator": 1
+        },
+        "shortfall": null,
+        "shortfall-affected?": false,
+        "status": "withdrawn",
+        "token": "USDC",
+        "unrealized-yield": 0
+      },
+      "0xBob": {
+        "accrual-dust-remainder": {
+          "$type": "ratio",
+          "$numerator": 0,
+          "$denominator": 1
+        },
+        "capital-event-affected?": false,
+        "cumulative-fulfilled": 77,
+        "current-index": 1,
+        "current-value": 100,
+        "deferred-position": {
+          "deferred\/class": "liquidity-shortfall",
+          "deferred\/lineage-root": "sha256:9bb0b6f954a2e87b4ebf0b9a58f18f393bdbc676326234c43004c13059c0c6f6",
+          "deferred\/original-position": {
+            "module-id": "aave-v3",
+            "original-priority": 1,
+            "owner-id": "0xBob",
+            "position-id": "0xBob",
+            "root-obligation-id": "0xBob",
+            "schema-version": "yield-lineage-origin.v1",
+            "token": "USDC"
+          },
+          "deferred\/predecessor-hash": "sha256:629eb7cd611c12ac7c43ff479e24cbae29975a7fc9db7108837fcf15c2c96b0c",
+          "position\/created-by-transition-hash": "sha256:890e31b0cf876e3268b3df4841c3ecd12bd35bc1c62db6443d15e9877598a28d",
+          "position\/created-event-time": 1400000,
+          "position\/created-order": {
+            "event-id": 0,
+            "execution-id": "Y14_round-two-shared-liquidity-run-execution",
+            "run-id": "Y14_round-two-shared-liquidity-run",
+            "scenario-id": "Y14_round-two-shared-liquidity",
+            "schema-version": "pro-rata-application-order.v2",
+            "step": 8
+          },
+          "position\/cumulative-fulfilled": 77,
+          "position\/current-amount": 23,
+          "position\/deadline-ts": 3992000,
+          "position\/eligibility": "later-liquidity",
+          "position\/id": "0xBob\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613",
+          "position\/origin-propagation-id": "pro-rata-propagation-d2b1a778f47cc613",
+          "position\/original-obligation": 100,
+          "position\/original-priority": 1,
+          "position\/original-priority-source": "inherited-from-prior-lineage",
+          "position\/parent-hash": "sha256:629eb7cd611c12ac7c43ff479e24cbae29975a7fc9db7108837fcf15c2c96b0c",
+          "position\/parent-id": "0xBob\/deferred\/1\/via\/pro-rata-propagation-bb1fed62a8854a82",
+          "position\/participant-id": "0xBob",
+          "position\/root-obligation-id": "0xBob",
+          "position\/round": 2,
+          "position\/status": "active",
+          "position\/token": "USDC",
+          "position\/type": "deferred-withdrawal"
+        },
+        "deferred-position-history": {
+          "0xBob\/deferred\/1\/via\/pro-rata-propagation-bb1fed62a8854a82": {
+            "deferred\/class": "liquidity-shortfall",
+            "deferred\/lineage-root": "sha256:9bb0b6f954a2e87b4ebf0b9a58f18f393bdbc676326234c43004c13059c0c6f6",
+            "deferred\/original-position": {
+              "module-id": "aave-v3",
+              "original-priority": 1,
+              "owner-id": "0xBob",
+              "position-id": "0xBob",
+              "root-obligation-id": "0xBob",
+              "schema-version": "yield-lineage-origin.v1",
+              "token": "USDC"
+            },
+            "deferred\/predecessor-hash": "sha256:6175e566cbe2ed80263d67093225aaa9404438323db246d2b136aff1ae176606",
+            "position\/closed-by-propagation-id": "pro-rata-propagation-d2b1a778f47cc613",
+            "position\/closed-by-transition-hash": "sha256:890e31b0cf876e3268b3df4841c3ecd12bd35bc1c62db6443d15e9877598a28d",
+            "position\/closed-event-time": 1400000,
+            "position\/closed-from-amount": 63,
+            "position\/closed-order": {
+              "event-id": 0,
+              "execution-id": "Y14_round-two-shared-liquidity-run-execution",
+              "run-id": "Y14_round-two-shared-liquidity-run",
+              "scenario-id": "Y14_round-two-shared-liquidity",
+              "schema-version": "pro-rata-application-order.v2",
+              "step": 8
+            },
+            "position\/created-by-transition-hash": "sha256:81355fddc8c5c7a4a17154f8b493f8f4bb2675743700320b73d5828c46218b09",
+            "position\/created-event-time": 1200000,
+            "position\/created-order": {
+              "event-id": 0,
+              "execution-id": "Y14_round-two-shared-liquidity-run-execution",
+              "run-id": "Y14_round-two-shared-liquidity-run",
+              "scenario-id": "Y14_round-two-shared-liquidity",
+              "schema-version": "pro-rata-application-order.v2",
+              "step": 6
+            },
+            "position\/cumulative-fulfilled": 37,
+            "position\/current-amount": 0,
+            "position\/deadline-ts": 3792000,
+            "position\/eligibility": "later-liquidity",
+            "position\/id": "0xBob\/deferred\/1\/via\/pro-rata-propagation-bb1fed62a8854a82",
+            "position\/origin-propagation-id": "pro-rata-propagation-bb1fed62a8854a82",
+            "position\/original-obligation": 100,
+            "position\/original-priority": 1,
+            "position\/original-priority-source": "from-precondition",
+            "position\/parent-hash": "sha256:6175e566cbe2ed80263d67093225aaa9404438323db246d2b136aff1ae176606",
+            "position\/parent-id": "0xBob",
+            "position\/participant-id": "0xBob",
+            "position\/pre-closure-hash": "sha256:629eb7cd611c12ac7c43ff479e24cbae29975a7fc9db7108837fcf15c2c96b0c",
+            "position\/pre-closure-snapshot": {
+              "deferred\/class": "liquidity-shortfall",
+              "deferred\/lineage-root": "sha256:9bb0b6f954a2e87b4ebf0b9a58f18f393bdbc676326234c43004c13059c0c6f6",
+              "deferred\/original-position": {
+                "module-id": "aave-v3",
+                "original-priority": 1,
+                "owner-id": "0xBob",
+                "position-id": "0xBob",
+                "root-obligation-id": "0xBob",
+                "schema-version": "yield-lineage-origin.v1",
+                "token": "USDC"
+              },
+              "deferred\/predecessor-hash": "sha256:6175e566cbe2ed80263d67093225aaa9404438323db246d2b136aff1ae176606",
+              "position\/created-by-transition-hash": "sha256:81355fddc8c5c7a4a17154f8b493f8f4bb2675743700320b73d5828c46218b09",
+              "position\/created-event-time": 1200000,
+              "position\/created-order": {
+                "event-id": 0,
+                "execution-id": "Y14_round-two-shared-liquidity-run-execution",
+                "run-id": "Y14_round-two-shared-liquidity-run",
+                "scenario-id": "Y14_round-two-shared-liquidity",
+                "schema-version": "pro-rata-application-order.v2",
+                "step": 6
+              },
+              "position\/cumulative-fulfilled": 37,
+              "position\/current-amount": 63,
+              "position\/deadline-ts": 3792000,
+              "position\/eligibility": "later-liquidity",
+              "position\/id": "0xBob\/deferred\/1\/via\/pro-rata-propagation-bb1fed62a8854a82",
+              "position\/origin-propagation-id": "pro-rata-propagation-bb1fed62a8854a82",
+              "position\/original-obligation": 100,
+              "position\/original-priority": 1,
+              "position\/original-priority-source": "from-precondition",
+              "position\/parent-hash": "sha256:6175e566cbe2ed80263d67093225aaa9404438323db246d2b136aff1ae176606",
+              "position\/parent-id": "0xBob",
+              "position\/participant-id": "0xBob",
+              "position\/root-obligation-id": "0xBob",
+              "position\/round": 1,
+              "position\/status": "active",
+              "position\/token": "USDC",
+              "position\/type": "deferred-withdrawal"
+            },
+            "position\/root-obligation-id": "0xBob",
+            "position\/round": 1,
+            "position\/status": "closed",
+            "position\/successor-id": "0xBob\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613",
+            "position\/token": "USDC",
+            "position\/type": "deferred-withdrawal",
+            "schema-version": "deferred-position-closure.v1"
+          }
+        },
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "last-accrual-index": 1,
+        "last-accrual-time": 1200000,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 1,
+        "owner\/id": "0xBob",
+        "partial-fill-affected?": true,
+        "position\/id": "0xBob",
+        "principal": 100,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 100,
+          "$denominator": 1
+        },
+        "shortfall": {
+          "basis-amount": 63,
+          "basis-negative-unrealized": 0,
+          "deferred-amount": 23,
+          "fulfilled-amount": 40,
+          "haircut-amount": 0,
+          "reason": "liquidity-shortfall",
+          "settlement-value": 100
+        },
+        "shortfall-affected?": false,
+        "status": "unwinding",
+        "token": "USDC",
+        "unrealized-yield": 0
+      },
+      "0xCarol": {
+        "accrual-dust-remainder": {
+          "$type": "ratio",
+          "$numerator": 0,
+          "$denominator": 1
+        },
+        "capital-event-affected?": false,
+        "cumulative-fulfilled": 87,
+        "current-index": 1,
+        "current-value": 100,
+        "deferred-position": {
+          "deferred\/class": "liquidity-shortfall",
+          "deferred\/lineage-root": "sha256:419fa5ce35625bfdc04204d69f6c9c97750b44282aee7b7e4d42187516801f49",
+          "deferred\/original-position": {
+            "module-id": "aave-v3",
+            "original-priority": 2,
+            "owner-id": "0xCarol",
+            "position-id": "0xCarol",
+            "root-obligation-id": "0xCarol",
+            "schema-version": "yield-lineage-origin.v1",
+            "token": "USDC"
+          },
+          "deferred\/predecessor-hash": "sha256:6fb36208ea61727121bb51ccb7541460346f4b4693428b5578ae76acc409af8b",
+          "position\/created-by-transition-hash": "sha256:d839cd2f4a0fca72995d67acb29294b601dbe0f7d658f91c74d44450fcfe8dcc",
+          "position\/created-event-time": 1400000,
+          "position\/created-order": {
+            "event-id": 0,
+            "execution-id": "Y14_round-two-shared-liquidity-run-execution",
+            "run-id": "Y14_round-two-shared-liquidity-run",
+            "scenario-id": "Y14_round-two-shared-liquidity",
+            "schema-version": "pro-rata-application-order.v2",
+            "step": 8
+          },
+          "position\/cumulative-fulfilled": 87,
+          "position\/current-amount": 13,
+          "position\/deadline-ts": 3992000,
+          "position\/eligibility": "later-liquidity",
+          "position\/id": "0xCarol\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613",
+          "position\/origin-propagation-id": "pro-rata-propagation-d2b1a778f47cc613",
+          "position\/original-obligation": 100,
+          "position\/original-priority": 2,
+          "position\/original-priority-source": "inherited-from-prior-lineage",
+          "position\/parent-hash": "sha256:6fb36208ea61727121bb51ccb7541460346f4b4693428b5578ae76acc409af8b",
+          "position\/parent-id": "0xCarol\/deferred\/1\/via\/pro-rata-propagation-bb1fed62a8854a82",
+          "position\/participant-id": "0xCarol",
+          "position\/root-obligation-id": "0xCarol",
+          "position\/round": 2,
+          "position\/status": "active",
+          "position\/token": "USDC",
+          "position\/type": "deferred-withdrawal"
+        },
+        "deferred-position-history": {
+          "0xCarol\/deferred\/1\/via\/pro-rata-propagation-bb1fed62a8854a82": {
+            "deferred\/class": "liquidity-shortfall",
+            "deferred\/lineage-root": "sha256:419fa5ce35625bfdc04204d69f6c9c97750b44282aee7b7e4d42187516801f49",
+            "deferred\/original-position": {
+              "module-id": "aave-v3",
+              "original-priority": 2,
+              "owner-id": "0xCarol",
+              "position-id": "0xCarol",
+              "root-obligation-id": "0xCarol",
+              "schema-version": "yield-lineage-origin.v1",
+              "token": "USDC"
+            },
+            "deferred\/predecessor-hash": "sha256:ff492e99b7a66fae06290c51f92615f12cddf402cc740db86dcac8d5cbb883c9",
+            "position\/closed-by-propagation-id": "pro-rata-propagation-d2b1a778f47cc613",
+            "position\/closed-by-transition-hash": "sha256:d839cd2f4a0fca72995d67acb29294b601dbe0f7d658f91c74d44450fcfe8dcc",
+            "position\/closed-event-time": 1400000,
+            "position\/closed-from-amount": 63,
+            "position\/closed-order": {
+              "event-id": 0,
+              "execution-id": "Y14_round-two-shared-liquidity-run-execution",
+              "run-id": "Y14_round-two-shared-liquidity-run",
+              "scenario-id": "Y14_round-two-shared-liquidity",
+              "schema-version": "pro-rata-application-order.v2",
+              "step": 8
+            },
+            "position\/created-by-transition-hash": "sha256:eeb7761d2f410223431762030675658eece790813f85af9082dbd7ec08fe86b2",
+            "position\/created-event-time": 1200000,
+            "position\/created-order": {
+              "event-id": 0,
+              "execution-id": "Y14_round-two-shared-liquidity-run-execution",
+              "run-id": "Y14_round-two-shared-liquidity-run",
+              "scenario-id": "Y14_round-two-shared-liquidity",
+              "schema-version": "pro-rata-application-order.v2",
+              "step": 6
+            },
+            "position\/cumulative-fulfilled": 37,
+            "position\/current-amount": 0,
+            "position\/deadline-ts": 3792000,
+            "position\/eligibility": "later-liquidity",
+            "position\/id": "0xCarol\/deferred\/1\/via\/pro-rata-propagation-bb1fed62a8854a82",
+            "position\/origin-propagation-id": "pro-rata-propagation-bb1fed62a8854a82",
+            "position\/original-obligation": 100,
+            "position\/original-priority": 2,
+            "position\/original-priority-source": "from-precondition",
+            "position\/parent-hash": "sha256:ff492e99b7a66fae06290c51f92615f12cddf402cc740db86dcac8d5cbb883c9",
+            "position\/parent-id": "0xCarol",
+            "position\/participant-id": "0xCarol",
+            "position\/pre-closure-hash": "sha256:6fb36208ea61727121bb51ccb7541460346f4b4693428b5578ae76acc409af8b",
+            "position\/pre-closure-snapshot": {
+              "deferred\/class": "liquidity-shortfall",
+              "deferred\/lineage-root": "sha256:419fa5ce35625bfdc04204d69f6c9c97750b44282aee7b7e4d42187516801f49",
+              "deferred\/original-position": {
+                "module-id": "aave-v3",
+                "original-priority": 2,
+                "owner-id": "0xCarol",
+                "position-id": "0xCarol",
+                "root-obligation-id": "0xCarol",
+                "schema-version": "yield-lineage-origin.v1",
+                "token": "USDC"
+              },
+              "deferred\/predecessor-hash": "sha256:ff492e99b7a66fae06290c51f92615f12cddf402cc740db86dcac8d5cbb883c9",
+              "position\/created-by-transition-hash": "sha256:eeb7761d2f410223431762030675658eece790813f85af9082dbd7ec08fe86b2",
+              "position\/created-event-time": 1200000,
+              "position\/created-order": {
+                "event-id": 0,
+                "execution-id": "Y14_round-two-shared-liquidity-run-execution",
+                "run-id": "Y14_round-two-shared-liquidity-run",
+                "scenario-id": "Y14_round-two-shared-liquidity",
+                "schema-version": "pro-rata-application-order.v2",
+                "step": 6
+              },
+              "position\/cumulative-fulfilled": 37,
+              "position\/current-amount": 63,
+              "position\/deadline-ts": 3792000,
+              "position\/eligibility": "later-liquidity",
+              "position\/id": "0xCarol\/deferred\/1\/via\/pro-rata-propagation-bb1fed62a8854a82",
+              "position\/origin-propagation-id": "pro-rata-propagation-bb1fed62a8854a82",
+              "position\/original-obligation": 100,
+              "position\/original-priority": 2,
+              "position\/original-priority-source": "from-precondition",
+              "position\/parent-hash": "sha256:ff492e99b7a66fae06290c51f92615f12cddf402cc740db86dcac8d5cbb883c9",
+              "position\/parent-id": "0xCarol",
+              "position\/participant-id": "0xCarol",
+              "position\/root-obligation-id": "0xCarol",
+              "position\/round": 1,
+              "position\/status": "active",
+              "position\/token": "USDC",
+              "position\/type": "deferred-withdrawal"
+            },
+            "position\/root-obligation-id": "0xCarol",
+            "position\/round": 1,
+            "position\/status": "closed",
+            "position\/successor-id": "0xCarol\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613",
+            "position\/token": "USDC",
+            "position\/type": "deferred-withdrawal",
+            "schema-version": "deferred-position-closure.v1"
+          }
+        },
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "last-accrual-index": 1,
+        "last-accrual-time": 1200000,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 2,
+        "owner\/id": "0xCarol",
+        "partial-fill-affected?": true,
+        "position\/id": "0xCarol",
+        "principal": 100,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 100,
+          "$denominator": 1
+        },
+        "shortfall": {
+          "basis-amount": 63,
+          "basis-negative-unrealized": 0,
+          "deferred-amount": 13,
+          "fulfilled-amount": 50,
+          "haircut-amount": 0,
+          "reason": "liquidity-shortfall",
+          "settlement-value": 100
+        },
+        "shortfall-affected?": false,
+        "status": "unwinding",
+        "token": "USDC",
+        "unrealized-yield": 0
+      },
+      "0xDan": {
+        "accrual-dust-remainder": {
+          "$type": "ratio",
+          "$numerator": 0,
+          "$denominator": 1
+        },
+        "capital-event-affected?": false,
+        "cumulative-fulfilled": 100,
+        "current-index": 1,
+        "current-value": 100,
+        "deferred-position-history": {
+          "0xDan\/deferred\/1\/via\/pro-rata-propagation-bb1fed62a8854a82": {
+            "deferred\/class": "liquidity-shortfall",
+            "deferred\/lineage-root": "sha256:6b23b466d29065054e3b3d5f0e55a2e7b4a11846ac796f6435f2106bf9b304c7",
+            "deferred\/original-position": {
+              "module-id": "aave-v3",
+              "original-priority": 3,
+              "owner-id": "0xDan",
+              "position-id": "0xDan",
+              "root-obligation-id": "0xDan",
+              "schema-version": "yield-lineage-origin.v1",
+              "token": "USDC"
+            },
+            "deferred\/predecessor-hash": "sha256:c6ea0f3d7d663e929fd3cd4fa8490c003878290150c6aaa4ed5e2bcafe3b309d",
+            "position\/closed-by-propagation-id": "pro-rata-propagation-d2b1a778f47cc613",
+            "position\/closed-by-transition-hash": "sha256:c34694eadc4c66f86fea0c159ba449c6819e00a7f1eb19cf4f250c9f9ddb2ac5",
+            "position\/closed-event-time": 1400000,
+            "position\/closed-from-amount": 64,
+            "position\/closed-order": {
+              "event-id": 0,
+              "execution-id": "Y14_round-two-shared-liquidity-run-execution",
+              "run-id": "Y14_round-two-shared-liquidity-run",
+              "scenario-id": "Y14_round-two-shared-liquidity",
+              "schema-version": "pro-rata-application-order.v2",
+              "step": 8
+            },
+            "position\/created-by-transition-hash": "sha256:7b646001dd4fc99e7668a5347cd70af6441e9fd341ed3a8223f235fb90973a8a",
+            "position\/created-event-time": 1200000,
+            "position\/created-order": {
+              "event-id": 0,
+              "execution-id": "Y14_round-two-shared-liquidity-run-execution",
+              "run-id": "Y14_round-two-shared-liquidity-run",
+              "scenario-id": "Y14_round-two-shared-liquidity",
+              "schema-version": "pro-rata-application-order.v2",
+              "step": 6
+            },
+            "position\/cumulative-fulfilled": 36,
+            "position\/current-amount": 0,
+            "position\/deadline-ts": 3792000,
+            "position\/eligibility": "later-liquidity",
+            "position\/id": "0xDan\/deferred\/1\/via\/pro-rata-propagation-bb1fed62a8854a82",
+            "position\/origin-propagation-id": "pro-rata-propagation-bb1fed62a8854a82",
+            "position\/original-obligation": 100,
+            "position\/original-priority": 3,
+            "position\/original-priority-source": "from-precondition",
+            "position\/parent-hash": "sha256:c6ea0f3d7d663e929fd3cd4fa8490c003878290150c6aaa4ed5e2bcafe3b309d",
+            "position\/parent-id": "0xDan",
+            "position\/participant-id": "0xDan",
+            "position\/pre-closure-hash": "sha256:25921482e0409b310d6fc3934ba76a560ba42c1aaf4eca8732d7fe64e98c3372",
+            "position\/pre-closure-snapshot": {
+              "deferred\/class": "liquidity-shortfall",
+              "deferred\/lineage-root": "sha256:6b23b466d29065054e3b3d5f0e55a2e7b4a11846ac796f6435f2106bf9b304c7",
+              "deferred\/original-position": {
+                "module-id": "aave-v3",
+                "original-priority": 3,
+                "owner-id": "0xDan",
+                "position-id": "0xDan",
+                "root-obligation-id": "0xDan",
+                "schema-version": "yield-lineage-origin.v1",
+                "token": "USDC"
+              },
+              "deferred\/predecessor-hash": "sha256:c6ea0f3d7d663e929fd3cd4fa8490c003878290150c6aaa4ed5e2bcafe3b309d",
+              "position\/created-by-transition-hash": "sha256:7b646001dd4fc99e7668a5347cd70af6441e9fd341ed3a8223f235fb90973a8a",
+              "position\/created-event-time": 1200000,
+              "position\/created-order": {
+                "event-id": 0,
+                "execution-id": "Y14_round-two-shared-liquidity-run-execution",
+                "run-id": "Y14_round-two-shared-liquidity-run",
+                "scenario-id": "Y14_round-two-shared-liquidity",
+                "schema-version": "pro-rata-application-order.v2",
+                "step": 6
+              },
+              "position\/cumulative-fulfilled": 36,
+              "position\/current-amount": 64,
+              "position\/deadline-ts": 3792000,
+              "position\/eligibility": "later-liquidity",
+              "position\/id": "0xDan\/deferred\/1\/via\/pro-rata-propagation-bb1fed62a8854a82",
+              "position\/origin-propagation-id": "pro-rata-propagation-bb1fed62a8854a82",
+              "position\/original-obligation": 100,
+              "position\/original-priority": 3,
+              "position\/original-priority-source": "from-precondition",
+              "position\/parent-hash": "sha256:c6ea0f3d7d663e929fd3cd4fa8490c003878290150c6aaa4ed5e2bcafe3b309d",
+              "position\/parent-id": "0xDan",
+              "position\/participant-id": "0xDan",
+              "position\/root-obligation-id": "0xDan",
+              "position\/round": 1,
+              "position\/status": "active",
+              "position\/token": "USDC",
+              "position\/type": "deferred-withdrawal"
+            },
+            "position\/root-obligation-id": "0xDan",
+            "position\/round": 1,
+            "position\/status": "closed",
+            "position\/successor-id": null,
+            "position\/token": "USDC",
+            "position\/type": "deferred-withdrawal",
+            "schema-version": "deferred-position-closure.v1"
+          }
+        },
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "last-accrual-index": 1,
+        "last-accrual-time": 1200000,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 3,
+        "owner\/id": "0xDan",
+        "partial-fill-affected?": true,
+        "position\/id": "0xDan",
+        "principal": 100,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 100,
+          "$denominator": 1
+        },
+        "shortfall": null,
+        "shortfall-affected?": false,
+        "status": "withdrawn",
+        "token": "USDC",
+        "unrealized-yield": 0
+      }
+    }
+  },
+  "pre-state": {
+    "withdraw\/before-positions": {
+      "0xAlice": {
+        "accrual-dust-remainder": {
+          "$type": "ratio",
+          "$numerator": 0,
+          "$denominator": 1
+        },
+        "capital-event-affected?": false,
+        "cumulative-fulfilled": 60,
+        "current-index": 1,
+        "current-value": 100,
+        "deferred-position": {
+          "deferred\/class": "liquidity-shortfall",
+          "deferred\/lineage-root": "sha256:45587a40777f1742453665b250f1c552bf1412a491856873fe6a985fc7b8a2ab",
+          "deferred\/original-position": {
+            "module-id": "aave-v3",
+            "original-priority": 0,
+            "owner-id": "0xAlice",
+            "position-id": "0xAlice",
+            "root-obligation-id": "0xAlice",
+            "schema-version": "yield-lineage-origin.v1",
+            "token": "USDC"
+          },
+          "deferred\/predecessor-hash": "sha256:8a50f6f9932705b6d5dccafcf1a8219adccc66f5b974d37175be12dbc5c3b2f0",
+          "position\/created-by-transition-hash": "sha256:8251a7e83378481f767bbe3fe0581eaa643a0283f93d06e8fba6e0030cc99385",
+          "position\/created-event-time": 1400000,
+          "position\/created-order": {
+            "event-id": 0,
+            "execution-id": "Y14_round-two-shared-liquidity-run-execution",
+            "run-id": "Y14_round-two-shared-liquidity-run",
+            "scenario-id": "Y14_round-two-shared-liquidity",
+            "schema-version": "pro-rata-application-order.v2",
+            "step": 8
+          },
+          "position\/cumulative-fulfilled": 60,
+          "position\/current-amount": 40,
+          "position\/deadline-ts": 3992000,
+          "position\/eligibility": "later-liquidity",
+          "position\/id": "0xAlice\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613",
+          "position\/origin-propagation-id": "pro-rata-propagation-d2b1a778f47cc613",
+          "position\/original-obligation": 100,
+          "position\/original-priority": 0,
+          "position\/original-priority-source": "inherited-from-prior-lineage",
+          "position\/parent-hash": "sha256:8a50f6f9932705b6d5dccafcf1a8219adccc66f5b974d37175be12dbc5c3b2f0",
+          "position\/parent-id": "0xAlice\/deferred\/1\/via\/pro-rata-propagation-bb1fed62a8854a82",
+          "position\/participant-id": "0xAlice",
+          "position\/root-obligation-id": "0xAlice",
+          "position\/round": 2,
+          "position\/status": "active",
+          "position\/token": "USDC",
+          "position\/type": "deferred-withdrawal"
+        },
+        "deferred-position-history": {
+          "0xAlice\/deferred\/1\/via\/pro-rata-propagation-bb1fed62a8854a82": {
+            "deferred\/class": "liquidity-shortfall",
+            "deferred\/lineage-root": "sha256:45587a40777f1742453665b250f1c552bf1412a491856873fe6a985fc7b8a2ab",
+            "deferred\/original-position": {
+              "module-id": "aave-v3",
+              "original-priority": 0,
+              "owner-id": "0xAlice",
+              "position-id": "0xAlice",
+              "root-obligation-id": "0xAlice",
+              "schema-version": "yield-lineage-origin.v1",
+              "token": "USDC"
+            },
+            "deferred\/predecessor-hash": "sha256:773654e4980515176a5a65e7ddbf65f8b4e014edf204ffaaf5f18f0c9e5dd693",
+            "position\/closed-by-propagation-id": "pro-rata-propagation-d2b1a778f47cc613",
+            "position\/closed-by-transition-hash": "sha256:8251a7e83378481f767bbe3fe0581eaa643a0283f93d06e8fba6e0030cc99385",
+            "position\/closed-event-time": 1400000,
+            "position\/closed-from-amount": 70,
+            "position\/closed-order": {
+              "event-id": 0,
+              "execution-id": "Y14_round-two-shared-liquidity-run-execution",
+              "run-id": "Y14_round-two-shared-liquidity-run",
+              "scenario-id": "Y14_round-two-shared-liquidity",
+              "schema-version": "pro-rata-application-order.v2",
+              "step": 8
+            },
+            "position\/created-by-transition-hash": "sha256:ea910e1a64d3641d231864c9a35869def0fcb82960fc43207f12001bb12a296c",
+            "position\/created-event-time": 1200000,
+            "position\/created-order": {
+              "event-id": 0,
+              "execution-id": "Y14_round-two-shared-liquidity-run-execution",
+              "run-id": "Y14_round-two-shared-liquidity-run",
+              "scenario-id": "Y14_round-two-shared-liquidity",
+              "schema-version": "pro-rata-application-order.v2",
+              "step": 6
+            },
+            "position\/cumulative-fulfilled": 30,
+            "position\/current-amount": 0,
+            "position\/deadline-ts": 3792000,
+            "position\/eligibility": "later-liquidity",
+            "position\/id": "0xAlice\/deferred\/1\/via\/pro-rata-propagation-bb1fed62a8854a82",
+            "position\/origin-propagation-id": "pro-rata-propagation-bb1fed62a8854a82",
+            "position\/original-obligation": 100,
+            "position\/original-priority": 0,
+            "position\/original-priority-source": "from-precondition",
+            "position\/parent-hash": "sha256:773654e4980515176a5a65e7ddbf65f8b4e014edf204ffaaf5f18f0c9e5dd693",
+            "position\/parent-id": "0xAlice",
+            "position\/participant-id": "0xAlice",
+            "position\/pre-closure-hash": "sha256:8a50f6f9932705b6d5dccafcf1a8219adccc66f5b974d37175be12dbc5c3b2f0",
+            "position\/pre-closure-snapshot": {
+              "deferred\/class": "liquidity-shortfall",
+              "deferred\/lineage-root": "sha256:45587a40777f1742453665b250f1c552bf1412a491856873fe6a985fc7b8a2ab",
+              "deferred\/original-position": {
+                "module-id": "aave-v3",
+                "original-priority": 0,
+                "owner-id": "0xAlice",
+                "position-id": "0xAlice",
+                "root-obligation-id": "0xAlice",
+                "schema-version": "yield-lineage-origin.v1",
+                "token": "USDC"
+              },
+              "deferred\/predecessor-hash": "sha256:773654e4980515176a5a65e7ddbf65f8b4e014edf204ffaaf5f18f0c9e5dd693",
+              "position\/created-by-transition-hash": "sha256:ea910e1a64d3641d231864c9a35869def0fcb82960fc43207f12001bb12a296c",
+              "position\/created-event-time": 1200000,
+              "position\/created-order": {
+                "event-id": 0,
+                "execution-id": "Y14_round-two-shared-liquidity-run-execution",
+                "run-id": "Y14_round-two-shared-liquidity-run",
+                "scenario-id": "Y14_round-two-shared-liquidity",
+                "schema-version": "pro-rata-application-order.v2",
+                "step": 6
+              },
+              "position\/cumulative-fulfilled": 30,
+              "position\/current-amount": 70,
+              "position\/deadline-ts": 3792000,
+              "position\/eligibility": "later-liquidity",
+              "position\/id": "0xAlice\/deferred\/1\/via\/pro-rata-propagation-bb1fed62a8854a82",
+              "position\/origin-propagation-id": "pro-rata-propagation-bb1fed62a8854a82",
+              "position\/original-obligation": 100,
+              "position\/original-priority": 0,
+              "position\/original-priority-source": "from-precondition",
+              "position\/parent-hash": "sha256:773654e4980515176a5a65e7ddbf65f8b4e014edf204ffaaf5f18f0c9e5dd693",
+              "position\/parent-id": "0xAlice",
+              "position\/participant-id": "0xAlice",
+              "position\/root-obligation-id": "0xAlice",
+              "position\/round": 1,
+              "position\/status": "active",
+              "position\/token": "USDC",
+              "position\/type": "deferred-withdrawal"
+            },
+            "position\/root-obligation-id": "0xAlice",
+            "position\/round": 1,
+            "position\/status": "closed",
+            "position\/successor-id": "0xAlice\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613",
+            "position\/token": "USDC",
+            "position\/type": "deferred-withdrawal",
+            "schema-version": "deferred-position-closure.v1"
+          }
+        },
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "last-accrual-index": 1,
+        "last-accrual-time": 1200000,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 0,
+        "owner\/id": "0xAlice",
+        "partial-fill-affected?": true,
+        "position\/id": "0xAlice",
+        "principal": 100,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 100,
+          "$denominator": 1
+        },
+        "shortfall": {
+          "basis-amount": 70,
+          "basis-negative-unrealized": 0,
+          "deferred-amount": 40,
+          "fulfilled-amount": 30,
+          "haircut-amount": 0,
+          "reason": "liquidity-shortfall",
+          "settlement-value": 100
+        },
+        "shortfall-affected?": false,
+        "status": "unwinding",
+        "token": "USDC",
+        "unrealized-yield": 0
+      },
+      "0xBob": {
+        "accrual-dust-remainder": {
+          "$type": "ratio",
+          "$numerator": 0,
+          "$denominator": 1
+        },
+        "capital-event-affected?": false,
+        "cumulative-fulfilled": 77,
+        "current-index": 1,
+        "current-value": 100,
+        "deferred-position": {
+          "deferred\/class": "liquidity-shortfall",
+          "deferred\/lineage-root": "sha256:9bb0b6f954a2e87b4ebf0b9a58f18f393bdbc676326234c43004c13059c0c6f6",
+          "deferred\/original-position": {
+            "module-id": "aave-v3",
+            "original-priority": 1,
+            "owner-id": "0xBob",
+            "position-id": "0xBob",
+            "root-obligation-id": "0xBob",
+            "schema-version": "yield-lineage-origin.v1",
+            "token": "USDC"
+          },
+          "deferred\/predecessor-hash": "sha256:629eb7cd611c12ac7c43ff479e24cbae29975a7fc9db7108837fcf15c2c96b0c",
+          "position\/created-by-transition-hash": "sha256:890e31b0cf876e3268b3df4841c3ecd12bd35bc1c62db6443d15e9877598a28d",
+          "position\/created-event-time": 1400000,
+          "position\/created-order": {
+            "event-id": 0,
+            "execution-id": "Y14_round-two-shared-liquidity-run-execution",
+            "run-id": "Y14_round-two-shared-liquidity-run",
+            "scenario-id": "Y14_round-two-shared-liquidity",
+            "schema-version": "pro-rata-application-order.v2",
+            "step": 8
+          },
+          "position\/cumulative-fulfilled": 77,
+          "position\/current-amount": 23,
+          "position\/deadline-ts": 3992000,
+          "position\/eligibility": "later-liquidity",
+          "position\/id": "0xBob\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613",
+          "position\/origin-propagation-id": "pro-rata-propagation-d2b1a778f47cc613",
+          "position\/original-obligation": 100,
+          "position\/original-priority": 1,
+          "position\/original-priority-source": "inherited-from-prior-lineage",
+          "position\/parent-hash": "sha256:629eb7cd611c12ac7c43ff479e24cbae29975a7fc9db7108837fcf15c2c96b0c",
+          "position\/parent-id": "0xBob\/deferred\/1\/via\/pro-rata-propagation-bb1fed62a8854a82",
+          "position\/participant-id": "0xBob",
+          "position\/root-obligation-id": "0xBob",
+          "position\/round": 2,
+          "position\/status": "active",
+          "position\/token": "USDC",
+          "position\/type": "deferred-withdrawal"
+        },
+        "deferred-position-history": {
+          "0xBob\/deferred\/1\/via\/pro-rata-propagation-bb1fed62a8854a82": {
+            "deferred\/class": "liquidity-shortfall",
+            "deferred\/lineage-root": "sha256:9bb0b6f954a2e87b4ebf0b9a58f18f393bdbc676326234c43004c13059c0c6f6",
+            "deferred\/original-position": {
+              "module-id": "aave-v3",
+              "original-priority": 1,
+              "owner-id": "0xBob",
+              "position-id": "0xBob",
+              "root-obligation-id": "0xBob",
+              "schema-version": "yield-lineage-origin.v1",
+              "token": "USDC"
+            },
+            "deferred\/predecessor-hash": "sha256:6175e566cbe2ed80263d67093225aaa9404438323db246d2b136aff1ae176606",
+            "position\/closed-by-propagation-id": "pro-rata-propagation-d2b1a778f47cc613",
+            "position\/closed-by-transition-hash": "sha256:890e31b0cf876e3268b3df4841c3ecd12bd35bc1c62db6443d15e9877598a28d",
+            "position\/closed-event-time": 1400000,
+            "position\/closed-from-amount": 63,
+            "position\/closed-order": {
+              "event-id": 0,
+              "execution-id": "Y14_round-two-shared-liquidity-run-execution",
+              "run-id": "Y14_round-two-shared-liquidity-run",
+              "scenario-id": "Y14_round-two-shared-liquidity",
+              "schema-version": "pro-rata-application-order.v2",
+              "step": 8
+            },
+            "position\/created-by-transition-hash": "sha256:81355fddc8c5c7a4a17154f8b493f8f4bb2675743700320b73d5828c46218b09",
+            "position\/created-event-time": 1200000,
+            "position\/created-order": {
+              "event-id": 0,
+              "execution-id": "Y14_round-two-shared-liquidity-run-execution",
+              "run-id": "Y14_round-two-shared-liquidity-run",
+              "scenario-id": "Y14_round-two-shared-liquidity",
+              "schema-version": "pro-rata-application-order.v2",
+              "step": 6
+            },
+            "position\/cumulative-fulfilled": 37,
+            "position\/current-amount": 0,
+            "position\/deadline-ts": 3792000,
+            "position\/eligibility": "later-liquidity",
+            "position\/id": "0xBob\/deferred\/1\/via\/pro-rata-propagation-bb1fed62a8854a82",
+            "position\/origin-propagation-id": "pro-rata-propagation-bb1fed62a8854a82",
+            "position\/original-obligation": 100,
+            "position\/original-priority": 1,
+            "position\/original-priority-source": "from-precondition",
+            "position\/parent-hash": "sha256:6175e566cbe2ed80263d67093225aaa9404438323db246d2b136aff1ae176606",
+            "position\/parent-id": "0xBob",
+            "position\/participant-id": "0xBob",
+            "position\/pre-closure-hash": "sha256:629eb7cd611c12ac7c43ff479e24cbae29975a7fc9db7108837fcf15c2c96b0c",
+            "position\/pre-closure-snapshot": {
+              "deferred\/class": "liquidity-shortfall",
+              "deferred\/lineage-root": "sha256:9bb0b6f954a2e87b4ebf0b9a58f18f393bdbc676326234c43004c13059c0c6f6",
+              "deferred\/original-position": {
+                "module-id": "aave-v3",
+                "original-priority": 1,
+                "owner-id": "0xBob",
+                "position-id": "0xBob",
+                "root-obligation-id": "0xBob",
+                "schema-version": "yield-lineage-origin.v1",
+                "token": "USDC"
+              },
+              "deferred\/predecessor-hash": "sha256:6175e566cbe2ed80263d67093225aaa9404438323db246d2b136aff1ae176606",
+              "position\/created-by-transition-hash": "sha256:81355fddc8c5c7a4a17154f8b493f8f4bb2675743700320b73d5828c46218b09",
+              "position\/created-event-time": 1200000,
+              "position\/created-order": {
+                "event-id": 0,
+                "execution-id": "Y14_round-two-shared-liquidity-run-execution",
+                "run-id": "Y14_round-two-shared-liquidity-run",
+                "scenario-id": "Y14_round-two-shared-liquidity",
+                "schema-version": "pro-rata-application-order.v2",
+                "step": 6
+              },
+              "position\/cumulative-fulfilled": 37,
+              "position\/current-amount": 63,
+              "position\/deadline-ts": 3792000,
+              "position\/eligibility": "later-liquidity",
+              "position\/id": "0xBob\/deferred\/1\/via\/pro-rata-propagation-bb1fed62a8854a82",
+              "position\/origin-propagation-id": "pro-rata-propagation-bb1fed62a8854a82",
+              "position\/original-obligation": 100,
+              "position\/original-priority": 1,
+              "position\/original-priority-source": "from-precondition",
+              "position\/parent-hash": "sha256:6175e566cbe2ed80263d67093225aaa9404438323db246d2b136aff1ae176606",
+              "position\/parent-id": "0xBob",
+              "position\/participant-id": "0xBob",
+              "position\/root-obligation-id": "0xBob",
+              "position\/round": 1,
+              "position\/status": "active",
+              "position\/token": "USDC",
+              "position\/type": "deferred-withdrawal"
+            },
+            "position\/root-obligation-id": "0xBob",
+            "position\/round": 1,
+            "position\/status": "closed",
+            "position\/successor-id": "0xBob\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613",
+            "position\/token": "USDC",
+            "position\/type": "deferred-withdrawal",
+            "schema-version": "deferred-position-closure.v1"
+          }
+        },
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "last-accrual-index": 1,
+        "last-accrual-time": 1200000,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 1,
+        "owner\/id": "0xBob",
+        "partial-fill-affected?": true,
+        "position\/id": "0xBob",
+        "principal": 100,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 100,
+          "$denominator": 1
+        },
+        "shortfall": {
+          "basis-amount": 63,
+          "basis-negative-unrealized": 0,
+          "deferred-amount": 23,
+          "fulfilled-amount": 40,
+          "haircut-amount": 0,
+          "reason": "liquidity-shortfall",
+          "settlement-value": 100
+        },
+        "shortfall-affected?": false,
+        "status": "unwinding",
+        "token": "USDC",
+        "unrealized-yield": 0
+      },
+      "0xCarol": {
+        "accrual-dust-remainder": {
+          "$type": "ratio",
+          "$numerator": 0,
+          "$denominator": 1
+        },
+        "capital-event-affected?": false,
+        "cumulative-fulfilled": 87,
+        "current-index": 1,
+        "current-value": 100,
+        "deferred-position": {
+          "deferred\/class": "liquidity-shortfall",
+          "deferred\/lineage-root": "sha256:419fa5ce35625bfdc04204d69f6c9c97750b44282aee7b7e4d42187516801f49",
+          "deferred\/original-position": {
+            "module-id": "aave-v3",
+            "original-priority": 2,
+            "owner-id": "0xCarol",
+            "position-id": "0xCarol",
+            "root-obligation-id": "0xCarol",
+            "schema-version": "yield-lineage-origin.v1",
+            "token": "USDC"
+          },
+          "deferred\/predecessor-hash": "sha256:6fb36208ea61727121bb51ccb7541460346f4b4693428b5578ae76acc409af8b",
+          "position\/created-by-transition-hash": "sha256:d839cd2f4a0fca72995d67acb29294b601dbe0f7d658f91c74d44450fcfe8dcc",
+          "position\/created-event-time": 1400000,
+          "position\/created-order": {
+            "event-id": 0,
+            "execution-id": "Y14_round-two-shared-liquidity-run-execution",
+            "run-id": "Y14_round-two-shared-liquidity-run",
+            "scenario-id": "Y14_round-two-shared-liquidity",
+            "schema-version": "pro-rata-application-order.v2",
+            "step": 8
+          },
+          "position\/cumulative-fulfilled": 87,
+          "position\/current-amount": 13,
+          "position\/deadline-ts": 3992000,
+          "position\/eligibility": "later-liquidity",
+          "position\/id": "0xCarol\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613",
+          "position\/origin-propagation-id": "pro-rata-propagation-d2b1a778f47cc613",
+          "position\/original-obligation": 100,
+          "position\/original-priority": 2,
+          "position\/original-priority-source": "inherited-from-prior-lineage",
+          "position\/parent-hash": "sha256:6fb36208ea61727121bb51ccb7541460346f4b4693428b5578ae76acc409af8b",
+          "position\/parent-id": "0xCarol\/deferred\/1\/via\/pro-rata-propagation-bb1fed62a8854a82",
+          "position\/participant-id": "0xCarol",
+          "position\/root-obligation-id": "0xCarol",
+          "position\/round": 2,
+          "position\/status": "active",
+          "position\/token": "USDC",
+          "position\/type": "deferred-withdrawal"
+        },
+        "deferred-position-history": {
+          "0xCarol\/deferred\/1\/via\/pro-rata-propagation-bb1fed62a8854a82": {
+            "deferred\/class": "liquidity-shortfall",
+            "deferred\/lineage-root": "sha256:419fa5ce35625bfdc04204d69f6c9c97750b44282aee7b7e4d42187516801f49",
+            "deferred\/original-position": {
+              "module-id": "aave-v3",
+              "original-priority": 2,
+              "owner-id": "0xCarol",
+              "position-id": "0xCarol",
+              "root-obligation-id": "0xCarol",
+              "schema-version": "yield-lineage-origin.v1",
+              "token": "USDC"
+            },
+            "deferred\/predecessor-hash": "sha256:ff492e99b7a66fae06290c51f92615f12cddf402cc740db86dcac8d5cbb883c9",
+            "position\/closed-by-propagation-id": "pro-rata-propagation-d2b1a778f47cc613",
+            "position\/closed-by-transition-hash": "sha256:d839cd2f4a0fca72995d67acb29294b601dbe0f7d658f91c74d44450fcfe8dcc",
+            "position\/closed-event-time": 1400000,
+            "position\/closed-from-amount": 63,
+            "position\/closed-order": {
+              "event-id": 0,
+              "execution-id": "Y14_round-two-shared-liquidity-run-execution",
+              "run-id": "Y14_round-two-shared-liquidity-run",
+              "scenario-id": "Y14_round-two-shared-liquidity",
+              "schema-version": "pro-rata-application-order.v2",
+              "step": 8
+            },
+            "position\/created-by-transition-hash": "sha256:eeb7761d2f410223431762030675658eece790813f85af9082dbd7ec08fe86b2",
+            "position\/created-event-time": 1200000,
+            "position\/created-order": {
+              "event-id": 0,
+              "execution-id": "Y14_round-two-shared-liquidity-run-execution",
+              "run-id": "Y14_round-two-shared-liquidity-run",
+              "scenario-id": "Y14_round-two-shared-liquidity",
+              "schema-version": "pro-rata-application-order.v2",
+              "step": 6
+            },
+            "position\/cumulative-fulfilled": 37,
+            "position\/current-amount": 0,
+            "position\/deadline-ts": 3792000,
+            "position\/eligibility": "later-liquidity",
+            "position\/id": "0xCarol\/deferred\/1\/via\/pro-rata-propagation-bb1fed62a8854a82",
+            "position\/origin-propagation-id": "pro-rata-propagation-bb1fed62a8854a82",
+            "position\/original-obligation": 100,
+            "position\/original-priority": 2,
+            "position\/original-priority-source": "from-precondition",
+            "position\/parent-hash": "sha256:ff492e99b7a66fae06290c51f92615f12cddf402cc740db86dcac8d5cbb883c9",
+            "position\/parent-id": "0xCarol",
+            "position\/participant-id": "0xCarol",
+            "position\/pre-closure-hash": "sha256:6fb36208ea61727121bb51ccb7541460346f4b4693428b5578ae76acc409af8b",
+            "position\/pre-closure-snapshot": {
+              "deferred\/class": "liquidity-shortfall",
+              "deferred\/lineage-root": "sha256:419fa5ce35625bfdc04204d69f6c9c97750b44282aee7b7e4d42187516801f49",
+              "deferred\/original-position": {
+                "module-id": "aave-v3",
+                "original-priority": 2,
+                "owner-id": "0xCarol",
+                "position-id": "0xCarol",
+                "root-obligation-id": "0xCarol",
+                "schema-version": "yield-lineage-origin.v1",
+                "token": "USDC"
+              },
+              "deferred\/predecessor-hash": "sha256:ff492e99b7a66fae06290c51f92615f12cddf402cc740db86dcac8d5cbb883c9",
+              "position\/created-by-transition-hash": "sha256:eeb7761d2f410223431762030675658eece790813f85af9082dbd7ec08fe86b2",
+              "position\/created-event-time": 1200000,
+              "position\/created-order": {
+                "event-id": 0,
+                "execution-id": "Y14_round-two-shared-liquidity-run-execution",
+                "run-id": "Y14_round-two-shared-liquidity-run",
+                "scenario-id": "Y14_round-two-shared-liquidity",
+                "schema-version": "pro-rata-application-order.v2",
+                "step": 6
+              },
+              "position\/cumulative-fulfilled": 37,
+              "position\/current-amount": 63,
+              "position\/deadline-ts": 3792000,
+              "position\/eligibility": "later-liquidity",
+              "position\/id": "0xCarol\/deferred\/1\/via\/pro-rata-propagation-bb1fed62a8854a82",
+              "position\/origin-propagation-id": "pro-rata-propagation-bb1fed62a8854a82",
+              "position\/original-obligation": 100,
+              "position\/original-priority": 2,
+              "position\/original-priority-source": "from-precondition",
+              "position\/parent-hash": "sha256:ff492e99b7a66fae06290c51f92615f12cddf402cc740db86dcac8d5cbb883c9",
+              "position\/parent-id": "0xCarol",
+              "position\/participant-id": "0xCarol",
+              "position\/root-obligation-id": "0xCarol",
+              "position\/round": 1,
+              "position\/status": "active",
+              "position\/token": "USDC",
+              "position\/type": "deferred-withdrawal"
+            },
+            "position\/root-obligation-id": "0xCarol",
+            "position\/round": 1,
+            "position\/status": "closed",
+            "position\/successor-id": "0xCarol\/deferred\/2\/via\/pro-rata-propagation-d2b1a778f47cc613",
+            "position\/token": "USDC",
+            "position\/type": "deferred-withdrawal",
+            "schema-version": "deferred-position-closure.v1"
+          }
+        },
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "last-accrual-index": 1,
+        "last-accrual-time": 1200000,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 2,
+        "owner\/id": "0xCarol",
+        "partial-fill-affected?": true,
+        "position\/id": "0xCarol",
+        "principal": 100,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 100,
+          "$denominator": 1
+        },
+        "shortfall": {
+          "basis-amount": 63,
+          "basis-negative-unrealized": 0,
+          "deferred-amount": 13,
+          "fulfilled-amount": 50,
+          "haircut-amount": 0,
+          "reason": "liquidity-shortfall",
+          "settlement-value": 100
+        },
+        "shortfall-affected?": false,
+        "status": "unwinding",
+        "token": "USDC",
+        "unrealized-yield": 0
+      },
+      "0xDan": {
+        "accrual-dust-remainder": {
+          "$type": "ratio",
+          "$numerator": 0,
+          "$denominator": 1
+        },
+        "capital-event-affected?": false,
+        "cumulative-fulfilled": 100,
+        "current-index": 1,
+        "current-value": 100,
+        "deferred-position-history": {
+          "0xDan\/deferred\/1\/via\/pro-rata-propagation-bb1fed62a8854a82": {
+            "deferred\/class": "liquidity-shortfall",
+            "deferred\/lineage-root": "sha256:6b23b466d29065054e3b3d5f0e55a2e7b4a11846ac796f6435f2106bf9b304c7",
+            "deferred\/original-position": {
+              "module-id": "aave-v3",
+              "original-priority": 3,
+              "owner-id": "0xDan",
+              "position-id": "0xDan",
+              "root-obligation-id": "0xDan",
+              "schema-version": "yield-lineage-origin.v1",
+              "token": "USDC"
+            },
+            "deferred\/predecessor-hash": "sha256:c6ea0f3d7d663e929fd3cd4fa8490c003878290150c6aaa4ed5e2bcafe3b309d",
+            "position\/closed-by-propagation-id": "pro-rata-propagation-d2b1a778f47cc613",
+            "position\/closed-by-transition-hash": "sha256:c34694eadc4c66f86fea0c159ba449c6819e00a7f1eb19cf4f250c9f9ddb2ac5",
+            "position\/closed-event-time": 1400000,
+            "position\/closed-from-amount": 64,
+            "position\/closed-order": {
+              "event-id": 0,
+              "execution-id": "Y14_round-two-shared-liquidity-run-execution",
+              "run-id": "Y14_round-two-shared-liquidity-run",
+              "scenario-id": "Y14_round-two-shared-liquidity",
+              "schema-version": "pro-rata-application-order.v2",
+              "step": 8
+            },
+            "position\/created-by-transition-hash": "sha256:7b646001dd4fc99e7668a5347cd70af6441e9fd341ed3a8223f235fb90973a8a",
+            "position\/created-event-time": 1200000,
+            "position\/created-order": {
+              "event-id": 0,
+              "execution-id": "Y14_round-two-shared-liquidity-run-execution",
+              "run-id": "Y14_round-two-shared-liquidity-run",
+              "scenario-id": "Y14_round-two-shared-liquidity",
+              "schema-version": "pro-rata-application-order.v2",
+              "step": 6
+            },
+            "position\/cumulative-fulfilled": 36,
+            "position\/current-amount": 0,
+            "position\/deadline-ts": 3792000,
+            "position\/eligibility": "later-liquidity",
+            "position\/id": "0xDan\/deferred\/1\/via\/pro-rata-propagation-bb1fed62a8854a82",
+            "position\/origin-propagation-id": "pro-rata-propagation-bb1fed62a8854a82",
+            "position\/original-obligation": 100,
+            "position\/original-priority": 3,
+            "position\/original-priority-source": "from-precondition",
+            "position\/parent-hash": "sha256:c6ea0f3d7d663e929fd3cd4fa8490c003878290150c6aaa4ed5e2bcafe3b309d",
+            "position\/parent-id": "0xDan",
+            "position\/participant-id": "0xDan",
+            "position\/pre-closure-hash": "sha256:25921482e0409b310d6fc3934ba76a560ba42c1aaf4eca8732d7fe64e98c3372",
+            "position\/pre-closure-snapshot": {
+              "deferred\/class": "liquidity-shortfall",
+              "deferred\/lineage-root": "sha256:6b23b466d29065054e3b3d5f0e55a2e7b4a11846ac796f6435f2106bf9b304c7",
+              "deferred\/original-position": {
+                "module-id": "aave-v3",
+                "original-priority": 3,
+                "owner-id": "0xDan",
+                "position-id": "0xDan",
+                "root-obligation-id": "0xDan",
+                "schema-version": "yield-lineage-origin.v1",
+                "token": "USDC"
+              },
+              "deferred\/predecessor-hash": "sha256:c6ea0f3d7d663e929fd3cd4fa8490c003878290150c6aaa4ed5e2bcafe3b309d",
+              "position\/created-by-transition-hash": "sha256:7b646001dd4fc99e7668a5347cd70af6441e9fd341ed3a8223f235fb90973a8a",
+              "position\/created-event-time": 1200000,
+              "position\/created-order": {
+                "event-id": 0,
+                "execution-id": "Y14_round-two-shared-liquidity-run-execution",
+                "run-id": "Y14_round-two-shared-liquidity-run",
+                "scenario-id": "Y14_round-two-shared-liquidity",
+                "schema-version": "pro-rata-application-order.v2",
+                "step": 6
+              },
+              "position\/cumulative-fulfilled": 36,
+              "position\/current-amount": 64,
+              "position\/deadline-ts": 3792000,
+              "position\/eligibility": "later-liquidity",
+              "position\/id": "0xDan\/deferred\/1\/via\/pro-rata-propagation-bb1fed62a8854a82",
+              "position\/origin-propagation-id": "pro-rata-propagation-bb1fed62a8854a82",
+              "position\/original-obligation": 100,
+              "position\/original-priority": 3,
+              "position\/original-priority-source": "from-precondition",
+              "position\/parent-hash": "sha256:c6ea0f3d7d663e929fd3cd4fa8490c003878290150c6aaa4ed5e2bcafe3b309d",
+              "position\/parent-id": "0xDan",
+              "position\/participant-id": "0xDan",
+              "position\/root-obligation-id": "0xDan",
+              "position\/round": 1,
+              "position\/status": "active",
+              "position\/token": "USDC",
+              "position\/type": "deferred-withdrawal"
+            },
+            "position\/root-obligation-id": "0xDan",
+            "position\/round": 1,
+            "position\/status": "closed",
+            "position\/successor-id": null,
+            "position\/token": "USDC",
+            "position\/type": "deferred-withdrawal",
+            "schema-version": "deferred-position-closure.v1"
+          }
+        },
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "last-accrual-index": 1,
+        "last-accrual-time": 1200000,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 3,
+        "owner\/id": "0xDan",
+        "partial-fill-affected?": true,
+        "position\/id": "0xDan",
+        "principal": 100,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 100,
+          "$denominator": 1
+        },
+        "shortfall": null,
+        "shortfall-affected?": false,
+        "status": "withdrawn",
+        "token": "USDC",
+        "unrealized-yield": 0
+      }
+    }
+  },
+  "run\/id": "Y14_round-two-shared-liquidity-run",
+  "scenario\/id": "Y14_round-two-shared-liquidity",
+  "world\/after-full-hash": "76c022e103f9ddc4348e120781ba1d47572e9caa7179742518fb37bb1ed1f1ec",
+  "world\/after-hash": "ebfadecb2340226763317a477d748a19d742178cac4d21c70f48c0d487392251",
+  "world\/before-full-hash": "a1d150995fec24e55babd9acfbe1ea6935bcacc39dc9f676a48cdea29bbe34aa",
+  "world\/before-hash": "755af592c0c714535213affcf78e3c8d46b5957710c0cb5af484b46be5b9f107"
+}

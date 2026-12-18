@@ -1,0 +1,71 @@
+{
+  "event\/seq": 0,
+  "evidence\/chain-hash-scheme": "link-v1",
+  "evidence\/chain-prev-hash": "f994fed68a8995066ec955eede72a0b02a024b3b6335f7c4abdd151e0380ca25",
+  "evidence\/chain-self-hash": "4c680a84a8eb08606dfbf0c316ad1d2e3fee0460274d158195d7805b0cf33f2a",
+  "evidence\/chain-seq": 7,
+  "evidence\/context": {
+    "ctx\/event-index": 0,
+    "ctx\/event-type": "yield_deposit",
+    "ctx\/run-id": "Y02_vault-shortfall-partial-withdraw-run",
+    "ctx\/scenario-id": "Y02_vault-shortfall-partial-withdraw",
+    "deposit\/module-id": "aave-v3",
+    "deposit\/position-id": "0xOwnerA",
+    "deposit\/token": "USDC"
+  },
+  "evidence\/hash": "f188e4fe7920af432caa61ca4da951c561498747f19d9a41e7af417b98126c51",
+  "evidence\/importance": "core",
+  "evidence\/schema-version": "event-evidence.v1",
+  "evidence\/type": "yield-deposit",
+  "inputs": {
+    "deposit\/params": {
+      "amount": 1000,
+      "module\/id": "aave-v3",
+      "original-priority": 0,
+      "owner\/id": "0xOwnerA",
+      "token": "USDC"
+    }
+  },
+  "post-state": {
+    "deposit\/after-positions": {
+      "0xOwnerA": {
+        "accrual-dust-remainder": 0,
+        "capital-event-affected?": false,
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 0,
+        "owner\/id": "0xOwnerA",
+        "partial-fill-affected?": false,
+        "position\/id": "0xOwnerA",
+        "principal": 1000,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 1000,
+          "$denominator": 1
+        },
+        "shortfall-affected?": false,
+        "status": "active",
+        "token": "USDC",
+        "unrealized-yield": 0
+      }
+    }
+  },
+  "pre-state": {
+    "deposit\/before-positions": null
+  },
+  "run\/id": "Y02_vault-shortfall-partial-withdraw-run",
+  "scenario\/id": "Y02_vault-shortfall-partial-withdraw",
+  "world\/after-full-hash": "df0af2f99221fa2b9e2117dd357d1663fa7aa4be19e28e04c26a97114f426b22",
+  "world\/after-hash": "87acefe14958bed553d74dfbb9da121d28af05026cb89f8be02b1ab302468dee",
+  "world\/before-full-hash": "54dcd422b57a08e04c48e0c620a8405e0a47cebceb5f87aa6e62bb91ef88bbb8",
+  "world\/before-hash": "32be21ce44daeade1d272c3859ce3e34f86ae13093e59964a78ed6b02fb4139c"
+}

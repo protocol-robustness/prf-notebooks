@@ -1,0 +1,71 @@
+{
+  "event\/seq": 0,
+  "evidence\/chain-hash-scheme": "link-v1",
+  "evidence\/chain-prev-hash": "9ae179607eb2139c5dfaec2427833fe726a3f322290b7ac4670306a6d2536b7b",
+  "evidence\/chain-self-hash": "70f3c774fddc69eecea9e8273b14f2217679b4e0cd3057ec6f63b6894ff365dc",
+  "evidence\/chain-seq": 11,
+  "evidence\/context": {
+    "ctx\/event-index": 0,
+    "ctx\/event-type": "yield_deposit",
+    "ctx\/run-id": "Y03_vault-risk-override-schedule-shadowing-run",
+    "ctx\/scenario-id": "Y03_vault-risk-override-schedule-shadowing",
+    "deposit\/module-id": "yield.provider\/liquid-lending",
+    "deposit\/position-id": "0xOwnerA",
+    "deposit\/token": "USDC"
+  },
+  "evidence\/hash": "1c6e9e7d22a6de598efe942701d15f628d59dfdc906a8352f02c3e599d38d4e1",
+  "evidence\/importance": "core",
+  "evidence\/schema-version": "event-evidence.v1",
+  "evidence\/type": "yield-deposit",
+  "inputs": {
+    "deposit\/params": {
+      "amount": 1000,
+      "module\/id": "yield.provider\/liquid-lending",
+      "original-priority": 0,
+      "owner\/id": "0xOwnerA",
+      "token": "USDC"
+    }
+  },
+  "post-state": {
+    "deposit\/after-positions": {
+      "0xOwnerA": {
+        "accrual-dust-remainder": 0,
+        "capital-event-affected?": false,
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "module\/id": "yield.provider\/liquid-lending",
+        "oracle-stale-affected?": false,
+        "original-priority": 0,
+        "owner\/id": "0xOwnerA",
+        "partial-fill-affected?": false,
+        "position\/id": "0xOwnerA",
+        "principal": 1000,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 1000,
+          "$denominator": 1
+        },
+        "shortfall-affected?": false,
+        "status": "active",
+        "token": "USDC",
+        "unrealized-yield": 0
+      }
+    }
+  },
+  "pre-state": {
+    "deposit\/before-positions": null
+  },
+  "run\/id": "Y03_vault-risk-override-schedule-shadowing-run",
+  "scenario\/id": "Y03_vault-risk-override-schedule-shadowing",
+  "world\/after-full-hash": "e85674b44c46275740b889fe5284084e88433c24a3f78a2d522022f353781222",
+  "world\/after-hash": "1cb92fc5b596bf64a492712efaaa69f7b5de5267d0fd6d530416061b35d00954",
+  "world\/before-full-hash": "d5b16f84e3457c6375d8fda62ba90d3ea32320577d963b9f83049ca64fb8b5ed",
+  "world\/before-hash": "32be21ce44daeade1d272c3859ce3e34f86ae13093e59964a78ed6b02fb4139c"
+}

@@ -1,0 +1,130 @@
+{
+  "event\/seq": 1,
+  "evidence\/chain-hash-scheme": "link-v1",
+  "evidence\/chain-prev-hash": "96abdce4dc7068b25ec997abb96f110bea441b776ee168a134ca14cd4f8eefe9",
+  "evidence\/chain-self-hash": "55abef8bd55f7f8af5245f2b952c6cd6a0672851754d9aa6c22432fce7d29e58",
+  "evidence\/chain-seq": 41,
+  "evidence\/context": {
+    "ctx\/event-index": 1,
+    "ctx\/event-type": "yield_deposit",
+    "ctx\/run-id": "Y12_cascading-cap-redistribution-run",
+    "ctx\/scenario-id": "Y12_cascading-cap-redistribution",
+    "deposit\/module-id": "aave-v3",
+    "deposit\/position-id": "0xBob",
+    "deposit\/token": "USDC"
+  },
+  "evidence\/hash": "79a299f06240d29b0c41a76002ad1acf9cb8cdcc17c9d7c1a0e3c58ea2676215",
+  "evidence\/importance": "core",
+  "evidence\/schema-version": "event-evidence.v1",
+  "evidence\/type": "yield-deposit",
+  "inputs": {
+    "deposit\/params": {
+      "amount": 20,
+      "module\/id": "aave-v3",
+      "original-priority": 1,
+      "owner\/id": "0xBob",
+      "token": "USDC"
+    }
+  },
+  "post-state": {
+    "deposit\/after-positions": {
+      "0xAlice": {
+        "accrual-dust-remainder": 0,
+        "capital-event-affected?": false,
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 0,
+        "owner\/id": "0xAlice",
+        "partial-fill-affected?": false,
+        "position\/id": "0xAlice",
+        "principal": 70,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 70,
+          "$denominator": 1
+        },
+        "shortfall-affected?": false,
+        "status": "active",
+        "token": "USDC",
+        "unrealized-yield": 0
+      },
+      "0xBob": {
+        "accrual-dust-remainder": 0,
+        "capital-event-affected?": false,
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 1,
+        "owner\/id": "0xBob",
+        "partial-fill-affected?": false,
+        "position\/id": "0xBob",
+        "principal": 20,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 20,
+          "$denominator": 1
+        },
+        "shortfall-affected?": false,
+        "status": "active",
+        "token": "USDC",
+        "unrealized-yield": 0
+      }
+    }
+  },
+  "pre-state": {
+    "deposit\/before-positions": {
+      "0xAlice": {
+        "accrual-dust-remainder": 0,
+        "capital-event-affected?": false,
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 0,
+        "owner\/id": "0xAlice",
+        "partial-fill-affected?": false,
+        "position\/id": "0xAlice",
+        "principal": 70,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 70,
+          "$denominator": 1
+        },
+        "shortfall-affected?": false,
+        "status": "active",
+        "token": "USDC",
+        "unrealized-yield": 0
+      }
+    }
+  },
+  "run\/id": "Y12_cascading-cap-redistribution-run",
+  "scenario\/id": "Y12_cascading-cap-redistribution",
+  "world\/after-full-hash": "d0717386651cadd9a24ceb0ce0c0c93ae042babcb6ec8408e501738f589a9017",
+  "world\/after-hash": "d09f3154a11b1f014bea7d1e92ad2f9adb7d4ecf41aee3dfd84ceb197a764282",
+  "world\/before-full-hash": "a39a731c39a8ed1a8e71b4fa47f5fc6613a463be1e9e38fe5b078de0b18e33df",
+  "world\/before-hash": "0b148a325083a97c59b3eea1e0dcf1e89ff47b75a181d7d15fe248befb9cefdf"
+}

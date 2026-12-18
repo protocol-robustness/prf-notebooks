@@ -1,0 +1,188 @@
+{
+  "event\/seq": 2,
+  "evidence\/chain-hash-scheme": "link-v1",
+  "evidence\/chain-prev-hash": "77d3d58b773afd9d2da90057b9484893a78d826f536ce19389957bf40b839f9e",
+  "evidence\/chain-self-hash": "9e8fee6a9f98ebbe9f000f087a022aebb412d253666c3aad8a8d40f0eb5ce5e4",
+  "evidence\/chain-seq": 34,
+  "evidence\/context": {
+    "ctx\/event-index": 2,
+    "ctx\/event-type": "yield_deposit",
+    "ctx\/run-id": "Y10_shared-pool-largest-remainder-pro-rata-run",
+    "ctx\/scenario-id": "Y10_shared-pool-largest-remainder-pro-rata",
+    "deposit\/module-id": "aave-v3",
+    "deposit\/position-id": "0xCarol",
+    "deposit\/token": "USDC"
+  },
+  "evidence\/hash": "0fcaa9661fcf3a35ced619c645baf70a96ff0825eb1318788c0c00a8feedc74c",
+  "evidence\/importance": "core",
+  "evidence\/schema-version": "event-evidence.v1",
+  "evidence\/type": "yield-deposit",
+  "inputs": {
+    "deposit\/params": {
+      "amount": 100,
+      "module\/id": "aave-v3",
+      "original-priority": 2,
+      "owner\/id": "0xCarol",
+      "token": "USDC"
+    }
+  },
+  "post-state": {
+    "deposit\/after-positions": {
+      "0xAlice": {
+        "accrual-dust-remainder": 0,
+        "capital-event-affected?": false,
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 0,
+        "owner\/id": "0xAlice",
+        "partial-fill-affected?": false,
+        "position\/id": "0xAlice",
+        "principal": 100,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 100,
+          "$denominator": 1
+        },
+        "shortfall-affected?": false,
+        "status": "active",
+        "token": "USDC",
+        "unrealized-yield": 0
+      },
+      "0xBob": {
+        "accrual-dust-remainder": 0,
+        "capital-event-affected?": false,
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 1,
+        "owner\/id": "0xBob",
+        "partial-fill-affected?": false,
+        "position\/id": "0xBob",
+        "principal": 100,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 100,
+          "$denominator": 1
+        },
+        "shortfall-affected?": false,
+        "status": "active",
+        "token": "USDC",
+        "unrealized-yield": 0
+      },
+      "0xCarol": {
+        "accrual-dust-remainder": 0,
+        "capital-event-affected?": false,
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 2,
+        "owner\/id": "0xCarol",
+        "partial-fill-affected?": false,
+        "position\/id": "0xCarol",
+        "principal": 100,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 100,
+          "$denominator": 1
+        },
+        "shortfall-affected?": false,
+        "status": "active",
+        "token": "USDC",
+        "unrealized-yield": 0
+      }
+    }
+  },
+  "pre-state": {
+    "deposit\/before-positions": {
+      "0xAlice": {
+        "accrual-dust-remainder": 0,
+        "capital-event-affected?": false,
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 0,
+        "owner\/id": "0xAlice",
+        "partial-fill-affected?": false,
+        "position\/id": "0xAlice",
+        "principal": 100,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 100,
+          "$denominator": 1
+        },
+        "shortfall-affected?": false,
+        "status": "active",
+        "token": "USDC",
+        "unrealized-yield": 0
+      },
+      "0xBob": {
+        "accrual-dust-remainder": 0,
+        "capital-event-affected?": false,
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 1,
+        "owner\/id": "0xBob",
+        "partial-fill-affected?": false,
+        "position\/id": "0xBob",
+        "principal": 100,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 100,
+          "$denominator": 1
+        },
+        "shortfall-affected?": false,
+        "status": "active",
+        "token": "USDC",
+        "unrealized-yield": 0
+      }
+    }
+  },
+  "run\/id": "Y10_shared-pool-largest-remainder-pro-rata-run",
+  "scenario\/id": "Y10_shared-pool-largest-remainder-pro-rata",
+  "world\/after-full-hash": "4b66734dd5fd11aa80ba7e61b45b24a698c37aa4439548a905d46c2eafedd6a9",
+  "world\/after-hash": "eeb22f6e01ed1fe1d12030b46db082385df0e7c34c0acf0eee7c9530f45d1110",
+  "world\/before-full-hash": "50bda8c49488638216539e69354885d47b976aeb8169d69724717727944de8b4",
+  "world\/before-hash": "b279bbd459162bab2e820dfafd0c8434df8157c4dc609df730a237fca5aa088a"
+}

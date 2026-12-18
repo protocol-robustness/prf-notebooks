@@ -1,0 +1,71 @@
+{
+  "event\/seq": 0,
+  "evidence\/chain-hash-scheme": "link-v1",
+  "evidence\/chain-prev-hash": "0a396db5602a7b56e27b7bc3313dc7b3b3574fc42b09111611fd3edfc951a7df",
+  "evidence\/chain-self-hash": "b7fed2f2ea8ffac013532c58f6249a18bdba2a63f118b7b4b4b040930e284cb9",
+  "evidence\/chain-seq": 14,
+  "evidence\/context": {
+    "ctx\/event-index": 0,
+    "ctx\/event-type": "yield_deposit",
+    "ctx\/run-id": "Y04_vault-recovery-claim-deferred-run",
+    "ctx\/scenario-id": "Y04_vault-recovery-claim-deferred",
+    "deposit\/module-id": "aave-v3",
+    "deposit\/position-id": "0xOwnerA",
+    "deposit\/token": "USDC"
+  },
+  "evidence\/hash": "e173ae52e62a6293041c5e22a50f3288712c7f4f1d643e5d5ada97f88c2593f0",
+  "evidence\/importance": "core",
+  "evidence\/schema-version": "event-evidence.v1",
+  "evidence\/type": "yield-deposit",
+  "inputs": {
+    "deposit\/params": {
+      "amount": 1000,
+      "module\/id": "aave-v3",
+      "original-priority": 0,
+      "owner\/id": "0xOwnerA",
+      "token": "USDC"
+    }
+  },
+  "post-state": {
+    "deposit\/after-positions": {
+      "0xOwnerA": {
+        "accrual-dust-remainder": 0,
+        "capital-event-affected?": false,
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 0,
+        "owner\/id": "0xOwnerA",
+        "partial-fill-affected?": false,
+        "position\/id": "0xOwnerA",
+        "principal": 1000,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 1000,
+          "$denominator": 1
+        },
+        "shortfall-affected?": false,
+        "status": "active",
+        "token": "USDC",
+        "unrealized-yield": 0
+      }
+    }
+  },
+  "pre-state": {
+    "deposit\/before-positions": null
+  },
+  "run\/id": "Y04_vault-recovery-claim-deferred-run",
+  "scenario\/id": "Y04_vault-recovery-claim-deferred",
+  "world\/after-full-hash": "ddf65942126309c7bfb57b0fb779193118c33534b5617f7481831b2022d990e6",
+  "world\/after-hash": "87acefe14958bed553d74dfbb9da121d28af05026cb89f8be02b1ab302468dee",
+  "world\/before-full-hash": "41caae45bfb3c6f884e0d697d886d805d3351ebae4a17bdf5e30e84cd1780370",
+  "world\/before-hash": "32be21ce44daeade1d272c3859ce3e34f86ae13093e59964a78ed6b02fb4139c"
+}

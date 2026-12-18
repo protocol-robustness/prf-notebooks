@@ -1,0 +1,71 @@
+{
+  "event\/seq": 0,
+  "evidence\/chain-hash-scheme": "link-v1",
+  "evidence\/chain-prev-hash": "a4d302c310ba09549fb4585f50f3c5a5f1f74e1e1e3957d9deed3c50c04774ea",
+  "evidence\/chain-self-hash": "9a61cb444926b571de543d742daca0b77f79303af837159ad2543cc0b7192e99",
+  "evidence\/chain-seq": 32,
+  "evidence\/context": {
+    "ctx\/event-index": 0,
+    "ctx\/event-type": "yield_deposit",
+    "ctx\/run-id": "Y10_shared-pool-largest-remainder-pro-rata-run",
+    "ctx\/scenario-id": "Y10_shared-pool-largest-remainder-pro-rata",
+    "deposit\/module-id": "aave-v3",
+    "deposit\/position-id": "0xAlice",
+    "deposit\/token": "USDC"
+  },
+  "evidence\/hash": "aa0d6aa3cbdaf9df9004bd2f87ca347c7f55183b42d56282a2a9b4cc7f7835ea",
+  "evidence\/importance": "core",
+  "evidence\/schema-version": "event-evidence.v1",
+  "evidence\/type": "yield-deposit",
+  "inputs": {
+    "deposit\/params": {
+      "amount": 100,
+      "module\/id": "aave-v3",
+      "original-priority": 0,
+      "owner\/id": "0xAlice",
+      "token": "USDC"
+    }
+  },
+  "post-state": {
+    "deposit\/after-positions": {
+      "0xAlice": {
+        "accrual-dust-remainder": 0,
+        "capital-event-affected?": false,
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 0,
+        "owner\/id": "0xAlice",
+        "partial-fill-affected?": false,
+        "position\/id": "0xAlice",
+        "principal": 100,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 100,
+          "$denominator": 1
+        },
+        "shortfall-affected?": false,
+        "status": "active",
+        "token": "USDC",
+        "unrealized-yield": 0
+      }
+    }
+  },
+  "pre-state": {
+    "deposit\/before-positions": null
+  },
+  "run\/id": "Y10_shared-pool-largest-remainder-pro-rata-run",
+  "scenario\/id": "Y10_shared-pool-largest-remainder-pro-rata",
+  "world\/after-full-hash": "c6bb7d81a33409f97fc64599a82dc490a54056450e74aa1f2a059c5c0d21cf56",
+  "world\/after-hash": "2e25c89b8b5dd3f3350f928cf4a6af59ce3b7df5c3b1acc5fb025adf199389c0",
+  "world\/before-full-hash": "8d2bc9351c8f817daa3666516144eb3b6853017eebcf8a1ea45f37f4c6eb133f",
+  "world\/before-hash": "32be21ce44daeade1d272c3859ce3e34f86ae13093e59964a78ed6b02fb4139c"
+}

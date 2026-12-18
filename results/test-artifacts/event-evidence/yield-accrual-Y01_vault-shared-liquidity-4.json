@@ -1,0 +1,183 @@
+{
+  "event\/seq": 2,
+  "evidence\/chain-hash-scheme": "link-v1",
+  "evidence\/chain-prev-hash": "01f1166f46f1bdbeb3f2b43726b84835511ac75c03b75f9988304f9ca56b195f",
+  "evidence\/chain-self-hash": "5b097a36a544a8213d7a407884fc8062093cf1608335af26f0be83e99057ddf0",
+  "evidence\/chain-seq": 4,
+  "evidence\/context": {
+    "accrual\/accrual-mode": "dust-threshold",
+    "accrual\/deferred-delta": 0,
+    "accrual\/final-index": {
+      "den": "7884",
+      "num": "7885"
+    },
+    "accrual\/module-id": "aave-v3",
+    "accrual\/now": 1100000,
+    "accrual\/position-id": "0xOwnerB",
+    "accrual\/previous-index": {
+      "den": "1",
+      "num": "1"
+    },
+    "accrual\/short-circuits": [
+      "dust-threshold"
+    ],
+    "accrual\/token": "USDC",
+    "accrual\/yield-delta": 0,
+    "ctx\/event-index": 2,
+    "ctx\/event-type": "yield_accrue",
+    "ctx\/run-id": "Y01_vault-shared-liquidity-run",
+    "ctx\/scenario-id": "Y01_vault-shared-liquidity"
+  },
+  "evidence\/hash": "6da792a786372451276d6b6952850e3374920bd41687a95ffa4a2020669c82d9",
+  "evidence\/importance": "core",
+  "evidence\/schema-version": "event-evidence.v1",
+  "evidence\/type": "yield-accrual",
+  "inputs": {
+    "accrual\/decision": {
+      "accrual-dust-carry": {
+        "$type": "ratio",
+        "$numerator": 500,
+        "$denominator": 1971
+      },
+      "accrual-mode": "dust-threshold",
+      "attempted-accrual-delta": 0,
+      "attempted-index": {
+        "$type": "ratio",
+        "$numerator": 7885,
+        "$denominator": 7884
+      },
+      "base-apy-bps": 400,
+      "config": {
+        "max-index-delta-policy": "cap",
+        "max-index-delta-ratio": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 20
+        },
+        "min-accrual-delta": 1,
+        "stale-oracle-floor-bps": 0,
+        "stale-oracle-max-seconds": 86400
+      },
+      "deferred-yield-delta": 0,
+      "dt": 100000,
+      "effective-apy-bps": 400,
+      "evidence": {
+        "accrual-mode": "dust-threshold",
+        "attempted-delta": 0,
+        "attempted-index": {
+          "den": "7884",
+          "num": "7885"
+        },
+        "base-apy-bps": 400,
+        "delta-exact": {
+          "den": "1971",
+          "num": "500"
+        },
+        "dt": 100000,
+        "dust-carry-after": {
+          "den": "1971",
+          "num": "500"
+        },
+        "dust-carry-prior": {
+          "den": "1",
+          "num": "0"
+        },
+        "dust-threshold-applied": true,
+        "effective-apy-bps": 400,
+        "final-index": {
+          "den": "7884",
+          "num": "7885"
+        },
+        "final-units": 0,
+        "min-accrual-delta": 1,
+        "now": 1100000,
+        "previous-index": {
+          "den": "1",
+          "num": "1"
+        },
+        "schema-version": "accrual-decision.v2",
+        "shares": {
+          "den": "1",
+          "num": "2000"
+        },
+        "short-circuits": [
+          "dust-threshold"
+        ]
+      },
+      "exact-accrual-delta": {
+        "$type": "ratio",
+        "$numerator": 500,
+        "$denominator": 1971
+      },
+      "exact-final-value": {
+        "$type": "ratio",
+        "$numerator": 3942500,
+        "$denominator": 1971
+      },
+      "exact-prev-value": 2000,
+      "final-accrual-delta": 0,
+      "final-index": {
+        "$type": "ratio",
+        "$numerator": 7885,
+        "$denominator": 7884
+      },
+      "haircut-yield-delta": 0,
+      "module-id": "aave-v3",
+      "now": 1100000,
+      "position": {
+        "accrual-dust-remainder": 0,
+        "capital-event-affected?": false,
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 1,
+        "owner\/id": "0xOwnerB",
+        "partial-fill-affected?": false,
+        "position\/id": "0xOwnerB",
+        "principal": 2000,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 2000,
+          "$denominator": 1
+        },
+        "shortfall-affected?": false,
+        "status": "active",
+        "token": "USDC",
+        "unrealized-yield": 0
+      },
+      "position-id": "0xOwnerB",
+      "previous-index": {
+        "$type": "ratio",
+        "$numerator": 1,
+        "$denominator": 1
+      },
+      "realized-yield-delta": 0,
+      "short-circuits": [
+        "dust-threshold"
+      ],
+      "token": "USDC",
+      "unrealized-yield-delta": 0,
+      "workflow-id": null
+    }
+  },
+  "post-state": {
+    "accrual\/after": {}
+  },
+  "pre-state": {
+    "accrual\/before": {}
+  },
+  "run\/id": "Y01_vault-shared-liquidity-run",
+  "scenario\/id": "Y01_vault-shared-liquidity",
+  "world\/after-full-hash": "f01bc5bdc1a319b43023f81d3f1ac8af7abfecd3b5e2ab3e612f4ebf7777f9f2",
+  "world\/after-hash": "4c8be7fd8221653ef7bd20299365c2f331226f93883c3780a64940806a85435f",
+  "world\/before-full-hash": "317ab8c0d4175534cb865bfab8a770b53f4c3bb9ac550a9b8e6b86540845ad63",
+  "world\/before-hash": "03747bcc1a38e47069420025f1338938cbe623ea9ecd0f7b7d8947950080f12c"
+}

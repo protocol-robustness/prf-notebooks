@@ -1,0 +1,188 @@
+{
+  "event\/seq": 2,
+  "evidence\/chain-hash-scheme": "link-v1",
+  "evidence\/chain-prev-hash": "55abef8bd55f7f8af5245f2b952c6cd6a0672851754d9aa6c22432fce7d29e58",
+  "evidence\/chain-self-hash": "b70ed600f3a575865a3f1333a412eee9d20e4c263d0a7eb36242713833df5233",
+  "evidence\/chain-seq": 42,
+  "evidence\/context": {
+    "ctx\/event-index": 2,
+    "ctx\/event-type": "yield_deposit",
+    "ctx\/run-id": "Y12_cascading-cap-redistribution-run",
+    "ctx\/scenario-id": "Y12_cascading-cap-redistribution",
+    "deposit\/module-id": "aave-v3",
+    "deposit\/position-id": "0xCarol",
+    "deposit\/token": "USDC"
+  },
+  "evidence\/hash": "0f5f569d63dc858397636d7c9cd5053a6a737435b29bed6a80db4f34bb5981d3",
+  "evidence\/importance": "core",
+  "evidence\/schema-version": "event-evidence.v1",
+  "evidence\/type": "yield-deposit",
+  "inputs": {
+    "deposit\/params": {
+      "amount": 30,
+      "module\/id": "aave-v3",
+      "original-priority": 2,
+      "owner\/id": "0xCarol",
+      "token": "USDC"
+    }
+  },
+  "post-state": {
+    "deposit\/after-positions": {
+      "0xAlice": {
+        "accrual-dust-remainder": 0,
+        "capital-event-affected?": false,
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 0,
+        "owner\/id": "0xAlice",
+        "partial-fill-affected?": false,
+        "position\/id": "0xAlice",
+        "principal": 70,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 70,
+          "$denominator": 1
+        },
+        "shortfall-affected?": false,
+        "status": "active",
+        "token": "USDC",
+        "unrealized-yield": 0
+      },
+      "0xBob": {
+        "accrual-dust-remainder": 0,
+        "capital-event-affected?": false,
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 1,
+        "owner\/id": "0xBob",
+        "partial-fill-affected?": false,
+        "position\/id": "0xBob",
+        "principal": 20,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 20,
+          "$denominator": 1
+        },
+        "shortfall-affected?": false,
+        "status": "active",
+        "token": "USDC",
+        "unrealized-yield": 0
+      },
+      "0xCarol": {
+        "accrual-dust-remainder": 0,
+        "capital-event-affected?": false,
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 2,
+        "owner\/id": "0xCarol",
+        "partial-fill-affected?": false,
+        "position\/id": "0xCarol",
+        "principal": 30,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 30,
+          "$denominator": 1
+        },
+        "shortfall-affected?": false,
+        "status": "active",
+        "token": "USDC",
+        "unrealized-yield": 0
+      }
+    }
+  },
+  "pre-state": {
+    "deposit\/before-positions": {
+      "0xAlice": {
+        "accrual-dust-remainder": 0,
+        "capital-event-affected?": false,
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 0,
+        "owner\/id": "0xAlice",
+        "partial-fill-affected?": false,
+        "position\/id": "0xAlice",
+        "principal": 70,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 70,
+          "$denominator": 1
+        },
+        "shortfall-affected?": false,
+        "status": "active",
+        "token": "USDC",
+        "unrealized-yield": 0
+      },
+      "0xBob": {
+        "accrual-dust-remainder": 0,
+        "capital-event-affected?": false,
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 1,
+        "owner\/id": "0xBob",
+        "partial-fill-affected?": false,
+        "position\/id": "0xBob",
+        "principal": 20,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 20,
+          "$denominator": 1
+        },
+        "shortfall-affected?": false,
+        "status": "active",
+        "token": "USDC",
+        "unrealized-yield": 0
+      }
+    }
+  },
+  "run\/id": "Y12_cascading-cap-redistribution-run",
+  "scenario\/id": "Y12_cascading-cap-redistribution",
+  "world\/after-full-hash": "57d8303256a0c7e329108e84be58f788334442054c1c77cf06bd2795a937f4f0",
+  "world\/after-hash": "124370d1a6bf1e23d4738a66c5cde9372ac17628870a4483008894b42284d1f9",
+  "world\/before-full-hash": "2b3099c8a8f43f75fbeca5ca59f9d4faa1227a50d484c1e8f82908c328041e92",
+  "world\/before-hash": "007eb8248c1becfe35c1b3f17fdd034c359072f129aa3c99ef2d2863793e8e7b"
+}

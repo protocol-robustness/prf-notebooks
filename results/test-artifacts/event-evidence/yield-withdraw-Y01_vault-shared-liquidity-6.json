@@ -1,0 +1,224 @@
+{
+  "event\/seq": 4,
+  "evidence\/chain-hash-scheme": "link-v1",
+  "evidence\/chain-prev-hash": "ae760b552c9e9d91079510ecbe38e83b82395cac66905c1451e361f060af2d59",
+  "evidence\/chain-self-hash": "f994fed68a8995066ec955eede72a0b02a024b3b6335f7c4abdd151e0380ca25",
+  "evidence\/chain-seq": 6,
+  "evidence\/context": {
+    "ctx\/event-index": 4,
+    "ctx\/event-type": "yield_withdraw",
+    "ctx\/run-id": "Y01_vault-shared-liquidity-run",
+    "ctx\/scenario-id": "Y01_vault-shared-liquidity",
+    "withdraw\/module-id": "aave-v3",
+    "withdraw\/position-id": "0xOwnerA"
+  },
+  "evidence\/hash": "b160e171db7833c0c51bdb147ec5ce891724d329e79977a91f8b5628eb183349",
+  "evidence\/importance": "core",
+  "evidence\/schema-version": "event-evidence.v1",
+  "evidence\/type": "yield-withdraw",
+  "inputs": {
+    "withdraw\/params": {
+      "event-time": 1200000,
+      "module\/id": "aave-v3",
+      "owner\/id": "0xOwnerA",
+      "shortfall": null,
+      "token": "USDC"
+    },
+    "withdraw\/partial-fill-decision": null
+  },
+  "post-state": {
+    "withdraw\/after-positions": {
+      "0xOwnerA": {
+        "accrual-dust-remainder": {
+          "$type": "ratio",
+          "$numerator": 250,
+          "$denominator": 1971
+        },
+        "capital-event-affected?": false,
+        "current-index": {
+          "$type": "ratio",
+          "$numerator": 7885,
+          "$denominator": 7884
+        },
+        "current-value": 1000,
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "last-accrual-index": {
+          "$type": "ratio",
+          "$numerator": 7885,
+          "$denominator": 7884
+        },
+        "last-accrual-time": 1200000,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 0,
+        "owner\/id": "0xOwnerA",
+        "partial-fill-affected?": false,
+        "position\/id": "0xOwnerA",
+        "principal": 1000,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 1000,
+          "$denominator": 1
+        },
+        "shortfall": null,
+        "shortfall-affected?": false,
+        "status": "withdrawn",
+        "token": "USDC",
+        "unrealized-yield": 0
+      },
+      "0xOwnerB": {
+        "accrual-dust-remainder": {
+          "$type": "ratio",
+          "$numerator": 500,
+          "$denominator": 1971
+        },
+        "capital-event-affected?": false,
+        "current-index": {
+          "$type": "ratio",
+          "$numerator": 7885,
+          "$denominator": 7884
+        },
+        "current-value": 2000,
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "last-accrual-index": {
+          "$type": "ratio",
+          "$numerator": 7885,
+          "$denominator": 7884
+        },
+        "last-accrual-time": 1100000,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 1,
+        "owner\/id": "0xOwnerB",
+        "partial-fill-affected?": false,
+        "position\/id": "0xOwnerB",
+        "principal": 2000,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 2000,
+          "$denominator": 1
+        },
+        "shortfall-affected?": false,
+        "status": "active",
+        "token": "USDC",
+        "unrealized-yield": 0
+      }
+    }
+  },
+  "pre-state": {
+    "withdraw\/before-positions": {
+      "0xOwnerA": {
+        "accrual-dust-remainder": {
+          "$type": "ratio",
+          "$numerator": 250,
+          "$denominator": 1971
+        },
+        "capital-event-affected?": false,
+        "current-index": {
+          "$type": "ratio",
+          "$numerator": 7885,
+          "$denominator": 7884
+        },
+        "current-value": 1000,
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "last-accrual-index": {
+          "$type": "ratio",
+          "$numerator": 7885,
+          "$denominator": 7884
+        },
+        "last-accrual-time": 1100000,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 0,
+        "owner\/id": "0xOwnerA",
+        "partial-fill-affected?": false,
+        "position\/id": "0xOwnerA",
+        "principal": 1000,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 1000,
+          "$denominator": 1
+        },
+        "shortfall-affected?": false,
+        "status": "active",
+        "token": "USDC",
+        "unrealized-yield": 0
+      },
+      "0xOwnerB": {
+        "accrual-dust-remainder": {
+          "$type": "ratio",
+          "$numerator": 500,
+          "$denominator": 1971
+        },
+        "capital-event-affected?": false,
+        "current-index": {
+          "$type": "ratio",
+          "$numerator": 7885,
+          "$denominator": 7884
+        },
+        "current-value": 2000,
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "last-accrual-index": {
+          "$type": "ratio",
+          "$numerator": 7885,
+          "$denominator": 7884
+        },
+        "last-accrual-time": 1100000,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 1,
+        "owner\/id": "0xOwnerB",
+        "partial-fill-affected?": false,
+        "position\/id": "0xOwnerB",
+        "principal": 2000,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 2000,
+          "$denominator": 1
+        },
+        "shortfall-affected?": false,
+        "status": "active",
+        "token": "USDC",
+        "unrealized-yield": 0
+      }
+    }
+  },
+  "run\/id": "Y01_vault-shared-liquidity-run",
+  "scenario\/id": "Y01_vault-shared-liquidity",
+  "world\/after-full-hash": "6684642f390f52d3993d4bb6b6d1dfda43153a4fc778b661f08ee5f752332f0d",
+  "world\/after-hash": "69ff16f713a65c59309b57eb46eafa2beb1d54523d073709e0a51552e5f63130",
+  "world\/before-full-hash": "c2cf03932d10cea41c2eca5dea28407e235edbf74d4d4b70446378be5f7bf5aa",
+  "world\/before-hash": "8e3399795f492d410979a4592f7582dc97ac212a2a9f15e9c2ee4e703ba3f9d9"
+}

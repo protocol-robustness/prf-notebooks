@@ -1,0 +1,71 @@
+{
+  "event\/seq": 0,
+  "evidence\/chain-hash-scheme": "link-v1",
+  "evidence\/chain-prev-hash": "a2a36ab888a22b2de32494b08cfc55506cfca544a100bc2e00bde64bbc79d9a9",
+  "evidence\/chain-self-hash": "ead359919c4c376898f1898506b631e6fab1cdfc92b75ce4e02662ec06e5bebd",
+  "evidence\/chain-seq": 36,
+  "evidence\/context": {
+    "ctx\/event-index": 0,
+    "ctx\/event-type": "yield_deposit",
+    "ctx\/run-id": "Y11_cap-constrained-pro-rata-redistribution-run",
+    "ctx\/scenario-id": "Y11_cap-constrained-pro-rata-redistribution",
+    "deposit\/module-id": "aave-v3",
+    "deposit\/position-id": "0xAlice",
+    "deposit\/token": "USDC"
+  },
+  "evidence\/hash": "a89148229b02eb09d58d66cac9e2963561ce8191fa4e55b71848b616190e8903",
+  "evidence\/importance": "core",
+  "evidence\/schema-version": "event-evidence.v1",
+  "evidence\/type": "yield-deposit",
+  "inputs": {
+    "deposit\/params": {
+      "amount": 60,
+      "module\/id": "aave-v3",
+      "original-priority": 0,
+      "owner\/id": "0xAlice",
+      "token": "USDC"
+    }
+  },
+  "post-state": {
+    "deposit\/after-positions": {
+      "0xAlice": {
+        "accrual-dust-remainder": 0,
+        "capital-event-affected?": false,
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 0,
+        "owner\/id": "0xAlice",
+        "partial-fill-affected?": false,
+        "position\/id": "0xAlice",
+        "principal": 60,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 60,
+          "$denominator": 1
+        },
+        "shortfall-affected?": false,
+        "status": "active",
+        "token": "USDC",
+        "unrealized-yield": 0
+      }
+    }
+  },
+  "pre-state": {
+    "deposit\/before-positions": null
+  },
+  "run\/id": "Y11_cap-constrained-pro-rata-redistribution-run",
+  "scenario\/id": "Y11_cap-constrained-pro-rata-redistribution",
+  "world\/after-full-hash": "23ea29ddb7c9395dceb5f7012c50c02cf0409cdc7402ecf9aa0a9fa3c3935b3c",
+  "world\/after-hash": "a22d25e190b8f5e071810de63f38efd569c44a61413bbc59e8071206eb5bbe0f",
+  "world\/before-full-hash": "82b913cb64b58593462d9918e3a0e3fcfe7585a2d1bfb3193b87e2b9aad46a6c",
+  "world\/before-hash": "32be21ce44daeade1d272c3859ce3e34f86ae13093e59964a78ed6b02fb4139c"
+}

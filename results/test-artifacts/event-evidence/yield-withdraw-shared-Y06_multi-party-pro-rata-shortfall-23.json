@@ -1,0 +1,1651 @@
+{
+  "event\/seq": 3,
+  "evidence\/chain-hash-scheme": "link-v1",
+  "evidence\/chain-prev-hash": "934de12b34538c4583beb47e272f232d0f8d3446d4774f265b5e2eeee13a61b7",
+  "evidence\/chain-self-hash": "a3a69b694218a1cd35b9a48d4953fd37bc7c21e1e3a87956db35800eb938972a",
+  "evidence\/chain-seq": 23,
+  "evidence\/context": {
+    "ctx\/event-index": 3,
+    "ctx\/event-type": "yield_withdraw_shared",
+    "ctx\/run-id": "Y06_multi-party-pro-rata-shortfall-run",
+    "ctx\/scenario-id": "Y06_multi-party-pro-rata-shortfall",
+    "withdraw\/mode": "shared-pro-rata",
+    "withdraw\/module-id": "aave-v3",
+    "withdraw\/position-ids": [
+      "0xAlice",
+      "0xBob"
+    ],
+    "withdraw\/token": "USDC"
+  },
+  "evidence\/hash": "1e224a5b068a7ba0f21fbd08dcf0829d2ea1db96ef90ac0a876e5dba588c9be2",
+  "evidence\/importance": "core",
+  "evidence\/schema-version": "event-evidence.v1",
+  "evidence\/type": "yield-withdraw-shared",
+  "inputs": {
+    "withdraw\/params": {
+      "allocation-mode": "pro-rata",
+      "application-order": {
+        "event-id": 0,
+        "execution-id": "Y06_multi-party-pro-rata-shortfall-run-execution",
+        "run-id": "Y06_multi-party-pro-rata-shortfall-run",
+        "scenario-id": "Y06_multi-party-pro-rata-shortfall",
+        "schema-version": "pro-rata-application-order.v2",
+        "step": 4
+      },
+      "available-liquidity": 1800,
+      "effective-cap-source": "scenario-fixture",
+      "effective-caps": {
+        "0xAlice": 1000,
+        "0xBob": 2000
+      },
+      "event-time": 1200000,
+      "module\/id": "aave-v3",
+      "owner-ids": [
+        "0xAlice",
+        "0xBob"
+      ],
+      "token": "USDC"
+    },
+    "withdraw\/partial-fill-decision": {
+      "allocation\/domain": {
+        "block-time": 1200000,
+        "module\/id": "aave-v3",
+        "token": "USDC"
+      },
+      "allocation\/effective-cap-source": "scenario-fixture",
+      "allocation\/effective-caps": {
+        "0xAlice": 1000,
+        "0xBob": 2000
+      },
+      "allocation\/invocation-context": {
+        "event-time": 1200000,
+        "event\/id": 0,
+        "execution\/id": "Y06_multi-party-pro-rata-shortfall-run-execution",
+        "run\/id": "Y06_multi-party-pro-rata-shortfall-run",
+        "scenario\/id": "Y06_multi-party-pro-rata-shortfall",
+        "schema-version": "pro-rata-invocation-context.v2",
+        "step": 4,
+        "time-claims": {
+          "claim-note": "protocol-time-is-not-proof-of-signing-time",
+          "event-time": 1200000,
+          "signature-status": "unsigned",
+          "signed-at": null,
+          "timestamped-at": null
+        }
+      },
+      "allocation\/ordering": "original-priority-ascending",
+      "allocation\/priority-witness": [
+        {
+          "key": "0xAlice",
+          "obligation-id": "0xAlice",
+          "original-priority": 0,
+          "priority-source": {
+            "field": "original-priority",
+            "position-id": "0xAlice"
+          },
+          "queue\/domain": {
+            "liquidity-pool": "shared-liquidity-pool",
+            "module-id": "aave-v3",
+            "token": "USDC"
+          },
+          "queue\/key": {
+            "original-priority": 0,
+            "secondary-position-id": "sha256:45587a40777f1742453665b250f1c552bf1412a491856873fe6a985fc7b8a2ab"
+          },
+          "source-position-id": "0xAlice"
+        },
+        {
+          "key": "0xBob",
+          "obligation-id": "0xBob",
+          "original-priority": 1,
+          "priority-source": {
+            "field": "original-priority",
+            "position-id": "0xBob"
+          },
+          "queue\/domain": {
+            "liquidity-pool": "shared-liquidity-pool",
+            "module-id": "aave-v3",
+            "token": "USDC"
+          },
+          "queue\/key": {
+            "original-priority": 1,
+            "secondary-position-id": "sha256:9bb0b6f954a2e87b4ebf0b9a58f18f393bdbc676326234c43004c13059c0c6f6"
+          },
+          "source-position-id": "0xBob"
+        }
+      ],
+      "allocation\/rounding-tie-break": "original-priority-ascending",
+      "allocation\/scope": "shared-liquidity-pool",
+      "artifact\/kind": "yield\/partial-fill-decision",
+      "decision\/canonical-bytes": "31202205746f6b656e220455534443220666696c6c6564310220053078426f6210e01220073078416c69636510b0092206706f6c696379310822046d6f6465220870726f2d72617461220a66696c6c2d6f72646572300322097072696e636970616c220e7265616c697a65642d7969656c64220e64656665727265642d7969656c64220f726f756e64696e672d706f6c69637922116c6172676573742d72656d61696e6465722212726573696475616c2d74726561746d656e74220564656665722212726f756e64696e672d7469652d627265616b221b6f726967696e616c2d7072696f726974792d617363656e64696e672213616c6c6f636174696f6e2d6f72646572696e67221b6f726967696e616c2d7072696f726974792d617363656e64696e672219706f73742d7061727469616c2d66696c6c2d6163637275616c221d6163637275652d726573696475616c2d61732d756e7265616c697a6564221a756e7265616c697a65642d7969656c642d74726561746d656e74220d6e6f742d636c61696d61626c65220768616972637574310022086465666572726564310220053078426f6210c00c20073078416c69636510a006220865766964656e6365310f220873686f727461676510e012220966696c6c2d6d6f6465220870726f2d72617461220a66696c6c2d6f72646572300322097072696e636970616c220e7265616c697a65642d7969656c64220e64656665727265642d7969656c64220e7265646973747269627574696f6e31032206706173736573300131092204706173731000220665786365737310901c220a6163746976652d6964733002300422157368617265642d7769746864726177616c2d726f7720073078416c69636520073078416c69636520073078416c696365300422157368617265642d7769746864726177616c2d726f7720053078426f6220053078426f6220053078426f62220a6361707065642d69647330002210636f6d6d69747465642d62792d636170100022106e65776c792d6361707065642d69647330002212617661696c61626c652d61742d737461727410901c22136163746976652d7765696768742d746f74616c10f02e2214617661696c61626c652d61667465722d6361707310901c220c746f74616c2d7061737365731002220f726573696475616c2d726561736f6e22046e6f6e65220e736368656d612d76657273696f6e20187061727469616c2d66696c6c2d6465636973696f6e2e7631220f616c6c6f636174696f6e2d726f77733002310c220363617010d00f22036b657920073078416c69636522046f77656410d00f220666696c6c656410b009220677656967687410d00f22086361702d6869743f012208646566657272656410a006220a66696c6c2d726174696f310222096e756d657261746f7210b009220b64656e6f6d696e61746f7210d00f220d6566666563746976652d63617010d00f220d6f626c69676174696f6e2d696420073078416c696365221066696e616c2d616c6c6f636174696f6e10b0092212736f757263652d706f736974696f6e2d696420073078416c696365310c220363617010a01f22036b657920053078426f6222046f77656410a01f220666696c6c656410e012220677656967687410a01f22086361702d6869743f012208646566657272656410c00c220a66696c6c2d726174696f310222096e756d657261746f7210e012220b64656e6f6d696e61746f7210a01f220d6566666563746976652d63617010a01f220d6f626c69676174696f6e2d696420053078426f62221066696e616c2d616c6c6f636174696f6e10e0122212736f757263652d706f736974696f6e2d696420053078426f62220f726573696475616c2d726561736f6e00220f726f756e64696e672d706f6c69637922116c6172676573742d72656d61696e646572220f746f74616c2d72657175657374656410f02e2211616c6c6f636174696f6e2d64657461696c3103220972656d61696e6465721000220b746f74616c2d756e6d65741000220f746f74616c2d616c6c6f636174656410901c2211616c6c6f636174696f6e2d706173736573300131092204706173731000220665786365737310901c220a6163746976652d6964733002300422157368617265642d7769746864726177616c2d726f7720073078416c69636520073078416c69636520073078416c696365300422157368617265642d7769746864726177616c2d726f7720053078426f6220053078426f6220053078426f62220a6361707065642d69647330002210636f6d6d69747465642d62792d636170100022106e65776c792d6361707065642d69647330002212617661696c61626c652d61742d737461727410901c22136163746976652d7765696768742d746f74616c10f02e2214617661696c61626c652d61667465722d6361707310901c2213617661696c61626c652d6c697175696469747910901c2214616c6c6f636174696f6e2d6d656368616e69736d310422096d656368616e69736d310222026964221d6d656368616e69736d2f70726f2d726174612d616c6c6f636174696f6e220776657273696f6e1002220d616c6c6f636174696f6e2f69643002221c7368617265642d7769746864726177616c2d616c6c6f636174696f6e3002300422157368617265642d7769746864726177616c2d726f7720073078416c69636520073078416c69636520073078416c696365300422157368617265642d7769746864726177616c2d726f7720053078426f6220053078426f6220053078426f62220e736368656d612d76657273696f6e201d70726f2d726174612d616c6c6f636174696f6e2d726573756c742e7631220f616c6c6f636174696f6e2f686173682040636339363133376133326566373136303938653830666635306432363865616333306366303132366534333136636638326232643062666464303735356166342214756e616c6c6f63617465642d726573696475616c1000221d616c6c6f636174696f6e2d6d656368616e69736d2d65766964656e6365310722096d656368616e69736d310222026964221d6d656368616e69736d2f70726f2d726174612d616c6c6f636174696f6e220776657273696f6e1002220b65766964656e63652f69643003221b70726f2d726174612d6d656368616e69736d2d65766964656e63653002221c7368617265642d7769746864726177616c2d616c6c6f636174696f6e3002300422157368617265642d7769746864726177616c2d726f7720073078416c69636520073078416c69636520073078416c696365300422157368617265642d7769746864726177616c2d726f7720053078426f6220053078426f6220053078426f62204063633936313337613332656637313630393865383066663530643236386561633330636630313236653433313663663832623264306266646430373535616634220d65766964656e63652f68617368204065313539333935313836636363376235633836373037663266653461363363613638646134626138336561646639306137393731616233366234336230636464220e736368656d612d76657273696f6e201e70726f2d726174612d6d656368616e69736d2d65766964656e63652e763122106d656368616e69736d2f726573756c7431112204726f77733002310e2205756e6d657410002206726f772f6964300422157368617265642d7769746864726177616c2d726f7720073078416c69636520073078416c69636520073078416c696365220677656967687410d00f2209616c6c6f636174656410b009220972657175657374656410d00f220c6465636c617265642d63617010d00f220d6566666563746976652d63617010d00f220d696e697469616c2d71756f74613102220f71756f74612f6e756d657261746f721080dddb01221171756f74612f64656e6f6d696e61746f7210f02e220d6f626c69676174696f6e2f696420073078416c696365220e72656d61696e6465722d72616e6b1000220f6566666563746976652d71756f74613102220f71756f74612f6e756d657261746f721080dddb01221171756f74612f64656e6f6d696e61746f7210f02e2210666c6f6f722d616c6c6f636174696f6e10b00922146672616374696f6e616c2d72656d61696e6465723102221372656d61696e6465722d6e756d657261746f721000221572656d61696e6465722d64656e6f6d696e61746f7210f02e221772656d61696e6465722d756e69742d617761726465643f01310e2205756e6d657410002206726f772f6964300422157368617265642d7769746864726177616c2d726f7720053078426f6220053078426f6220053078426f62220677656967687410a01f2209616c6c6f636174656410e012220972657175657374656410a01f220c6465636c617265642d63617010a01f220d6566666563746976652d63617010a01f220d696e697469616c2d71756f74613102220f71756f74612f6e756d657261746f721080bab703221171756f74612f64656e6f6d696e61746f7210f02e220d6f626c69676174696f6e2f696420053078426f62220e72656d61696e6465722d72616e6b1002220f6566666563746976652d71756f74613102220f71756f74612f6e756d657261746f721080bab703221171756f74612f64656e6f6d696e61746f7210f02e2210666c6f6f722d616c6c6f636174696f6e10e01222146672616374696f6e616c2d72656d61696e6465723102221372656d61696e6465722d6e756d657261746f721000221572656d61696e6465722d64656e6f6d696e61746f7210f02e221772656d61696e6465722d756e69742d617761726465643f012209617661696c61626c6510901c22096d656368616e69736d310222026964221d6d656368616e69736d2f70726f2d726174612d616c6c6f636174696f6e220776657273696f6e1002220c726571756573742f68617368204038353934383938383836383863393064613436346239326632383761376565306563393765646438396166396538613034363164346438663134616661643865220d616c6c6f636174696f6e2f69643002221c7368617265642d7769746864726177616c2d616c6c6f636174696f6e3002300422157368617265642d7769746864726177616c2d726f7720073078416c69636520073078416c69636520073078416c696365300422157368617265642d7769746864726177616c2d726f7720053078426f6220053078426f6220053078426f62220e7265646973747269627574696f6e31032206706173736573300131092204706173731000220665786365737310901c220a6163746976652d6964733002300422157368617265642d7769746864726177616c2d726f7720073078416c69636520073078416c69636520073078416c696365300422157368617265642d7769746864726177616c2d726f7720053078426f6220053078426f6220053078426f62220a6361707065642d69647330002210636f6d6d69747465642d62792d636170100022106e65776c792d6361707065642d69647330002212617661696c61626c652d61742d737461727410901c22136163746976652d7765696768742d746f74616c10f02e2214617661696c61626c652d61667465722d6361707310901c220c746f74616c2d7061737365731002220f726573696475616c2d726561736f6e22046e6f6e65220e736368656d612d76657273696f6e201d70726f2d726174612d616c6c6f636174696f6e2d726573756c742e7631220f616c6c6f63617465642d746f74616c10901c220f616c6c6f636174696f6e2f68617368204063633936313337613332656637313630393865383066663530643236386561633330636630313236653433313663663832623264306266646430373535616634220f726573696475616c2d726561736f6e22046e6f6e65220f726f756e64696e672d706f6c69637922116c6172676573742d72656d61696e64657222107469652d627265616b2d706f6c696379221063616e6f6e6963616c2d726f772d69642211616c6c6f636174696f6e2f726f756e647330013108220671756f746173300231032206726f772f6964300422157368617265642d7769746864726177616c2d726f7720073078416c69636520073078416c69636520073078416c696365220f71756f74612f6e756d657261746f721080dddb01221171756f74612f64656e6f6d696e61746f7210f02e31032206726f772f6964300422157368617265642d7769746864726177616c2d726f7720053078426f6220053078426f6220053078426f62220f71756f74612f6e756d657261746f721080bab703221171756f74612f64656e6f6d696e61746f7210f02e220b726f756e642f696e6465781000220e6163746976652d726f772d6964733002300422157368617265642d7769746864726177616c2d726f7720073078416c69636520073078416c69636520073078416c696365300422157368617265642d7769746864726177616c2d726f7720053078426f6220053078426f6220053078426f622210636f6d6d69747465642d62792d63617010002212617661696c61626c652d61742d737461727410901c22136163746976652d7765696768742d746f74616c10f02e2214617661696c61626c652d61667465722d6361707310901c221d6e65776c792d6361702d636f6e73747261696e65642d726f772d6964733000221163616e6f6e6963616c2d7265717565737431082204726f777330023105220363617010d00f2206726f772f6964300422157368617265642d7769746864726177616c2d726f7720073078416c69636520073078416c69636520073078416c696365220677656967687410d00f220972657175657374656410d00f220d6f626c69676174696f6e2f696420073078416c6963653105220363617010a01f2206726f772f6964300422157368617265642d7769746864726177616c2d726f7720053078426f6220053078426f6220053078426f62220677656967687410a01f220972657175657374656410a01f220d6f626c69676174696f6e2f696420053078426f622209617661696c61626c6510901c220d616c6c6f636174696f6e2f69643002221c7368617265642d7769746864726177616c2d616c6c6f636174696f6e3002300422157368617265642d7769746864726177616c2d726f7720073078416c69636520073078416c69636520073078416c696365300422157368617265642d7769746864726177616c2d726f7720053078426f6220053078426f6220053078426f62220e736368656d612d76657273696f6e201e70726f2d726174612d616c6c6f636174696f6e2d726571756573742e7631220f726f756e64696e672d706f6c69637922116c6172676573742d72656d61696e64657222107469652d627265616b2d706f6c696379221063616e6f6e6963616c2d726f772d696422116d656368616e69736d2f76657273696f6e100222157265646973747269627574696f6e2d706f6c69637922177265646973747269627574652d6361702d6578636573732214756e616c6c6f63617465642d726573696475616c100022157265646973747269627574696f6e2d706f6c69637922177265646973747269627574652d6361702d6578636573732225616c6c6f636174696f6e2f6672616374696f6e616c2d72656d61696e6465722d746f74616c31022212726174696f6e616c2f6e756d657261746f7210002214726174696f6e616c2f64656e6f6d696e61746f72100222156d656368616e69736d2f726573756c742d68617368204063633936313337613332656637313630393865383066663530643236386561633330636630313236653433313663663832623264306266646430373535616634221c6d656368616e69736d2f76616c69646174696f6e2d726573756c7473300631022206686f6c64733f022208636c61696d2f6964221a70726f2d726174612f726573756c742d686173682d76616c696431022206686f6c64733f022208636c61696d2f6964221770726f2d726174612f6361702d72657370656374696e6731022206686f6c64733f022208636c61696d2f6964221670726f2d726174612f71756f74612d626f756e64656431022206686f6c64733f022208636c61696d2f6964221d70726f2d726174612f726f756e642d74726163652d636f686572656e7431022206686f6c64733f022208636c61696d2f6964221770726f2d726174612f726573696475616c2d76616c696431032206686f6c64733f02220673746174757322096578657263697365642208636c61696d2f6964222770726f2d726174612f63616e6f6e6963616c2d72656d61696e6465722d61737369676e6d656e7422096d6f64756c652f69642207616176652d76332209726571756573746564310220053078426f6210a01f20073078416c69636510d00f220a756e7265616c697a65643100220b706f736974696f6e2f6964200b7368617265642d706f6f6c220c7061727469636970616e7473300220073078416c69636520053078426f62220d61727469666163742f6b696e64221b7969656c642f7061727469616c2d66696c6c2d6465636973696f6e220e736368656d612d76657273696f6e20187061727469616c2d66696c6c2d6465636973696f6e2e7631220f6465636973696f6e2f736f7572636522157969656c642d77697468647261772d736861726564220f736574746c656d656e742d6d6f6465220c7061727469616c2d66696c6c2210616c6c6f636174696f6e2f73636f706522157368617265642d6c69717569646974792d706f6f6c2211616c6c6f636174696f6e2f646f6d61696e31032205746f6b656e22045553444322096d6f64756c652f69642207616176652d7633220a626c6f636b2d74696d651080be92012213616c6c6f636174696f6e2f6f72646572696e67221b6f726967696e616c2d7072696f726974792d617363656e64696e6722136c69717569646974792f617661696c61626c6510901c2214726573696475616c2f64657374696e6174696f6e221a72656d61696e2d696e2d7368617265642d6c69717569646974792214726573696475616c2f706f6c6963792d726f6f7420403939633839393031656430663164623531663332653564326530613064383563653165303864343665386233353665373766623533653436366234356133356522186c69717569646974792f736368656d612d76657273696f6e201e6c69717569646974792d6275646765742d70726f76656e616e63652e763122186c69717569646974792f736f757263652d637573746f647910f02e2219616c6c6f636174696f6e2f6566666563746976652d63617073310220053078426f6210a01f20073078416c69636510d00f22196c69717569646974792f617661696c61626c652d726174696f3102220d63616e6f6e6963616c2f68657820143078312e33333333333333333333333333702d31220e63616e6f6e6963616c2f747970652007666c6f61743634221b616c6c6f636174696f6e2f7072696f726974792d7769746e6573733002310722036b657920073078416c696365220971756575652f6b6579310222116f726967696e616c2d7072696f72697479100022157365636f6e646172792d706f736974696f6e2d696420477368613235363a34353538376134303737376631373432343533363635623235306631633535326266313431326134393138353638373366653661393835666337623861326162220c71756575652f646f6d61696e31032205746f6b656e22045553444322096d6f64756c652d69642207616176652d7633220e6c69717569646974792d706f6f6c22157368617265642d6c69717569646974792d706f6f6c220d6f626c69676174696f6e2d696420073078416c696365220f7072696f726974792d736f75726365310222056669656c6422116f726967696e616c2d7072696f72697479220b706f736974696f6e2d696420073078416c69636522116f726967696e616c2d7072696f7269747910002212736f757263652d706f736974696f6e2d696420073078416c696365310722036b657920053078426f62220971756575652f6b6579310222116f726967696e616c2d7072696f72697479100222157365636f6e646172792d706f736974696f6e2d696420477368613235363a39626230623666393534613265383762346562663062396135386631386633393362646263363736333236323334633433303034633133303539633063366636220c71756575652f646f6d61696e31032205746f6b656e22045553444322096d6f64756c652d69642207616176652d7633220e6c69717569646974792d706f6f6c22157368617265642d6c69717569646974792d706f6f6c220d6f626c69676174696f6e2d696420053078426f62220f7072696f726974792d736f75726365310222056669656c6422116f726967696e616c2d7072696f72697479220b706f736974696f6e2d696420053078426f6222116f726967696e616c2d7072696f7269747910022212736f757263652d706f736974696f6e2d696420053078426f62221b6c69717569646974792f6d61726b65742d73746174652d726f6f74204065336336643536383661376363313037643137396633656137333665646336366337613433376237396661643136376665376161633461343730656639636465221b6c69717569646974792f736f757263652d73746174652d726f6f74204037313931343063623334646536303438386337656237613236643161633064646631366233333066316532636466336436333436386330363436343361356335221c6c69717569646974792f6576616c756174696f6e2d636f6e746578743104220261741080be92012205746f6b656e22045553444322096d6f64756c652f69642207616176652d763322116170706c69636174696f6e2d6f726465723102220473746570100822086576656e742d69641000221d616c6c6f636174696f6e2f696e766f636174696f6e2d636f6e7465787431082204737465701008220672756e2f696420265930365f6d756c74692d70617274792d70726f2d726174612d73686f727466616c6c2d72756e22086576656e742f69641000220a6576656e742d74696d651080be9201220b7363656e6172696f2f696420225930365f6d756c74692d70617274792d70726f2d726174612d73686f727466616c6c220b74696d652d636c61696d73310522097369676e65642d617400220a636c61696d2d6e6f7465222a70726f746f636f6c2d74696d652d69732d6e6f742d70726f6f662d6f662d7369676e696e672d74696d65220a6576656e742d74696d651080be9201220e74696d657374616d7065642d61740022107369676e61747572652d7374617475732208756e7369676e6564220c657865637574696f6e2f696420305930365f6d756c74692d70617274792d70726f2d726174612d73686f727466616c6c2d72756e2d657865637574696f6e220e736368656d612d76657273696f6e201e70726f2d726174612d696e766f636174696f6e2d636f6e746578742e7632221d616c6c6f636174696f6e2f726f756e64696e672d7469652d627265616b221b6f726967696e616c2d7072696f726974792d617363656e64696e67221f616c6c6f636174696f6e2f6566666563746976652d6361702d736f7572636522107363656e6172696f2d66697874757265",
+      "decision\/canonical-hash": "sha256:0d0944149099d3cb05a7b8bb0249a19e05044648ae6cc8bd6f5fa54f957c1945",
+      "decision\/hash": "sha256:0d0944149099d3cb05a7b8bb0249a19e05044648ae6cc8bd6f5fa54f957c1945",
+      "decision\/id": "partial-fill-0d0944149099d3cb",
+      "decision\/preimage": "{:allocation\/rounding-tie-break :original-priority-ascending, :haircut {}, :residual\/policy-root \"99c89901ed0f1db51f32e5d2e0a0d85ce1e08d46e8b356e77fb53e466b45a35e\", :artifact\/kind :yield\/partial-fill-decision, :residual\/destination :remain-in-shared-liquidity, :liquidity\/source-custody 3000, :participants [\"0xAlice\" \"0xBob\"], :liquidity\/schema-version \"liquidity-budget-provenance.v1\", :module\/id :aave-v3, :evidence {:allocation-rows [{:effective-cap 1000, :key \"0xAlice\", :cap 1000, :fill-ratio {:numerator 600, :denominator 1000}, :deferred 400, :obligation-id \"0xAlice\", :source-position-id \"0xAlice\", :weight 1000, :owed 1000, :cap-hit? false, :filled 600, :final-allocation 600} {:effective-cap 2000, :key \"0xBob\", :cap 2000, :fill-ratio {:numerator 1200, :denominator 2000}, :deferred 800, :obligation-id \"0xBob\", :source-position-id \"0xBob\", :weight 2000, :owed 2000, :cap-hit? false, :filled 1200, :final-allocation 1200}], :unallocated-residual 0N, :total-requested 3000, :shortage 1200, :schema-version \"partial-fill-decision.v1\", :fill-order [:principal :realized-yield :deferred-yield], :fill-mode :pro-rata, :allocation-detail {:total-allocated 1800N, :total-unmet 0N, :remainder 0N}, :rounding-policy :largest-remainder, :allocation-mechanism {:schema-version \"pro-rata-allocation-result.v1\", :mechanism {:id :mechanism\/pro-rata-allocation, :version 1}, :allocation\/id [:shared-withdrawal-allocation [[:shared-withdrawal-row \"0xAlice\" \"0xAlice\" \"0xAlice\"] [:shared-withdrawal-row \"0xBob\" \"0xBob\" \"0xBob\"]]], :allocation\/hash \"cc96137a32ef716098e80ff50d268eac30cf0126e4316cf82b2d0bfdd0755af4\"}, :residual-reason nil, :allocation-passes [{:active-ids [[:shared-withdrawal-row \"0xAlice\" \"0xAlice\" \"0xAlice\"] [:shared-withdrawal-row \"0xBob\" \"0xBob\" \"0xBob\"]], :available-at-start 1800N, :excess 1800N, :newly-capped-ids [], :capped-ids [], :committed-by-cap 0, :pass 0, :available-after-caps 1800N, :active-weight-total 3000N}], :redistribution {:passes [{:active-ids [[:shared-withdrawal-row \"0xAlice\" \"0xAlice\" \"0xAlice\"] [:shared-withdrawal-row \"0xBob\" \"0xBob\" \"0xBob\"]], :available-at-start 1800N, :excess 1800N, :newly-capped-ids [], :capped-ids [], :committed-by-cap 0, :pass 0, :available-after-caps 1800N, :active-weight-total 3000N}], :total-passes 1, :residual-reason :none}, :allocation-mechanism-evidence {:schema-version \"pro-rata-mechanism-evidence.v1\", :evidence\/id [:pro-rata-mechanism-evidence [:shared-withdrawal-allocation [[:shared-withdrawal-row \"0xAlice\" \"0xAlice\" \"0xAlice\"] [:shared-withdrawal-row \"0xBob\" \"0xBob\" \"0xBob\"]]] \"cc96137a32ef716098e80ff50d268eac30cf0126e4316cf82b2d0bfdd0755af4\"], :mechanism {:id :mechanism\/pro-rata-allocation, :version 1}, :mechanism\/result {:mechanism {:id :mechanism\/pro-rata-allocation, :version 1}, :unallocated-residual 0N, :tie-break-policy :canonical-row-id, :allocation\/hash \"cc96137a32ef716098e80ff50d268eac30cf0126e4316cf82b2d0bfdd0755af4\", :canonical-request {:schema-version \"pro-rata-allocation-request.v1\", :mechanism\/version 1, :allocation\/id [:shared-withdrawal-allocation [[:shared-withdrawal-row \"0xAlice\" \"0xAlice\" \"0xAlice\"] [:shared-withdrawal-row \"0xBob\" \"0xBob\" \"0xBob\"]]], :available 1800N, :rows [{:row\/id [:shared-withdrawal-row \"0xAlice\" \"0xAlice\" \"0xAlice\"], :obligation\/id \"0xAlice\", :requested 1000N, :weight 1000N, :cap 1000N} {:row\/id [:shared-withdrawal-row \"0xBob\" \"0xBob\" \"0xBob\"], :obligation\/id \"0xBob\", :requested 2000N, :weight 2000N, :cap 2000N}], :rounding-policy :largest-remainder, :tie-break-policy :canonical-row-id, :redistribution-policy :redistribute-cap-excess}, :schema-version \"pro-rata-allocation-result.v1\", :rows [{:remainder-rank 0, :effective-cap 1000N, :effective-quota #:quota{:numerator 1800000N, :denominator 3000N}, :fractional-remainder {:remainder-numerator 0N, :remainder-denominator 3000N}, :floor-allocation 600N, :remainder-unit-awarded? false, :unmet 0N, :weight 1000N, :obligation\/id \"0xAlice\", :initial-quota #:quota{:numerator 1800000N, :denominator 3000N}, :declared-cap 1000N, :row\/id [:shared-withdrawal-row \"0xAlice\" \"0xAlice\" \"0xAlice\"], :requested 1000N, :allocated 600N} {:remainder-rank 1, :effective-cap 2000N, :effective-quota #:quota{:numerator 3600000N, :denominator 3000N}, :fractional-remainder {:remainder-numerator 0N, :remainder-denominator 3000N}, :floor-allocation 1200N, :remainder-unit-awarded? false, :unmet 0N, :weight 2000N, :obligation\/id \"0xBob\", :initial-quota #:quota{:numerator 3600000N, :denominator 3000N}, :declared-cap 2000N, :row\/id [:shared-withdrawal-row \"0xBob\" \"0xBob\" \"0xBob\"], :requested 2000N, :allocated 1200N}], :request\/hash \"859489888688c90da464b92f287a7ee0ec97edd89af9e8a0461d4d8f14afad8e\", :allocated-total 1800N, :allocation\/id [:shared-withdrawal-allocation [[:shared-withdrawal-row \"0xAlice\" \"0xAlice\" \"0xAlice\"] [:shared-withdrawal-row \"0xBob\" \"0xBob\" \"0xBob\"]]], :rounding-policy :largest-remainder, :available 1800N, :residual-reason :none, :redistribution-policy :redistribute-cap-excess, :redistribution {:passes [{:active-ids [[:shared-withdrawal-row \"0xAlice\" \"0xAlice\" \"0xAlice\"] [:shared-withdrawal-row \"0xBob\" \"0xBob\" \"0xBob\"]], :available-at-start 1800N, :excess 1800N, :newly-capped-ids [], :capped-ids [], :committed-by-cap 0, :pass 0, :available-after-caps 1800N, :active-weight-total 3000N}], :total-passes 1, :residual-reason :none}, :allocation\/rounds [{:round\/index 0, :available-at-start 1800N, :active-row-ids [[:shared-withdrawal-row \"0xAlice\" \"0xAlice\" \"0xAlice\"] [:shared-withdrawal-row \"0xBob\" \"0xBob\" \"0xBob\"]], :active-weight-total 3000N, :quotas [{:row\/id [:shared-withdrawal-row \"0xAlice\" \"0xAlice\" \"0xAlice\"], :quota\/numerator 1800000N, :quota\/denominator 3000N} {:row\/id [:shared-withdrawal-row \"0xBob\" \"0xBob\" \"0xBob\"], :quota\/numerator 3600000N, :quota\/denominator 3000N}], :newly-cap-constrained-row-ids [], :committed-by-cap 0, :available-after-caps 1800N}], :allocation\/fractional-remainder-total #:rational{:numerator 0, :denominator 1}}, :mechanism\/result-hash \"cc96137a32ef716098e80ff50d268eac30cf0126e4316cf82b2d0bfdd0755af4\", :mechanism\/validation-results [{:claim\/id :pro-rata\/result-hash-valid, :holds? true} {:claim\/id :pro-rata\/cap-respecting, :holds? true} {:claim\/id :pro-rata\/quota-bounded, :holds? true} {:claim\/id :pro-rata\/round-trace-coherent, :holds? true} {:claim\/id :pro-rata\/residual-valid, :holds? true} {:claim\/id :pro-rata\/canonical-remainder-assignment, :status :exercised, :holds? true}], :evidence\/hash \"e159395186ccc7b5c86707f2fe4a63ca68da4ba83eadf90a7971ab36b43b0cdd\"}, :available-liquidity 1800}, :schema-version \"partial-fill-decision.v1\", :position\/id \"shared-pool\", :allocation\/invocation-context {:schema-version \"pro-rata-invocation-context.v2\", :run\/id \"Y06_multi-party-pro-rata-shortfall-run\", :execution\/id \"Y06_multi-party-pro-rata-shortfall-run-execution\", :scenario\/id \"Y06_multi-party-pro-rata-shortfall\", :step 4, :event\/id 0, :event-time 1200000, :time-claims {:event-time 1200000, :signed-at nil, :timestamped-at nil, :signature-status :unsigned, :claim-note :protocol-time-is-not-proof-of-signing-time}}, :liquidity\/available 1800, :allocation\/scope :shared-liquidity-pool, :allocation\/effective-cap-source :scenario-fixture, :policy {:mode :pro-rata, :fill-order [:principal :realized-yield :deferred-yield], :unrealized-yield-treatment :not-claimable, :residual-treatment :defer, :post-partial-fill-accrual :accrue-residual-as-unrealized, :rounding-policy :largest-remainder, :allocation-ordering :original-priority-ascending, :rounding-tie-break :original-priority-ascending}, :deferred {\"0xAlice\" 400, \"0xBob\" 800}, :liquidity\/available-ratio 0.6, :decision\/source :yield-withdraw-shared, :allocation\/ordering :original-priority-ascending, :token :USDC, :settlement-mode :partial-fill, :allocation\/priority-witness [{:key \"0xAlice\", :obligation-id \"0xAlice\", :source-position-id \"0xAlice\", :original-priority 0, :priority-source {:position-id \"0xAlice\", :field :original-priority}, :queue\/domain {:module-id :aave-v3, :token :USDC, :liquidity-pool :shared-liquidity-pool}, :queue\/key {:original-priority 0, :secondary-position-id \"sha256:45587a40777f1742453665b250f1c552bf1412a491856873fe6a985fc7b8a2ab\"}} {:key \"0xBob\", :obligation-id \"0xBob\", :source-position-id \"0xBob\", :original-priority 1, :priority-source {:position-id \"0xBob\", :field :original-priority}, :queue\/domain {:module-id :aave-v3, :token :USDC, :liquidity-pool :shared-liquidity-pool}, :queue\/key {:original-priority 1, :secondary-position-id \"sha256:9bb0b6f954a2e87b4ebf0b9a58f18f393bdbc676326234c43004c13059c0c6f6\"}}], :liquidity\/market-state-root \"e3c6d5686a7cc107d179f3ea736edc66c7a437b79fad167fe7aac4a470ef9cde\", :allocation\/domain {:module\/id :aave-v3, :token :USDC, :block-time 1200000}, :requested {\"0xAlice\" 1000, \"0xBob\" 2000}, :filled {\"0xAlice\" 600N, \"0xBob\" 1200N}, :liquidity\/source-state-root \"719140cb34de60488c7eb7a26d1ac0ddf16b330f1e2cdf3d63468c064643a5c5\", :liquidity\/evaluation-context {:module\/id :aave-v3, :token :USDC, :at 1200000, :application-order {:step 4, :event-id 0}}, :unrealized {}, :allocation\/effective-caps {\"0xAlice\" 1000, \"0xBob\" 2000}}",
+      "decision\/source": "yield-withdraw-shared",
+      "deferred": {
+        "0xAlice": 400,
+        "0xBob": 800
+      },
+      "evidence": {
+        "allocation-detail": {
+          "remainder": 0,
+          "total-allocated": 1800,
+          "total-unmet": 0
+        },
+        "allocation-mechanism": {
+          "allocation\/hash": "cc96137a32ef716098e80ff50d268eac30cf0126e4316cf82b2d0bfdd0755af4",
+          "allocation\/id": [
+            "shared-withdrawal-allocation",
+            [
+              [
+                "shared-withdrawal-row",
+                "0xAlice",
+                "0xAlice",
+                "0xAlice"
+              ],
+              [
+                "shared-withdrawal-row",
+                "0xBob",
+                "0xBob",
+                "0xBob"
+              ]
+            ]
+          ],
+          "mechanism": {
+            "id": "mechanism\/pro-rata-allocation",
+            "version": 1
+          },
+          "schema-version": "pro-rata-allocation-result.v1"
+        },
+        "allocation-mechanism-evidence": {
+          "evidence\/hash": "e159395186ccc7b5c86707f2fe4a63ca68da4ba83eadf90a7971ab36b43b0cdd",
+          "evidence\/id": [
+            "pro-rata-mechanism-evidence",
+            [
+              "shared-withdrawal-allocation",
+              [
+                [
+                  "shared-withdrawal-row",
+                  "0xAlice",
+                  "0xAlice",
+                  "0xAlice"
+                ],
+                [
+                  "shared-withdrawal-row",
+                  "0xBob",
+                  "0xBob",
+                  "0xBob"
+                ]
+              ]
+            ],
+            "cc96137a32ef716098e80ff50d268eac30cf0126e4316cf82b2d0bfdd0755af4"
+          ],
+          "mechanism": {
+            "id": "mechanism\/pro-rata-allocation",
+            "version": 1
+          },
+          "mechanism\/result": {
+            "allocated-total": 1800,
+            "allocation\/fractional-remainder-total": {
+              "rational\/denominator": 1,
+              "rational\/numerator": 0
+            },
+            "allocation\/hash": "cc96137a32ef716098e80ff50d268eac30cf0126e4316cf82b2d0bfdd0755af4",
+            "allocation\/id": [
+              "shared-withdrawal-allocation",
+              [
+                [
+                  "shared-withdrawal-row",
+                  "0xAlice",
+                  "0xAlice",
+                  "0xAlice"
+                ],
+                [
+                  "shared-withdrawal-row",
+                  "0xBob",
+                  "0xBob",
+                  "0xBob"
+                ]
+              ]
+            ],
+            "allocation\/rounds": [
+              {
+                "active-row-ids": [
+                  [
+                    "shared-withdrawal-row",
+                    "0xAlice",
+                    "0xAlice",
+                    "0xAlice"
+                  ],
+                  [
+                    "shared-withdrawal-row",
+                    "0xBob",
+                    "0xBob",
+                    "0xBob"
+                  ]
+                ],
+                "active-weight-total": 3000,
+                "available-after-caps": 1800,
+                "available-at-start": 1800,
+                "committed-by-cap": 0,
+                "newly-cap-constrained-row-ids": [],
+                "quotas": [
+                  {
+                    "quota\/denominator": 3000,
+                    "quota\/numerator": 1800000,
+                    "row\/id": [
+                      "shared-withdrawal-row",
+                      "0xAlice",
+                      "0xAlice",
+                      "0xAlice"
+                    ]
+                  },
+                  {
+                    "quota\/denominator": 3000,
+                    "quota\/numerator": 3600000,
+                    "row\/id": [
+                      "shared-withdrawal-row",
+                      "0xBob",
+                      "0xBob",
+                      "0xBob"
+                    ]
+                  }
+                ],
+                "round\/index": 0
+              }
+            ],
+            "available": 1800,
+            "canonical-request": {
+              "allocation\/id": [
+                "shared-withdrawal-allocation",
+                [
+                  [
+                    "shared-withdrawal-row",
+                    "0xAlice",
+                    "0xAlice",
+                    "0xAlice"
+                  ],
+                  [
+                    "shared-withdrawal-row",
+                    "0xBob",
+                    "0xBob",
+                    "0xBob"
+                  ]
+                ]
+              ],
+              "available": 1800,
+              "mechanism\/version": 1,
+              "redistribution-policy": "redistribute-cap-excess",
+              "rounding-policy": "largest-remainder",
+              "rows": [
+                {
+                  "cap": 1000,
+                  "obligation\/id": "0xAlice",
+                  "requested": 1000,
+                  "row\/id": [
+                    "shared-withdrawal-row",
+                    "0xAlice",
+                    "0xAlice",
+                    "0xAlice"
+                  ],
+                  "weight": 1000
+                },
+                {
+                  "cap": 2000,
+                  "obligation\/id": "0xBob",
+                  "requested": 2000,
+                  "row\/id": [
+                    "shared-withdrawal-row",
+                    "0xBob",
+                    "0xBob",
+                    "0xBob"
+                  ],
+                  "weight": 2000
+                }
+              ],
+              "schema-version": "pro-rata-allocation-request.v1",
+              "tie-break-policy": "canonical-row-id"
+            },
+            "mechanism": {
+              "id": "mechanism\/pro-rata-allocation",
+              "version": 1
+            },
+            "redistribution": {
+              "passes": [
+                {
+                  "active-ids": [
+                    [
+                      "shared-withdrawal-row",
+                      "0xAlice",
+                      "0xAlice",
+                      "0xAlice"
+                    ],
+                    [
+                      "shared-withdrawal-row",
+                      "0xBob",
+                      "0xBob",
+                      "0xBob"
+                    ]
+                  ],
+                  "active-weight-total": 3000,
+                  "available-after-caps": 1800,
+                  "available-at-start": 1800,
+                  "capped-ids": [],
+                  "committed-by-cap": 0,
+                  "excess": 1800,
+                  "newly-capped-ids": [],
+                  "pass": 0
+                }
+              ],
+              "residual-reason": "none",
+              "total-passes": 1
+            },
+            "redistribution-policy": "redistribute-cap-excess",
+            "request\/hash": "859489888688c90da464b92f287a7ee0ec97edd89af9e8a0461d4d8f14afad8e",
+            "residual-reason": "none",
+            "rounding-policy": "largest-remainder",
+            "rows": [
+              {
+                "allocated": 600,
+                "declared-cap": 1000,
+                "effective-cap": 1000,
+                "effective-quota": {
+                  "quota\/denominator": 3000,
+                  "quota\/numerator": 1800000
+                },
+                "floor-allocation": 600,
+                "fractional-remainder": {
+                  "remainder-denominator": 3000,
+                  "remainder-numerator": 0
+                },
+                "initial-quota": {
+                  "quota\/denominator": 3000,
+                  "quota\/numerator": 1800000
+                },
+                "obligation\/id": "0xAlice",
+                "remainder-rank": 0,
+                "remainder-unit-awarded?": false,
+                "requested": 1000,
+                "row\/id": [
+                  "shared-withdrawal-row",
+                  "0xAlice",
+                  "0xAlice",
+                  "0xAlice"
+                ],
+                "unmet": 0,
+                "weight": 1000
+              },
+              {
+                "allocated": 1200,
+                "declared-cap": 2000,
+                "effective-cap": 2000,
+                "effective-quota": {
+                  "quota\/denominator": 3000,
+                  "quota\/numerator": 3600000
+                },
+                "floor-allocation": 1200,
+                "fractional-remainder": {
+                  "remainder-denominator": 3000,
+                  "remainder-numerator": 0
+                },
+                "initial-quota": {
+                  "quota\/denominator": 3000,
+                  "quota\/numerator": 3600000
+                },
+                "obligation\/id": "0xBob",
+                "remainder-rank": 1,
+                "remainder-unit-awarded?": false,
+                "requested": 2000,
+                "row\/id": [
+                  "shared-withdrawal-row",
+                  "0xBob",
+                  "0xBob",
+                  "0xBob"
+                ],
+                "unmet": 0,
+                "weight": 2000
+              }
+            ],
+            "schema-version": "pro-rata-allocation-result.v1",
+            "tie-break-policy": "canonical-row-id",
+            "unallocated-residual": 0
+          },
+          "mechanism\/result-hash": "cc96137a32ef716098e80ff50d268eac30cf0126e4316cf82b2d0bfdd0755af4",
+          "mechanism\/validation-results": [
+            {
+              "claim\/id": "pro-rata\/result-hash-valid",
+              "holds?": true
+            },
+            {
+              "claim\/id": "pro-rata\/cap-respecting",
+              "holds?": true
+            },
+            {
+              "claim\/id": "pro-rata\/quota-bounded",
+              "holds?": true
+            },
+            {
+              "claim\/id": "pro-rata\/round-trace-coherent",
+              "holds?": true
+            },
+            {
+              "claim\/id": "pro-rata\/residual-valid",
+              "holds?": true
+            },
+            {
+              "claim\/id": "pro-rata\/canonical-remainder-assignment",
+              "holds?": true,
+              "status": "exercised"
+            }
+          ],
+          "schema-version": "pro-rata-mechanism-evidence.v1"
+        },
+        "allocation-passes": [
+          {
+            "active-ids": [
+              [
+                "shared-withdrawal-row",
+                "0xAlice",
+                "0xAlice",
+                "0xAlice"
+              ],
+              [
+                "shared-withdrawal-row",
+                "0xBob",
+                "0xBob",
+                "0xBob"
+              ]
+            ],
+            "active-weight-total": 3000,
+            "available-after-caps": 1800,
+            "available-at-start": 1800,
+            "capped-ids": [],
+            "committed-by-cap": 0,
+            "excess": 1800,
+            "newly-capped-ids": [],
+            "pass": 0
+          }
+        ],
+        "allocation-rows": [
+          {
+            "cap": 1000,
+            "cap-hit?": false,
+            "deferred": 400,
+            "effective-cap": 1000,
+            "fill-ratio": {
+              "denominator": 1000,
+              "numerator": 600
+            },
+            "filled": 600,
+            "final-allocation": 600,
+            "key": "0xAlice",
+            "obligation-id": "0xAlice",
+            "owed": 1000,
+            "source-position-id": "0xAlice",
+            "weight": 1000
+          },
+          {
+            "cap": 2000,
+            "cap-hit?": false,
+            "deferred": 800,
+            "effective-cap": 2000,
+            "fill-ratio": {
+              "denominator": 2000,
+              "numerator": 1200
+            },
+            "filled": 1200,
+            "final-allocation": 1200,
+            "key": "0xBob",
+            "obligation-id": "0xBob",
+            "owed": 2000,
+            "source-position-id": "0xBob",
+            "weight": 2000
+          }
+        ],
+        "available-liquidity": 1800,
+        "fill-mode": "pro-rata",
+        "fill-order": [
+          "principal",
+          "realized-yield",
+          "deferred-yield"
+        ],
+        "redistribution": {
+          "passes": [
+            {
+              "active-ids": [
+                [
+                  "shared-withdrawal-row",
+                  "0xAlice",
+                  "0xAlice",
+                  "0xAlice"
+                ],
+                [
+                  "shared-withdrawal-row",
+                  "0xBob",
+                  "0xBob",
+                  "0xBob"
+                ]
+              ],
+              "active-weight-total": 3000,
+              "available-after-caps": 1800,
+              "available-at-start": 1800,
+              "capped-ids": [],
+              "committed-by-cap": 0,
+              "excess": 1800,
+              "newly-capped-ids": [],
+              "pass": 0
+            }
+          ],
+          "residual-reason": "none",
+          "total-passes": 1
+        },
+        "residual-reason": null,
+        "rounding-policy": "largest-remainder",
+        "schema-version": "partial-fill-decision.v1",
+        "shortage": 1200,
+        "total-requested": 3000,
+        "unallocated-residual": 0
+      },
+      "filled": {
+        "0xAlice": 600,
+        "0xBob": 1200
+      },
+      "haircut": {},
+      "liquidity\/available": 1800,
+      "liquidity\/available-ratio": {
+        "$type": "float64",
+        "$hex": "0x1.3333333333333p-1"
+      },
+      "liquidity\/evaluation-context": {
+        "application-order": {
+          "event-id": 0,
+          "step": 4
+        },
+        "at": 1200000,
+        "module\/id": "aave-v3",
+        "token": "USDC"
+      },
+      "liquidity\/market-state-root": "e3c6d5686a7cc107d179f3ea736edc66c7a437b79fad167fe7aac4a470ef9cde",
+      "liquidity\/schema-version": "liquidity-budget-provenance.v1",
+      "liquidity\/source-custody": 3000,
+      "liquidity\/source-state-root": "719140cb34de60488c7eb7a26d1ac0ddf16b330f1e2cdf3d63468c064643a5c5",
+      "module\/id": "aave-v3",
+      "participants": [
+        "0xAlice",
+        "0xBob"
+      ],
+      "policy": {
+        "allocation-ordering": "original-priority-ascending",
+        "fill-order": [
+          "principal",
+          "realized-yield",
+          "deferred-yield"
+        ],
+        "mode": "pro-rata",
+        "post-partial-fill-accrual": "accrue-residual-as-unrealized",
+        "residual-treatment": "defer",
+        "rounding-policy": "largest-remainder",
+        "rounding-tie-break": "original-priority-ascending",
+        "unrealized-yield-treatment": "not-claimable"
+      },
+      "position\/id": "shared-pool",
+      "requested": {
+        "0xAlice": 1000,
+        "0xBob": 2000
+      },
+      "residual\/destination": "remain-in-shared-liquidity",
+      "residual\/policy-root": "99c89901ed0f1db51f32e5d2e0a0d85ce1e08d46e8b356e77fb53e466b45a35e",
+      "schema-version": "partial-fill-decision.v1",
+      "settlement-mode": "partial-fill",
+      "token": "USDC",
+      "unrealized": {}
+    },
+    "withdraw\/pro-rata-propagation": {
+      "accounting-entries": [
+        {
+          "account": "shared-liquidity",
+          "delta": -1800,
+          "entry\/type": "debit",
+          "token": "USDC"
+        },
+        {
+          "account": "withdrawn",
+          "delta": 600,
+          "entry\/type": "credit",
+          "obligation-id": "0xAlice",
+          "participant-id": "0xAlice",
+          "token": "USDC"
+        },
+        {
+          "account": "withdrawn",
+          "delta": 1200,
+          "entry\/type": "credit",
+          "obligation-id": "0xBob",
+          "participant-id": "0xBob",
+          "token": "USDC"
+        }
+      ],
+      "accounting-entry-set-hash": "sha256:5fbdcdff4f782c976da2051ab14ae8ff0814ba5f001579d71f3aed75a31e0423",
+      "allocation-kind": "shared-withdrawal-shortfall",
+      "allocation\/invocation-context": {
+        "event-time": 1200000,
+        "event\/id": 0,
+        "execution\/id": "Y06_multi-party-pro-rata-shortfall-run-execution",
+        "run\/id": "Y06_multi-party-pro-rata-shortfall-run",
+        "scenario\/id": "Y06_multi-party-pro-rata-shortfall",
+        "schema-version": "pro-rata-invocation-context.v2",
+        "step": 4,
+        "time-claims": {
+          "claim-note": "protocol-time-is-not-proof-of-signing-time",
+          "event-time": 1200000,
+          "signature-status": "unsigned",
+          "signed-at": null,
+          "timestamped-at": null
+        }
+      },
+      "allocation\/reference": {
+        "allocation\/hash": "cc96137a32ef716098e80ff50d268eac30cf0126e4316cf82b2d0bfdd0755af4",
+        "allocation\/id": [
+          "shared-withdrawal-allocation",
+          [
+            [
+              "shared-withdrawal-row",
+              "0xAlice",
+              "0xAlice",
+              "0xAlice"
+            ],
+            [
+              "shared-withdrawal-row",
+              "0xBob",
+              "0xBob",
+              "0xBob"
+            ]
+          ]
+        ],
+        "mechanism": {
+          "id": "mechanism\/pro-rata-allocation",
+          "version": 1
+        },
+        "mechanism-evidence": {
+          "allocation\/hash": "cc96137a32ef716098e80ff50d268eac30cf0126e4316cf82b2d0bfdd0755af4",
+          "allocation\/id": [
+            "shared-withdrawal-allocation",
+            [
+              [
+                "shared-withdrawal-row",
+                "0xAlice",
+                "0xAlice",
+                "0xAlice"
+              ],
+              [
+                "shared-withdrawal-row",
+                "0xBob",
+                "0xBob",
+                "0xBob"
+              ]
+            ]
+          ],
+          "evidence\/hash": "e159395186ccc7b5c86707f2fe4a63ca68da4ba83eadf90a7971ab36b43b0cdd",
+          "evidence\/id": [
+            "pro-rata-mechanism-evidence",
+            [
+              "shared-withdrawal-allocation",
+              [
+                [
+                  "shared-withdrawal-row",
+                  "0xAlice",
+                  "0xAlice",
+                  "0xAlice"
+                ],
+                [
+                  "shared-withdrawal-row",
+                  "0xBob",
+                  "0xBob",
+                  "0xBob"
+                ]
+              ]
+            ],
+            "cc96137a32ef716098e80ff50d268eac30cf0126e4316cf82b2d0bfdd0755af4"
+          ],
+          "mechanism": {
+            "id": "mechanism\/pro-rata-allocation",
+            "version": 1
+          },
+          "schema-version": "pro-rata-mechanism-evidence-reference.v1"
+        },
+        "schema-version": "pro-rata-allocation-reference.v1",
+        "source-evidence": {
+          "artifact\/hash": "sha256:0d0944149099d3cb05a7b8bb0249a19e05044648ae6cc8bd6f5fa54f957c1945",
+          "artifact\/id": "partial-fill-0d0944149099d3cb"
+        }
+      },
+      "application\/base-propagation": {
+        "accounting-entries": [
+          {
+            "account": "shared-liquidity",
+            "delta": -1800,
+            "entry\/type": "debit",
+            "token": "USDC"
+          },
+          {
+            "account": "withdrawn",
+            "delta": 600,
+            "entry\/type": "credit",
+            "obligation-id": "0xAlice",
+            "participant-id": "0xAlice",
+            "token": "USDC"
+          },
+          {
+            "account": "withdrawn",
+            "delta": 1200,
+            "entry\/type": "credit",
+            "obligation-id": "0xBob",
+            "participant-id": "0xBob",
+            "token": "USDC"
+          }
+        ],
+        "accounting-entry-set-hash": "sha256:5fbdcdff4f782c976da2051ab14ae8ff0814ba5f001579d71f3aed75a31e0423",
+        "allocation-kind": "shared-withdrawal-shortfall",
+        "allocation\/invocation-context": {
+          "event-time": 1200000,
+          "event\/id": 0,
+          "execution\/id": "Y06_multi-party-pro-rata-shortfall-run-execution",
+          "run\/id": "Y06_multi-party-pro-rata-shortfall-run",
+          "scenario\/id": "Y06_multi-party-pro-rata-shortfall",
+          "schema-version": "pro-rata-invocation-context.v2",
+          "step": 4,
+          "time-claims": {
+            "claim-note": "protocol-time-is-not-proof-of-signing-time",
+            "event-time": 1200000,
+            "signature-status": "unsigned",
+            "signed-at": null,
+            "timestamped-at": null
+          }
+        },
+        "allocation\/reference": {
+          "allocation\/hash": "cc96137a32ef716098e80ff50d268eac30cf0126e4316cf82b2d0bfdd0755af4",
+          "allocation\/id": [
+            "shared-withdrawal-allocation",
+            [
+              [
+                "shared-withdrawal-row",
+                "0xAlice",
+                "0xAlice",
+                "0xAlice"
+              ],
+              [
+                "shared-withdrawal-row",
+                "0xBob",
+                "0xBob",
+                "0xBob"
+              ]
+            ]
+          ],
+          "mechanism": {
+            "id": "mechanism\/pro-rata-allocation",
+            "version": 1
+          },
+          "mechanism-evidence": {
+            "allocation\/hash": "cc96137a32ef716098e80ff50d268eac30cf0126e4316cf82b2d0bfdd0755af4",
+            "allocation\/id": [
+              "shared-withdrawal-allocation",
+              [
+                [
+                  "shared-withdrawal-row",
+                  "0xAlice",
+                  "0xAlice",
+                  "0xAlice"
+                ],
+                [
+                  "shared-withdrawal-row",
+                  "0xBob",
+                  "0xBob",
+                  "0xBob"
+                ]
+              ]
+            ],
+            "evidence\/hash": "e159395186ccc7b5c86707f2fe4a63ca68da4ba83eadf90a7971ab36b43b0cdd",
+            "evidence\/id": [
+              "pro-rata-mechanism-evidence",
+              [
+                "shared-withdrawal-allocation",
+                [
+                  [
+                    "shared-withdrawal-row",
+                    "0xAlice",
+                    "0xAlice",
+                    "0xAlice"
+                  ],
+                  [
+                    "shared-withdrawal-row",
+                    "0xBob",
+                    "0xBob",
+                    "0xBob"
+                  ]
+                ]
+              ],
+              "cc96137a32ef716098e80ff50d268eac30cf0126e4316cf82b2d0bfdd0755af4"
+            ],
+            "mechanism": {
+              "id": "mechanism\/pro-rata-allocation",
+              "version": 1
+            },
+            "schema-version": "pro-rata-mechanism-evidence-reference.v1"
+          },
+          "schema-version": "pro-rata-allocation-reference.v1",
+          "source-evidence": {
+            "artifact\/hash": "sha256:0d0944149099d3cb05a7b8bb0249a19e05044648ae6cc8bd6f5fa54f957c1945",
+            "artifact\/id": "partial-fill-0d0944149099d3cb"
+          }
+        },
+        "applications": [
+          {
+            "accounting-entry": {
+              "account": [
+                "participant",
+                "0xAlice",
+                "withdrawn"
+              ],
+              "delta": 600
+            },
+            "allocation-applied": false,
+            "apparent-application": {
+              "accounting-delta": 600,
+              "application-key": [
+                "pro-rata-propagation",
+                "partial-fill-0d0944149099d3cb",
+                "sha256:0d0944149099d3cb05a7b8bb0249a19e05044648ae6cc8bd6f5fa54f957c1945",
+                "sha256:bc8a2f2f9e7e9f6e33cfaf948907bc32e3bb3a509d5503afc764dc302caadc05"
+              ],
+              "applied-at-step": 4
+            },
+            "fulfilled": 600,
+            "participant-id": "0xAlice",
+            "shortfall": {
+              "amount": 400,
+              "classification": "deferred",
+              "next-position-ref": "0xAlice"
+            }
+          },
+          {
+            "accounting-entry": {
+              "account": [
+                "participant",
+                "0xBob",
+                "withdrawn"
+              ],
+              "delta": 1200
+            },
+            "allocation-applied": false,
+            "apparent-application": {
+              "accounting-delta": 1200,
+              "application-key": [
+                "pro-rata-propagation",
+                "partial-fill-0d0944149099d3cb",
+                "sha256:0d0944149099d3cb05a7b8bb0249a19e05044648ae6cc8bd6f5fa54f957c1945",
+                "sha256:bc8a2f2f9e7e9f6e33cfaf948907bc32e3bb3a509d5503afc764dc302caadc05"
+              ],
+              "applied-at-step": 4
+            },
+            "fulfilled": 1200,
+            "participant-id": "0xBob",
+            "shortfall": {
+              "amount": 800,
+              "classification": "deferred",
+              "next-position-ref": "0xBob"
+            }
+          }
+        ],
+        "calculation-ref": "partial-fill-0d0944149099d3cb",
+        "module\/id": "aave-v3",
+        "outcome-ref": "sha256:0d0944149099d3cb05a7b8bb0249a19e05044648ae6cc8bd6f5fa54f957c1945",
+        "participants": [
+          {
+            "allocation-applied": false,
+            "deferred": 400,
+            "effective-cap": 1000,
+            "eligible-obligation": 1000,
+            "final-allocation": 600,
+            "fulfilled": 600,
+            "initial-allocation": 0,
+            "next-position": {
+              "amount": 400,
+              "next-round-weight-policy": "residual-entitlement",
+              "position\/id": "0xAlice",
+              "position\/root-obligation-id": "0xAlice",
+              "position\/type": "deferred-withdrawal",
+              "priority-policy": "preserve-original",
+              "reallocation-policy": "later-liquidity"
+            },
+            "obligation-after": 400,
+            "obligation-before": 1000,
+            "origin": {
+              "calculation-id": "partial-fill-0d0944149099d3cb",
+              "obligation-id": "0xAlice",
+              "participant-id": "0xAlice",
+              "sequence": 1,
+              "source-position-id": "0xAlice"
+            },
+            "participant-id": "0xAlice",
+            "position-status": "partially-deferred",
+            "redistributed-in": 600,
+            "unmet": 0,
+            "waived": 0
+          },
+          {
+            "allocation-applied": false,
+            "deferred": 800,
+            "effective-cap": 2000,
+            "eligible-obligation": 2000,
+            "final-allocation": 1200,
+            "fulfilled": 1200,
+            "initial-allocation": 0,
+            "next-position": {
+              "amount": 800,
+              "next-round-weight-policy": "residual-entitlement",
+              "position\/id": "0xBob",
+              "position\/root-obligation-id": "0xBob",
+              "position\/type": "deferred-withdrawal",
+              "priority-policy": "preserve-original",
+              "reallocation-policy": "later-liquidity"
+            },
+            "obligation-after": 800,
+            "obligation-before": 2000,
+            "origin": {
+              "calculation-id": "partial-fill-0d0944149099d3cb",
+              "obligation-id": "0xBob",
+              "participant-id": "0xBob",
+              "sequence": 1,
+              "source-position-id": "0xBob"
+            },
+            "participant-id": "0xBob",
+            "position-status": "partially-deferred",
+            "redistributed-in": 1200,
+            "unmet": 0,
+            "waived": 0
+          }
+        ],
+        "policy-selection": {
+          "requested-policy-id": null,
+          "resolved-policy-id": "shared-withdrawal-propagation",
+          "selection-source": "runtime-default"
+        },
+        "propagation": {
+          "idempotency-key": [
+            "pro-rata-propagation",
+            "partial-fill-0d0944149099d3cb",
+            "sha256:0d0944149099d3cb05a7b8bb0249a19e05044648ae6cc8bd6f5fa54f957c1945",
+            "sha256:bc8a2f2f9e7e9f6e33cfaf948907bc32e3bb3a509d5503afc764dc302caadc05"
+          ],
+          "next-state": "withdrawal-claims",
+          "policy": "defer-shortfall",
+          "reallocation-eligible?": true,
+          "rounding-propagation-policy": "independent-rounds"
+        },
+        "propagation-policy": {
+          "policy\/hash": "sha256:bc8a2f2f9e7e9f6e33cfaf948907bc32e3bb3a509d5503afc764dc302caadc05",
+          "policy\/id": "shared-withdrawal-propagation",
+          "policy\/snapshot": {
+            "accounting-contract": {
+              "deferred-position-account": "deferred-withdrawal",
+              "participant-credit-account": "withdrawn",
+              "source-account": "shared-liquidity"
+            },
+            "deferred": {
+              "max-lineage-round": 255,
+              "supported-classes": [
+                "liquidity-shortfall"
+              ]
+            },
+            "fulfilled-position": {
+              "terminal-state": "closed"
+            },
+            "idempotency": {
+              "identity-components": [
+                "calculation-id",
+                "outcome-hash",
+                "policy-hash"
+              ]
+            },
+            "policy\/domain": "shared-withdrawal",
+            "policy\/id": "shared-withdrawal-propagation",
+            "policy\/version": 1,
+            "priority": {
+              "propagation-policy": "preserve-original"
+            },
+            "residual-liquidity": {
+              "destination": "remain-in-shared-liquidity"
+            },
+            "rounding": {
+              "propagation-policy": "independent-rounds"
+            },
+            "schema-version": "pro-rata-propagation-policy.v1",
+            "shortfall": {
+              "classification": "deferred",
+              "deferral-duration-seconds": 2592000,
+              "next-position\/eligibility": "later-liquidity",
+              "next-position\/type": "deferred-withdrawal",
+              "next-round-weight-policy": "residual-entitlement"
+            }
+          },
+          "policy\/version": 1,
+          "schema-version": "pro-rata-propagation-policy.v1"
+        },
+        "propagation\/hash": "sha256:6e9774c60ae2e255ecabce13dee150ecd0b138b86382f06e76ad92cdf452e22b",
+        "propagation\/id": "pro-rata-propagation-6e9774c60ae2e255",
+        "reconciliation": {
+          "accounting-reconciled?": true,
+          "all-allocations-applied": false,
+          "allocation-applied?": false,
+          "capacity-reconciled?": true,
+          "residual-reconciled?": true,
+          "shortfalls-preserved?": true
+        },
+        "residual": {
+          "amount": 0,
+          "destination": "remain-in-shared-liquidity",
+          "reason": null
+        },
+        "schema-version": "pro-rata-propagation.v2",
+        "status": "committed",
+        "summary": {
+          "all-allocations-applied": false,
+          "allocated": 1800,
+          "available": 1800,
+          "deferred": 1200,
+          "eligible-obligation": 3000,
+          "fulfilled": 1800,
+          "obligation-after": 1200,
+          "obligation-before": 3000,
+          "residual-reason": null,
+          "unallocated-residual": 0,
+          "unmet": 0,
+          "waived": 0
+        },
+        "token": "USDC"
+      },
+      "application\/preconditions": [
+        {
+          "classification": "ordinary-base-request",
+          "deferred-current-amount": null,
+          "deferred-position-hash": null,
+          "deferred-position-id": null,
+          "eligible-obligation": 1000,
+          "module-id": "aave-v3",
+          "obligation-id": "0xAlice",
+          "original-priority": 0,
+          "owner-id": "0xAlice",
+          "participant-id": "0xAlice",
+          "position-hash": "sha256:d25e0fc67f22c6fcfa2d31d23420b0aa6041298c264e7ed572629d5e20d9d08d",
+          "position-id": "0xAlice",
+          "root-obligation-id": "0xAlice",
+          "schema-version": "pro-rata-application-precondition.v1",
+          "source-position-id": "0xAlice",
+          "status": "active",
+          "token": "USDC"
+        },
+        {
+          "classification": "ordinary-base-request",
+          "deferred-current-amount": null,
+          "deferred-position-hash": null,
+          "deferred-position-id": null,
+          "eligible-obligation": 2000,
+          "module-id": "aave-v3",
+          "obligation-id": "0xBob",
+          "original-priority": 1,
+          "owner-id": "0xBob",
+          "participant-id": "0xBob",
+          "position-hash": "sha256:1bd55a48a7cc2dd28f255fa75690935ef63a87378a126d94b60885aaaae07268",
+          "position-id": "0xBob",
+          "root-obligation-id": "0xBob",
+          "schema-version": "pro-rata-application-precondition.v1",
+          "source-position-id": "0xBob",
+          "status": "active",
+          "token": "USDC"
+        }
+      ],
+      "application\/preconditions-hash": "sha256:16e2bc59bc2d4d00c5107ff148448868517fa474b586ac12df4a89e854532019",
+      "application\/time-claims": {
+        "captured-at": null,
+        "claim-note": "protocol-time-is-not-proof-of-signing-time",
+        "event-time": 1200000,
+        "execution-order": {
+          "event-id": 0,
+          "execution-id": "Y06_multi-party-pro-rata-shortfall-run-execution",
+          "run-id": "Y06_multi-party-pro-rata-shortfall-run",
+          "scenario-id": "Y06_multi-party-pro-rata-shortfall",
+          "schema-version": "pro-rata-application-order.v2",
+          "step": 4
+        },
+        "schema-version": "pro-rata-time-claims.v1",
+        "signature-status": "unsigned",
+        "signed-at": null,
+        "timestamped-at": null
+      },
+      "applications": [
+        {
+          "accounting-entry": {
+            "account": [
+              "participant",
+              "0xAlice",
+              "withdrawn"
+            ],
+            "delta": 600
+          },
+          "allocation-applied": false,
+          "apparent-application": {
+            "accounting-delta": 600,
+            "application-key": [
+              "pro-rata-propagation",
+              "partial-fill-0d0944149099d3cb",
+              "sha256:0d0944149099d3cb05a7b8bb0249a19e05044648ae6cc8bd6f5fa54f957c1945",
+              "sha256:bc8a2f2f9e7e9f6e33cfaf948907bc32e3bb3a509d5503afc764dc302caadc05"
+            ],
+            "applied-at-step": 4
+          },
+          "fulfilled": 600,
+          "participant-id": "0xAlice",
+          "shortfall": {
+            "amount": 400,
+            "classification": "deferred",
+            "next-position-ref": "0xAlice"
+          }
+        },
+        {
+          "accounting-entry": {
+            "account": [
+              "participant",
+              "0xBob",
+              "withdrawn"
+            ],
+            "delta": 1200
+          },
+          "allocation-applied": false,
+          "apparent-application": {
+            "accounting-delta": 1200,
+            "application-key": [
+              "pro-rata-propagation",
+              "partial-fill-0d0944149099d3cb",
+              "sha256:0d0944149099d3cb05a7b8bb0249a19e05044648ae6cc8bd6f5fa54f957c1945",
+              "sha256:bc8a2f2f9e7e9f6e33cfaf948907bc32e3bb3a509d5503afc764dc302caadc05"
+            ],
+            "applied-at-step": 4
+          },
+          "fulfilled": 1200,
+          "participant-id": "0xBob",
+          "shortfall": {
+            "amount": 800,
+            "classification": "deferred",
+            "next-position-ref": "0xBob"
+          }
+        }
+      ],
+      "calculation-ref": "partial-fill-0d0944149099d3cb",
+      "module\/id": "aave-v3",
+      "outcome-ref": "sha256:0d0944149099d3cb05a7b8bb0249a19e05044648ae6cc8bd6f5fa54f957c1945",
+      "participants": [
+        {
+          "allocation-applied": false,
+          "deferred": 400,
+          "effective-cap": 1000,
+          "eligible-obligation": 1000,
+          "final-allocation": 600,
+          "fulfilled": 600,
+          "initial-allocation": 0,
+          "next-position": {
+            "amount": 400,
+            "next-round-weight-policy": "residual-entitlement",
+            "position\/id": "0xAlice",
+            "position\/root-obligation-id": "0xAlice",
+            "position\/type": "deferred-withdrawal",
+            "priority-policy": "preserve-original",
+            "reallocation-policy": "later-liquidity"
+          },
+          "obligation-after": 400,
+          "obligation-before": 1000,
+          "origin": {
+            "calculation-id": "partial-fill-0d0944149099d3cb",
+            "obligation-id": "0xAlice",
+            "participant-id": "0xAlice",
+            "sequence": 1,
+            "source-position-id": "0xAlice"
+          },
+          "participant-id": "0xAlice",
+          "position-status": "partially-deferred",
+          "redistributed-in": 600,
+          "unmet": 0,
+          "waived": 0
+        },
+        {
+          "allocation-applied": false,
+          "deferred": 800,
+          "effective-cap": 2000,
+          "eligible-obligation": 2000,
+          "final-allocation": 1200,
+          "fulfilled": 1200,
+          "initial-allocation": 0,
+          "next-position": {
+            "amount": 800,
+            "next-round-weight-policy": "residual-entitlement",
+            "position\/id": "0xBob",
+            "position\/root-obligation-id": "0xBob",
+            "position\/type": "deferred-withdrawal",
+            "priority-policy": "preserve-original",
+            "reallocation-policy": "later-liquidity"
+          },
+          "obligation-after": 800,
+          "obligation-before": 2000,
+          "origin": {
+            "calculation-id": "partial-fill-0d0944149099d3cb",
+            "obligation-id": "0xBob",
+            "participant-id": "0xBob",
+            "sequence": 1,
+            "source-position-id": "0xBob"
+          },
+          "participant-id": "0xBob",
+          "position-status": "partially-deferred",
+          "redistributed-in": 1200,
+          "unmet": 0,
+          "waived": 0
+        }
+      ],
+      "policy-selection": {
+        "requested-policy-id": null,
+        "resolved-policy-id": "shared-withdrawal-propagation",
+        "selection-source": "runtime-default"
+      },
+      "propagation": {
+        "idempotency-key": [
+          "pro-rata-propagation",
+          "partial-fill-0d0944149099d3cb",
+          "sha256:0d0944149099d3cb05a7b8bb0249a19e05044648ae6cc8bd6f5fa54f957c1945",
+          "sha256:bc8a2f2f9e7e9f6e33cfaf948907bc32e3bb3a509d5503afc764dc302caadc05"
+        ],
+        "next-state": "withdrawal-claims",
+        "policy": "defer-shortfall",
+        "reallocation-eligible?": true,
+        "rounding-propagation-policy": "independent-rounds"
+      },
+      "propagation-policy": {
+        "policy\/hash": "sha256:bc8a2f2f9e7e9f6e33cfaf948907bc32e3bb3a509d5503afc764dc302caadc05",
+        "policy\/id": "shared-withdrawal-propagation",
+        "policy\/snapshot": {
+          "accounting-contract": {
+            "deferred-position-account": "deferred-withdrawal",
+            "participant-credit-account": "withdrawn",
+            "source-account": "shared-liquidity"
+          },
+          "deferred": {
+            "max-lineage-round": 255,
+            "supported-classes": [
+              "liquidity-shortfall"
+            ]
+          },
+          "fulfilled-position": {
+            "terminal-state": "closed"
+          },
+          "idempotency": {
+            "identity-components": [
+              "calculation-id",
+              "outcome-hash",
+              "policy-hash"
+            ]
+          },
+          "policy\/domain": "shared-withdrawal",
+          "policy\/id": "shared-withdrawal-propagation",
+          "policy\/version": 1,
+          "priority": {
+            "propagation-policy": "preserve-original"
+          },
+          "residual-liquidity": {
+            "destination": "remain-in-shared-liquidity"
+          },
+          "rounding": {
+            "propagation-policy": "independent-rounds"
+          },
+          "schema-version": "pro-rata-propagation-policy.v1",
+          "shortfall": {
+            "classification": "deferred",
+            "deferral-duration-seconds": 2592000,
+            "next-position\/eligibility": "later-liquidity",
+            "next-position\/type": "deferred-withdrawal",
+            "next-round-weight-policy": "residual-entitlement"
+          }
+        },
+        "policy\/version": 1,
+        "schema-version": "pro-rata-propagation-policy.v1"
+      },
+      "propagation\/content-hash": "sha256:99ded729378d2c02255263e0cc5389f41807587a50bc39459f4a5cb6aaf637f1",
+      "propagation\/hash": "sha256:6e9774c60ae2e255ecabce13dee150ecd0b138b86382f06e76ad92cdf452e22b",
+      "propagation\/id": "pro-rata-propagation-6e9774c60ae2e255",
+      "reconciliation": {
+        "accounting-reconciled?": true,
+        "all-allocations-applied": false,
+        "allocation-applied?": false,
+        "capacity-reconciled?": true,
+        "residual-reconciled?": true,
+        "shortfalls-preserved?": true
+      },
+      "residual": {
+        "amount": 0,
+        "destination": "remain-in-shared-liquidity",
+        "reason": null
+      },
+      "schema-version": "pro-rata-propagation.v2",
+      "status": "committed",
+      "summary": {
+        "all-allocations-applied": false,
+        "allocated": 1800,
+        "available": 1800,
+        "deferred": 1200,
+        "eligible-obligation": 3000,
+        "fulfilled": 1800,
+        "obligation-after": 1200,
+        "obligation-before": 3000,
+        "residual-reason": null,
+        "unallocated-residual": 0,
+        "unmet": 0,
+        "waived": 0
+      },
+      "token": "USDC"
+    },
+    "withdraw\/pro-rata-propagation-policy": {
+      "policy\/hash": "sha256:bc8a2f2f9e7e9f6e33cfaf948907bc32e3bb3a509d5503afc764dc302caadc05",
+      "policy\/id": "shared-withdrawal-propagation",
+      "policy\/snapshot": {
+        "accounting-contract": {
+          "deferred-position-account": "deferred-withdrawal",
+          "participant-credit-account": "withdrawn",
+          "source-account": "shared-liquidity"
+        },
+        "deferred": {
+          "max-lineage-round": 255,
+          "supported-classes": [
+            "liquidity-shortfall"
+          ]
+        },
+        "fulfilled-position": {
+          "terminal-state": "closed"
+        },
+        "idempotency": {
+          "identity-components": [
+            "calculation-id",
+            "outcome-hash",
+            "policy-hash"
+          ]
+        },
+        "policy\/domain": "shared-withdrawal",
+        "policy\/id": "shared-withdrawal-propagation",
+        "policy\/version": 1,
+        "priority": {
+          "propagation-policy": "preserve-original"
+        },
+        "residual-liquidity": {
+          "destination": "remain-in-shared-liquidity"
+        },
+        "rounding": {
+          "propagation-policy": "independent-rounds"
+        },
+        "schema-version": "pro-rata-propagation-policy.v1",
+        "shortfall": {
+          "classification": "deferred",
+          "deferral-duration-seconds": 2592000,
+          "next-position\/eligibility": "later-liquidity",
+          "next-position\/type": "deferred-withdrawal",
+          "next-round-weight-policy": "residual-entitlement"
+        }
+      },
+      "policy\/version": 1,
+      "schema-version": "pro-rata-propagation-policy.v1"
+    }
+  },
+  "post-state": {
+    "withdraw\/after-positions": {
+      "0xAlice": {
+        "accrual-dust-remainder": {
+          "$type": "ratio",
+          "$numerator": 0,
+          "$denominator": 1
+        },
+        "capital-event-affected?": false,
+        "cumulative-fulfilled": 600,
+        "current-index": 1,
+        "current-value": 1000,
+        "deferred-position": {
+          "deferred\/class": "liquidity-shortfall",
+          "deferred\/lineage-root": "sha256:45587a40777f1742453665b250f1c552bf1412a491856873fe6a985fc7b8a2ab",
+          "deferred\/original-position": {
+            "module-id": "aave-v3",
+            "original-priority": 0,
+            "owner-id": "0xAlice",
+            "position-id": "0xAlice",
+            "root-obligation-id": "0xAlice",
+            "schema-version": "yield-lineage-origin.v1",
+            "token": "USDC"
+          },
+          "deferred\/predecessor-hash": "sha256:d25e0fc67f22c6fcfa2d31d23420b0aa6041298c264e7ed572629d5e20d9d08d",
+          "position\/created-by-transition-hash": "sha256:cc125d3fb73c4f4cac0404ccb87c79f13481684eb46cab735f54f7f78b62ea2b",
+          "position\/created-event-time": 1200000,
+          "position\/created-order": {
+            "event-id": 0,
+            "execution-id": "Y06_multi-party-pro-rata-shortfall-run-execution",
+            "run-id": "Y06_multi-party-pro-rata-shortfall-run",
+            "scenario-id": "Y06_multi-party-pro-rata-shortfall",
+            "schema-version": "pro-rata-application-order.v2",
+            "step": 4
+          },
+          "position\/cumulative-fulfilled": 600,
+          "position\/current-amount": 400,
+          "position\/deadline-ts": 3792000,
+          "position\/eligibility": "later-liquidity",
+          "position\/id": "0xAlice\/deferred\/1\/via\/pro-rata-propagation-6e9774c60ae2e255",
+          "position\/origin-propagation-id": "pro-rata-propagation-6e9774c60ae2e255",
+          "position\/original-obligation": 1000,
+          "position\/original-priority": 0,
+          "position\/original-priority-source": "from-precondition",
+          "position\/parent-hash": "sha256:d25e0fc67f22c6fcfa2d31d23420b0aa6041298c264e7ed572629d5e20d9d08d",
+          "position\/parent-id": "0xAlice",
+          "position\/participant-id": "0xAlice",
+          "position\/root-obligation-id": "0xAlice",
+          "position\/round": 1,
+          "position\/status": "active",
+          "position\/token": "USDC",
+          "position\/type": "deferred-withdrawal"
+        },
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "last-accrual-index": 1,
+        "last-accrual-time": 1200000,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 0,
+        "owner\/id": "0xAlice",
+        "partial-fill-affected?": true,
+        "position\/id": "0xAlice",
+        "principal": 1000,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 1000,
+          "$denominator": 1
+        },
+        "shortfall": {
+          "basis-amount": 1000,
+          "basis-negative-unrealized": 0,
+          "deferred-amount": 400,
+          "fulfilled-amount": 600,
+          "haircut-amount": 0,
+          "reason": "liquidity-shortfall",
+          "settlement-value": 1000
+        },
+        "shortfall-affected?": false,
+        "status": "unwinding",
+        "token": "USDC",
+        "unrealized-yield": 0
+      },
+      "0xBob": {
+        "accrual-dust-remainder": {
+          "$type": "ratio",
+          "$numerator": 0,
+          "$denominator": 1
+        },
+        "capital-event-affected?": false,
+        "cumulative-fulfilled": 1200,
+        "current-index": 1,
+        "current-value": 2000,
+        "deferred-position": {
+          "deferred\/class": "liquidity-shortfall",
+          "deferred\/lineage-root": "sha256:9bb0b6f954a2e87b4ebf0b9a58f18f393bdbc676326234c43004c13059c0c6f6",
+          "deferred\/original-position": {
+            "module-id": "aave-v3",
+            "original-priority": 1,
+            "owner-id": "0xBob",
+            "position-id": "0xBob",
+            "root-obligation-id": "0xBob",
+            "schema-version": "yield-lineage-origin.v1",
+            "token": "USDC"
+          },
+          "deferred\/predecessor-hash": "sha256:1bd55a48a7cc2dd28f255fa75690935ef63a87378a126d94b60885aaaae07268",
+          "position\/created-by-transition-hash": "sha256:9e4a965b33dd7f9cfbfc687c8c531e7ed3c8db4bd39cfc55816a769d0ed09307",
+          "position\/created-event-time": 1200000,
+          "position\/created-order": {
+            "event-id": 0,
+            "execution-id": "Y06_multi-party-pro-rata-shortfall-run-execution",
+            "run-id": "Y06_multi-party-pro-rata-shortfall-run",
+            "scenario-id": "Y06_multi-party-pro-rata-shortfall",
+            "schema-version": "pro-rata-application-order.v2",
+            "step": 4
+          },
+          "position\/cumulative-fulfilled": 1200,
+          "position\/current-amount": 800,
+          "position\/deadline-ts": 3792000,
+          "position\/eligibility": "later-liquidity",
+          "position\/id": "0xBob\/deferred\/1\/via\/pro-rata-propagation-6e9774c60ae2e255",
+          "position\/origin-propagation-id": "pro-rata-propagation-6e9774c60ae2e255",
+          "position\/original-obligation": 2000,
+          "position\/original-priority": 1,
+          "position\/original-priority-source": "from-precondition",
+          "position\/parent-hash": "sha256:1bd55a48a7cc2dd28f255fa75690935ef63a87378a126d94b60885aaaae07268",
+          "position\/parent-id": "0xBob",
+          "position\/participant-id": "0xBob",
+          "position\/root-obligation-id": "0xBob",
+          "position\/round": 1,
+          "position\/status": "active",
+          "position\/token": "USDC",
+          "position\/type": "deferred-withdrawal"
+        },
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "last-accrual-index": 1,
+        "last-accrual-time": 1200000,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 1,
+        "owner\/id": "0xBob",
+        "partial-fill-affected?": true,
+        "position\/id": "0xBob",
+        "principal": 2000,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 2000,
+          "$denominator": 1
+        },
+        "shortfall": {
+          "basis-amount": 2000,
+          "basis-negative-unrealized": 0,
+          "deferred-amount": 800,
+          "fulfilled-amount": 1200,
+          "haircut-amount": 0,
+          "reason": "liquidity-shortfall",
+          "settlement-value": 2000
+        },
+        "shortfall-affected?": false,
+        "status": "unwinding",
+        "token": "USDC",
+        "unrealized-yield": 0
+      }
+    }
+  },
+  "pre-state": {
+    "withdraw\/before-positions": {
+      "0xAlice": {
+        "accrual-dust-remainder": 0,
+        "capital-event-affected?": false,
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 0,
+        "owner\/id": "0xAlice",
+        "partial-fill-affected?": false,
+        "position\/id": "0xAlice",
+        "principal": 1000,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 1000,
+          "$denominator": 1
+        },
+        "shortfall-affected?": false,
+        "status": "active",
+        "token": "USDC",
+        "unrealized-yield": 0
+      },
+      "0xBob": {
+        "accrual-dust-remainder": 0,
+        "capital-event-affected?": false,
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 1,
+        "owner\/id": "0xBob",
+        "partial-fill-affected?": false,
+        "position\/id": "0xBob",
+        "principal": 2000,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 2000,
+          "$denominator": 1
+        },
+        "shortfall-affected?": false,
+        "status": "active",
+        "token": "USDC",
+        "unrealized-yield": 0
+      }
+    }
+  },
+  "run\/id": "Y06_multi-party-pro-rata-shortfall-run",
+  "scenario\/id": "Y06_multi-party-pro-rata-shortfall",
+  "world\/after-full-hash": "f8e363be6f37817d8bd28656aed0a0ed915321ea5aaa9fbccc90b29282391ed4",
+  "world\/after-hash": "b7212e3007d44a8c489ed0290a89ac18dbca4082214030a8ab75a8f9af3f1499",
+  "world\/before-full-hash": "fe6cfabf40e7f9035a15a0bda3b8ea24d7a43c5b1fdb7bbf9559d0f15dad2907",
+  "world\/before-hash": "ef260e96062e11930c84b02c503ea6f8ea0a3ef1dd4251395ad5c514394767e7"
+}

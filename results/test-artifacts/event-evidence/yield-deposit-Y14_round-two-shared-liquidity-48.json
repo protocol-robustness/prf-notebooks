@@ -1,0 +1,71 @@
+{
+  "event\/seq": 0,
+  "evidence\/chain-hash-scheme": "link-v1",
+  "evidence\/chain-prev-hash": "0c650fffe98c6abb55f8803627c05dd9cbedd5a163d6249ae4a6615238d4c472",
+  "evidence\/chain-self-hash": "789f2245672b35d18e92a620ca11d261c108daabea75d10b4c59e8db47c85b72",
+  "evidence\/chain-seq": 48,
+  "evidence\/context": {
+    "ctx\/event-index": 0,
+    "ctx\/event-type": "yield_deposit",
+    "ctx\/run-id": "Y14_round-two-shared-liquidity-run",
+    "ctx\/scenario-id": "Y14_round-two-shared-liquidity",
+    "deposit\/module-id": "aave-v3",
+    "deposit\/position-id": "0xAlice",
+    "deposit\/token": "USDC"
+  },
+  "evidence\/hash": "2c8128c1bf58f0a332a7c9d3ed665bf638a6e18026746e67313ea68f299c8e3a",
+  "evidence\/importance": "core",
+  "evidence\/schema-version": "event-evidence.v1",
+  "evidence\/type": "yield-deposit",
+  "inputs": {
+    "deposit\/params": {
+      "amount": 100,
+      "module\/id": "aave-v3",
+      "original-priority": 0,
+      "owner\/id": "0xAlice",
+      "token": "USDC"
+    }
+  },
+  "post-state": {
+    "deposit\/after-positions": {
+      "0xAlice": {
+        "accrual-dust-remainder": 0,
+        "capital-event-affected?": false,
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 0,
+        "owner\/id": "0xAlice",
+        "partial-fill-affected?": false,
+        "position\/id": "0xAlice",
+        "principal": 100,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 100,
+          "$denominator": 1
+        },
+        "shortfall-affected?": false,
+        "status": "active",
+        "token": "USDC",
+        "unrealized-yield": 0
+      }
+    }
+  },
+  "pre-state": {
+    "deposit\/before-positions": null
+  },
+  "run\/id": "Y14_round-two-shared-liquidity-run",
+  "scenario\/id": "Y14_round-two-shared-liquidity",
+  "world\/after-full-hash": "d049a2f5842f9cb2764cd8d08bcac9fc6d8cd1cb60b14ba501f5cb0a1c0ebc91",
+  "world\/after-hash": "2e25c89b8b5dd3f3350f928cf4a6af59ce3b7df5c3b1acc5fb025adf199389c0",
+  "world\/before-full-hash": "ad8bac3ffbfb22e115a22c5843431e1ccade96f42b47f788e5274cb911843e2e",
+  "world\/before-hash": "32be21ce44daeade1d272c3859ce3e34f86ae13093e59964a78ed6b02fb4139c"
+}

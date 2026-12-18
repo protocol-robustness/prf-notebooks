@@ -1,0 +1,71 @@
+{
+  "event\/seq": 0,
+  "evidence\/chain-hash-scheme": "link-v1",
+  "evidence\/chain-prev-hash": "d69b22e4772e58753d32857909359534f8d7280a3ab7cec2fcc9e2bf1f22f4bb",
+  "evidence\/chain-self-hash": "96abdce4dc7068b25ec997abb96f110bea441b776ee168a134ca14cd4f8eefe9",
+  "evidence\/chain-seq": 40,
+  "evidence\/context": {
+    "ctx\/event-index": 0,
+    "ctx\/event-type": "yield_deposit",
+    "ctx\/run-id": "Y12_cascading-cap-redistribution-run",
+    "ctx\/scenario-id": "Y12_cascading-cap-redistribution",
+    "deposit\/module-id": "aave-v3",
+    "deposit\/position-id": "0xAlice",
+    "deposit\/token": "USDC"
+  },
+  "evidence\/hash": "e6bf32be2a3c9edda734d16cd51f40aa5fa32b2d3cb5d948a8d870bb9d322ffa",
+  "evidence\/importance": "core",
+  "evidence\/schema-version": "event-evidence.v1",
+  "evidence\/type": "yield-deposit",
+  "inputs": {
+    "deposit\/params": {
+      "amount": 70,
+      "module\/id": "aave-v3",
+      "original-priority": 0,
+      "owner\/id": "0xAlice",
+      "token": "USDC"
+    }
+  },
+  "post-state": {
+    "deposit\/after-positions": {
+      "0xAlice": {
+        "accrual-dust-remainder": 0,
+        "capital-event-affected?": false,
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 0,
+        "owner\/id": "0xAlice",
+        "partial-fill-affected?": false,
+        "position\/id": "0xAlice",
+        "principal": 70,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 70,
+          "$denominator": 1
+        },
+        "shortfall-affected?": false,
+        "status": "active",
+        "token": "USDC",
+        "unrealized-yield": 0
+      }
+    }
+  },
+  "pre-state": {
+    "deposit\/before-positions": null
+  },
+  "run\/id": "Y12_cascading-cap-redistribution-run",
+  "scenario\/id": "Y12_cascading-cap-redistribution",
+  "world\/after-full-hash": "00131e8ecff1cf71f0d4a60e6bb37c419fdceb92bda9067cc0d24aee935689e1",
+  "world\/after-hash": "e8dde498a14d9e0f1dcef5f2db8431d0b40ea9195f2ef8a4381c825a1e9876c3",
+  "world\/before-full-hash": "1f02ae46f70444c3f689b914c6ca80a0ad153a2c692944d6909fcacd9f708689",
+  "world\/before-hash": "32be21ce44daeade1d272c3859ce3e34f86ae13093e59964a78ed6b02fb4139c"
+}

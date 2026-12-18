@@ -1,0 +1,71 @@
+{
+  "event\/seq": 0,
+  "evidence\/chain-hash-scheme": "link-v1",
+  "evidence\/chain-prev-hash": "93c234489948140633506c5481b6f5aab5a3777640beff84b346c6ce4a3f9108",
+  "evidence\/chain-self-hash": "46e05dac274ff2cbfd17880c15a3f9fabbc4cb26af72bcc179343a72390246f3",
+  "evidence\/chain-seq": 18,
+  "evidence\/context": {
+    "ctx\/event-index": 0,
+    "ctx\/event-type": "yield_deposit",
+    "ctx\/run-id": "Y05_auto-generated-shortfall-run",
+    "ctx\/scenario-id": "Y05_auto-generated-shortfall",
+    "deposit\/module-id": "aave-v3",
+    "deposit\/position-id": "0xOwnerA",
+    "deposit\/token": "USDC"
+  },
+  "evidence\/hash": "95273ffcc7cb9793774d74ca14abda66fac724940adb4f50f0c86049bfff805a",
+  "evidence\/importance": "core",
+  "evidence\/schema-version": "event-evidence.v1",
+  "evidence\/type": "yield-deposit",
+  "inputs": {
+    "deposit\/params": {
+      "amount": 1000,
+      "module\/id": "aave-v3",
+      "original-priority": 0,
+      "owner\/id": "0xOwnerA",
+      "token": "USDC"
+    }
+  },
+  "post-state": {
+    "deposit\/after-positions": {
+      "0xOwnerA": {
+        "accrual-dust-remainder": 0,
+        "capital-event-affected?": false,
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 0,
+        "owner\/id": "0xOwnerA",
+        "partial-fill-affected?": false,
+        "position\/id": "0xOwnerA",
+        "principal": 1000,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 1000,
+          "$denominator": 1
+        },
+        "shortfall-affected?": false,
+        "status": "active",
+        "token": "USDC",
+        "unrealized-yield": 0
+      }
+    }
+  },
+  "pre-state": {
+    "deposit\/before-positions": null
+  },
+  "run\/id": "Y05_auto-generated-shortfall-run",
+  "scenario\/id": "Y05_auto-generated-shortfall",
+  "world\/after-full-hash": "625515dd5812aa8c9045c9b223fc8aded6779c7b0712f7a397883c378896b257",
+  "world\/after-hash": "87acefe14958bed553d74dfbb9da121d28af05026cb89f8be02b1ab302468dee",
+  "world\/before-full-hash": "9b80727e9b1952fcdcf99e0e917a2af64d6af199c5feb56e4d1e069fcaa6305e",
+  "world\/before-hash": "32be21ce44daeade1d272c3859ce3e34f86ae13093e59964a78ed6b02fb4139c"
+}

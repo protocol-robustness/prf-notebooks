@@ -1,0 +1,169 @@
+{
+  "event\/seq": 2,
+  "evidence\/chain-hash-scheme": "link-v1",
+  "evidence\/chain-prev-hash": "b7fed2f2ea8ffac013532c58f6249a18bdba2a63f118b7b4b4b040930e284cb9",
+  "evidence\/chain-self-hash": "ffaf8ea4e39bf154a6b2fc3ca10d99dca2f71fa95b11c274f2da229550976228",
+  "evidence\/chain-seq": 15,
+  "evidence\/context": {
+    "accrual\/accrual-mode": "dust-threshold",
+    "accrual\/deferred-delta": 0,
+    "accrual\/final-index": {
+      "den": "1",
+      "num": "1"
+    },
+    "accrual\/module-id": "aave-v3",
+    "accrual\/now": 1200000,
+    "accrual\/position-id": "0xOwnerA",
+    "accrual\/previous-index": {
+      "den": "1",
+      "num": "1"
+    },
+    "accrual\/short-circuits": [
+      "dust-threshold"
+    ],
+    "accrual\/token": "USDC",
+    "accrual\/yield-delta": 0,
+    "ctx\/event-index": 2,
+    "ctx\/event-type": "yield_withdraw",
+    "ctx\/run-id": "Y04_vault-recovery-claim-deferred-run",
+    "ctx\/scenario-id": "Y04_vault-recovery-claim-deferred",
+    "withdraw\/module-id": "aave-v3",
+    "withdraw\/position-id": "0xOwnerA"
+  },
+  "evidence\/hash": "3f0ad314d91eb6252c18a18cb18b506fbf0454a05b82f60e9dffea6451abcfab",
+  "evidence\/importance": "core",
+  "evidence\/schema-version": "event-evidence.v1",
+  "evidence\/type": "yield-accrual",
+  "inputs": {
+    "accrual\/decision": {
+      "accrual-dust-carry": {
+        "$type": "ratio",
+        "$numerator": 0,
+        "$denominator": 1
+      },
+      "accrual-mode": "dust-threshold",
+      "attempted-accrual-delta": 0,
+      "attempted-index": 1,
+      "base-apy-bps": 400,
+      "config": {
+        "max-index-delta-policy": "cap",
+        "max-index-delta-ratio": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 20
+        },
+        "min-accrual-delta": 1,
+        "stale-oracle-floor-bps": 0,
+        "stale-oracle-max-seconds": 86400
+      },
+      "deferred-yield-delta": 0,
+      "dt": 0,
+      "effective-apy-bps": 400,
+      "evidence": {
+        "accrual-mode": "dust-threshold",
+        "attempted-delta": 0,
+        "attempted-index": {
+          "den": "1",
+          "num": "1"
+        },
+        "base-apy-bps": 400,
+        "delta-exact": {
+          "den": "1",
+          "num": "0"
+        },
+        "dt": 0,
+        "dust-carry-after": {
+          "den": "1",
+          "num": "0"
+        },
+        "dust-carry-prior": {
+          "den": "1",
+          "num": "0"
+        },
+        "dust-threshold-applied": true,
+        "effective-apy-bps": 400,
+        "final-index": {
+          "den": "1",
+          "num": "1"
+        },
+        "final-units": 0,
+        "min-accrual-delta": 1,
+        "now": 1200000,
+        "previous-index": {
+          "den": "1",
+          "num": "1"
+        },
+        "schema-version": "accrual-decision.v2",
+        "shares": {
+          "den": "1",
+          "num": "1000"
+        },
+        "short-circuits": [
+          "dust-threshold"
+        ]
+      },
+      "exact-accrual-delta": 0,
+      "exact-final-value": 1000,
+      "exact-prev-value": 1000,
+      "final-accrual-delta": 0,
+      "final-index": 1,
+      "haircut-yield-delta": 0,
+      "module-id": "aave-v3",
+      "now": 1200000,
+      "position": {
+        "accrual-dust-remainder": 0,
+        "capital-event-affected?": false,
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 0,
+        "owner\/id": "0xOwnerA",
+        "partial-fill-affected?": false,
+        "position\/id": "0xOwnerA",
+        "principal": 1000,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 1000,
+          "$denominator": 1
+        },
+        "shortfall-affected?": false,
+        "status": "active",
+        "token": "USDC",
+        "unrealized-yield": 0
+      },
+      "position-id": "0xOwnerA",
+      "previous-index": {
+        "$type": "ratio",
+        "$numerator": 1,
+        "$denominator": 1
+      },
+      "realized-yield-delta": 0,
+      "short-circuits": [
+        "dust-threshold"
+      ],
+      "token": "USDC",
+      "unrealized-yield-delta": 0,
+      "workflow-id": null
+    }
+  },
+  "post-state": {
+    "accrual\/after": {}
+  },
+  "pre-state": {
+    "accrual\/before": {}
+  },
+  "run\/id": "Y04_vault-recovery-claim-deferred-run",
+  "scenario\/id": "Y04_vault-recovery-claim-deferred",
+  "world\/after-full-hash": "1404de2742965b70406ba73cd8fb1871158d0795f3ab6ba46cb65a5bda05e571",
+  "world\/after-hash": "4c8be7fd8221653ef7bd20299365c2f331226f93883c3780a64940806a85435f",
+  "world\/before-full-hash": "b32e6629bb70617ad5d2edfa7a28a01bbe3bdceca93aaa00234f8b3c478be4cf",
+  "world\/before-hash": "03747bcc1a38e47069420025f1338938cbe623ea9ecd0f7b7d8947950080f12c"
+}

@@ -1,0 +1,169 @@
+{
+  "event\/seq": 2,
+  "evidence\/chain-hash-scheme": "link-v1",
+  "evidence\/chain-prev-hash": "70f3c774fddc69eecea9e8273b14f2217679b4e0cd3057ec6f63b6894ff365dc",
+  "evidence\/chain-self-hash": "16849e674df022b187cf4f22687cbfb84f81979d1bb1a73554e11e8b30545c21",
+  "evidence\/chain-seq": 12,
+  "evidence\/context": {
+    "accrual\/accrual-mode": "dust-threshold",
+    "accrual\/deferred-delta": 0,
+    "accrual\/final-index": {
+      "den": "1",
+      "num": "1"
+    },
+    "accrual\/module-id": "yield.provider\/liquid-lending",
+    "accrual\/now": 1200000,
+    "accrual\/position-id": "0xOwnerA",
+    "accrual\/previous-index": {
+      "den": "1",
+      "num": "1"
+    },
+    "accrual\/short-circuits": [
+      "dust-threshold"
+    ],
+    "accrual\/token": "USDC",
+    "accrual\/yield-delta": 0,
+    "ctx\/event-index": 2,
+    "ctx\/event-type": "yield_withdraw",
+    "ctx\/run-id": "Y03_vault-risk-override-schedule-shadowing-run",
+    "ctx\/scenario-id": "Y03_vault-risk-override-schedule-shadowing",
+    "withdraw\/module-id": "yield.provider\/liquid-lending",
+    "withdraw\/position-id": "0xOwnerA"
+  },
+  "evidence\/hash": "9ca84f4c895182cd8f0f47a3028d6b2beeccb02c3e3c25e0348963117ee1180d",
+  "evidence\/importance": "core",
+  "evidence\/schema-version": "event-evidence.v1",
+  "evidence\/type": "yield-accrual",
+  "inputs": {
+    "accrual\/decision": {
+      "accrual-dust-carry": {
+        "$type": "ratio",
+        "$numerator": 0,
+        "$denominator": 1
+      },
+      "accrual-mode": "dust-threshold",
+      "attempted-accrual-delta": 0,
+      "attempted-index": 1,
+      "base-apy-bps": 0,
+      "config": {
+        "max-index-delta-policy": "cap",
+        "max-index-delta-ratio": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 20
+        },
+        "min-accrual-delta": 1,
+        "stale-oracle-floor-bps": 0,
+        "stale-oracle-max-seconds": 86400
+      },
+      "deferred-yield-delta": 0,
+      "dt": 0,
+      "effective-apy-bps": 0,
+      "evidence": {
+        "accrual-mode": "dust-threshold",
+        "attempted-delta": 0,
+        "attempted-index": {
+          "den": "1",
+          "num": "1"
+        },
+        "base-apy-bps": 0,
+        "delta-exact": {
+          "den": "1",
+          "num": "0"
+        },
+        "dt": 0,
+        "dust-carry-after": {
+          "den": "1",
+          "num": "0"
+        },
+        "dust-carry-prior": {
+          "den": "1",
+          "num": "0"
+        },
+        "dust-threshold-applied": true,
+        "effective-apy-bps": 0,
+        "final-index": {
+          "den": "1",
+          "num": "1"
+        },
+        "final-units": 0,
+        "min-accrual-delta": 1,
+        "now": 1200000,
+        "previous-index": {
+          "den": "1",
+          "num": "1"
+        },
+        "schema-version": "accrual-decision.v2",
+        "shares": {
+          "den": "1",
+          "num": "1000"
+        },
+        "short-circuits": [
+          "dust-threshold"
+        ]
+      },
+      "exact-accrual-delta": 0,
+      "exact-final-value": 1000,
+      "exact-prev-value": 1000,
+      "final-accrual-delta": 0,
+      "final-index": 1,
+      "haircut-yield-delta": 0,
+      "module-id": "yield.provider\/liquid-lending",
+      "now": 1200000,
+      "position": {
+        "accrual-dust-remainder": 0,
+        "capital-event-affected?": false,
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "module\/id": "yield.provider\/liquid-lending",
+        "oracle-stale-affected?": false,
+        "original-priority": 0,
+        "owner\/id": "0xOwnerA",
+        "partial-fill-affected?": false,
+        "position\/id": "0xOwnerA",
+        "principal": 1000,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 1000,
+          "$denominator": 1
+        },
+        "shortfall-affected?": false,
+        "status": "active",
+        "token": "USDC",
+        "unrealized-yield": 0
+      },
+      "position-id": "0xOwnerA",
+      "previous-index": {
+        "$type": "ratio",
+        "$numerator": 1,
+        "$denominator": 1
+      },
+      "realized-yield-delta": 0,
+      "short-circuits": [
+        "dust-threshold"
+      ],
+      "token": "USDC",
+      "unrealized-yield-delta": 0,
+      "workflow-id": null
+    }
+  },
+  "post-state": {
+    "accrual\/after": {}
+  },
+  "pre-state": {
+    "accrual\/before": {}
+  },
+  "run\/id": "Y03_vault-risk-override-schedule-shadowing-run",
+  "scenario\/id": "Y03_vault-risk-override-schedule-shadowing",
+  "world\/after-full-hash": "3b7010f0196a5feeb8c5853cd187c08575d48b1452a8446abf107a7eefcb62e5",
+  "world\/after-hash": "4c8be7fd8221653ef7bd20299365c2f331226f93883c3780a64940806a85435f",
+  "world\/before-full-hash": "af6ce1458330d93f3e5bbb81c4f32cb1ec7a03fb47a898f7bd09a09dcff27333",
+  "world\/before-hash": "03747bcc1a38e47069420025f1338938cbe623ea9ecd0f7b7d8947950080f12c"
+}

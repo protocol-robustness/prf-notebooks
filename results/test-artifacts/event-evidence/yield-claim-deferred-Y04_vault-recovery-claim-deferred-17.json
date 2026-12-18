@@ -1,0 +1,126 @@
+{
+  "event\/seq": 4,
+  "evidence\/chain-hash-scheme": "link-v1",
+  "evidence\/chain-prev-hash": "a9422cf383683e26a922c6b296c4ba95152d3573e9dc45de1475933b78a26c82",
+  "evidence\/chain-self-hash": "93c234489948140633506c5481b6f5aab5a3777640beff84b346c6ce4a3f9108",
+  "evidence\/chain-seq": 17,
+  "evidence\/context": {
+    "claim\/module-id": "aave-v3",
+    "claim\/position-id": "0xOwnerA",
+    "claim\/token": "USDC",
+    "ctx\/event-index": 4,
+    "ctx\/event-type": "yield_claim_deferred",
+    "ctx\/run-id": "Y04_vault-recovery-claim-deferred-run",
+    "ctx\/scenario-id": "Y04_vault-recovery-claim-deferred"
+  },
+  "evidence\/hash": "d1653ec95ff3e538420e9ee6d9f7472cbd32121c1e434df4426b6d9075df0d94",
+  "evidence\/importance": "core",
+  "evidence\/schema-version": "event-evidence.v1",
+  "evidence\/type": "yield-claim-deferred",
+  "inputs": {
+    "claim\/event-time": 1400000,
+    "claim\/reclaimed": 500
+  },
+  "post-state": {
+    "claim\/after": {
+      "accrual-dust-remainder": {
+        "$type": "ratio",
+        "$numerator": 0,
+        "$denominator": 1
+      },
+      "capital-event-affected?": false,
+      "current-index": 1,
+      "current-value": 1000,
+      "deferred-yield": 0,
+      "entry-index": {
+        "$type": "ratio",
+        "$numerator": 1,
+        "$denominator": 1
+      },
+      "haircut-yield": 0,
+      "last-accrual-index": 1,
+      "last-accrual-time": 1200000,
+      "module\/id": "aave-v3",
+      "oracle-stale-affected?": false,
+      "original-priority": 0,
+      "owner\/id": "0xOwnerA",
+      "partial-fill-affected?": true,
+      "position\/id": "0xOwnerA",
+      "principal": 1000,
+      "principal-impairment": 0,
+      "realized-yield": 500,
+      "reclaimed-amount": 500,
+      "shares": {
+        "$type": "ratio",
+        "$numerator": 1000,
+        "$denominator": 1
+      },
+      "shortfall": null,
+      "shortfall-affected?": false,
+      "status": "withdrawn",
+      "token": "USDC",
+      "unrealized-yield": 0
+    }
+  },
+  "pre-state": {
+    "claim\/before": {
+      "accrual-dust-remainder": {
+        "$type": "ratio",
+        "$numerator": 0,
+        "$denominator": 1
+      },
+      "capital-event-affected?": false,
+      "current-index": 1,
+      "current-value": 1000,
+      "deferred-yield": 0,
+      "entry-index": {
+        "$type": "ratio",
+        "$numerator": 1,
+        "$denominator": 1
+      },
+      "haircut-yield": 0,
+      "last-accrual-index": 1,
+      "last-accrual-time": 1200000,
+      "module\/id": "aave-v3",
+      "oracle-stale-affected?": false,
+      "original-priority": 0,
+      "owner\/id": "0xOwnerA",
+      "partial-fill-affected?": true,
+      "position\/id": "0xOwnerA",
+      "principal": 1000,
+      "principal-impairment": 0,
+      "realized-yield": 0,
+      "shares": {
+        "$type": "ratio",
+        "$numerator": 1000,
+        "$denominator": 1
+      },
+      "shortfall": {
+        "as-of-index": 1,
+        "available-ratio": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 2
+        },
+        "basis-amount": 1000,
+        "basis-negative-unrealized": 0,
+        "deferred-amount": 500,
+        "fulfilled-amount": 500,
+        "haircut-amount": 0,
+        "reason": "liquidity-shortfall",
+        "settlement-value": 1000,
+        "started-at": 1200000
+      },
+      "shortfall-affected?": false,
+      "status": "unwinding",
+      "token": "USDC",
+      "unrealized-yield": 0
+    }
+  },
+  "run\/id": "Y04_vault-recovery-claim-deferred-run",
+  "scenario\/id": "Y04_vault-recovery-claim-deferred",
+  "world\/after-full-hash": "49436c4752aa7b7be75a9d48b98d42e583bfa6ee8a894ccd107dd229eb1e2543",
+  "world\/after-hash": "9813e0701aabdc1f47ff8f770695d2cd98fbaf107f9a4201449d6f63d919c26c",
+  "world\/before-full-hash": "a3336cf7c497f296ef33f7937a56ad37460cd8bdcee43501c4608883a569e88c",
+  "world\/before-hash": "018ac200b4076cf607f1510ff2e8091603b33588b63e74aad5e0e56ab5982cfe"
+}

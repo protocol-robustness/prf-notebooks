@@ -1,0 +1,71 @@
+{
+  "event\/seq": 0,
+  "evidence\/chain-hash-scheme": "link-v1",
+  "evidence\/chain-prev-hash": "21f9510e537b7f30c9f1c9f9ed40b65cc93c72e32cf982fffc043a11389626e1",
+  "evidence\/chain-self-hash": "7e2344728cf74fa1cebf53ce78eb994240fdffa03c239932f65b091185477b32",
+  "evidence\/chain-seq": 21,
+  "evidence\/context": {
+    "ctx\/event-index": 0,
+    "ctx\/event-type": "yield_deposit",
+    "ctx\/run-id": "Y06_multi-party-pro-rata-shortfall-run",
+    "ctx\/scenario-id": "Y06_multi-party-pro-rata-shortfall",
+    "deposit\/module-id": "aave-v3",
+    "deposit\/position-id": "0xAlice",
+    "deposit\/token": "USDC"
+  },
+  "evidence\/hash": "2ba0aed375a6555cdb84b11df647f0ccbcd89f2354444df78d2ffeb4a9bf8c0a",
+  "evidence\/importance": "core",
+  "evidence\/schema-version": "event-evidence.v1",
+  "evidence\/type": "yield-deposit",
+  "inputs": {
+    "deposit\/params": {
+      "amount": 1000,
+      "module\/id": "aave-v3",
+      "original-priority": 0,
+      "owner\/id": "0xAlice",
+      "token": "USDC"
+    }
+  },
+  "post-state": {
+    "deposit\/after-positions": {
+      "0xAlice": {
+        "accrual-dust-remainder": 0,
+        "capital-event-affected?": false,
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "module\/id": "aave-v3",
+        "oracle-stale-affected?": false,
+        "original-priority": 0,
+        "owner\/id": "0xAlice",
+        "partial-fill-affected?": false,
+        "position\/id": "0xAlice",
+        "principal": 1000,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 1000,
+          "$denominator": 1
+        },
+        "shortfall-affected?": false,
+        "status": "active",
+        "token": "USDC",
+        "unrealized-yield": 0
+      }
+    }
+  },
+  "pre-state": {
+    "deposit\/before-positions": null
+  },
+  "run\/id": "Y06_multi-party-pro-rata-shortfall-run",
+  "scenario\/id": "Y06_multi-party-pro-rata-shortfall",
+  "world\/after-full-hash": "df08d4c05f530eb56482f11fa008ab2f4aca64624b673ad408aeea63258dcf37",
+  "world\/after-hash": "91eb4d37371cb4e1e1b06573f2f14dce7f594823dc62933903afb2e18c43c495",
+  "world\/before-full-hash": "3f253c00049ce8b7e31d74e8832821f2590f66d26c03bbce73cb55532b09ea7f",
+  "world\/before-hash": "32be21ce44daeade1d272c3859ce3e34f86ae13093e59964a78ed6b02fb4139c"
+}

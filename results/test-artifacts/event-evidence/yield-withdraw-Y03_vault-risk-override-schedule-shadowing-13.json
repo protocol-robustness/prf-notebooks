@@ -1,0 +1,189 @@
+{
+  "event\/seq": 2,
+  "evidence\/chain-hash-scheme": "link-v1",
+  "evidence\/chain-prev-hash": "16849e674df022b187cf4f22687cbfb84f81979d1bb1a73554e11e8b30545c21",
+  "evidence\/chain-self-hash": "0a396db5602a7b56e27b7bc3313dc7b3b3574fc42b09111611fd3edfc951a7df",
+  "evidence\/chain-seq": 13,
+  "evidence\/context": {
+    "ctx\/event-index": 2,
+    "ctx\/event-type": "yield_withdraw",
+    "ctx\/run-id": "Y03_vault-risk-override-schedule-shadowing-run",
+    "ctx\/scenario-id": "Y03_vault-risk-override-schedule-shadowing",
+    "withdraw\/module-id": "yield.provider\/liquid-lending",
+    "withdraw\/position-id": "0xOwnerA"
+  },
+  "evidence\/hash": "c253ebfe2fd3f69c1e7dad56428397ada85155c58dc424054f7024c680536de4",
+  "evidence\/importance": "core",
+  "evidence\/schema-version": "event-evidence.v1",
+  "evidence\/type": "yield-withdraw",
+  "inputs": {
+    "withdraw\/params": {
+      "event-time": 1200000,
+      "module\/id": "yield.provider\/liquid-lending",
+      "owner\/id": "0xOwnerA",
+      "shortfall": {
+        "as-of-index": 1,
+        "available-ratio": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 2
+        },
+        "basis-amount": 1000,
+        "basis-negative-unrealized": 0,
+        "deferred-amount": 500,
+        "fulfilled-amount": 500,
+        "haircut-amount": 0,
+        "reason": "liquidity-shortfall",
+        "settlement-value": 1000,
+        "started-at": 1200000
+      },
+      "token": "USDC"
+    },
+    "withdraw\/partial-fill-decision": {
+      "artifact\/kind": "yield\/partial-fill-decision",
+      "decision\/canonical-bytes": "310e2205746f6b656e220455534443220666696c6c6564310122097072696e636970616c10e8072206706f6c696379310622046d6f64652209776174657266616c6c220a66696c6c2d6f72646572300322097072696e636970616c220e7265616c697a65642d7969656c64220e64656665727265642d7969656c64220f726f756e64696e672d706f6c696379220f666c6f6f722d616e642d63617272792212726573696475616c2d74726561746d656e74220564656665722219706f73742d7061727469616c2d66696c6c2d6163637275616c221d6163637275652d726573696475616c2d61732d756e7265616c697a6564221a756e7265616c697a65642d7969656c642d74726561746d656e74220d6e6f742d636c61696d61626c65220768616972637574310022086465666572726564310122097072696e636970616c10e807220865766964656e63653107220873686f727461676510e807220966696c6c2d6d6f64652209776174657266616c6c220a66696c6c2d6f72646572300322097072696e636970616c220e7265616c697a65642d7969656c64220e64656665727265642d7969656c64220e736368656d612d76657273696f6e20187061727469616c2d66696c6c2d6465636973696f6e2e7631220f726f756e64696e672d706f6c696379220f666c6f6f722d616e642d6361727279220f746f74616c2d72657175657374656410d00f2213617661696c61626c652d6c697175696469747910e80722096d6f64756c652f6964221d7969656c642e70726f76696465722f6c69717569642d6c656e64696e672209726571756573746564310122097072696e636970616c10d00f220a756e7265616c697a65643100220b706f736974696f6e2f6964200830784f776e657241220d61727469666163742f6b696e64221b7969656c642f7061727469616c2d66696c6c2d6465636973696f6e220e736368656d612d76657273696f6e20187061727469616c2d66696c6c2d6465636973696f6e2e7631220f6465636973696f6e2f736f75726365220e7969656c642d7769746864726177220f736574746c656d656e742d6d6f6465220c7061727469616c2d66696c6c",
+      "decision\/canonical-hash": "sha256:ac165f60650f13c187472c1a5f6b569901d8ce938c9b943fe4f69cb8f8bcb599",
+      "decision\/hash": "sha256:ac165f60650f13c187472c1a5f6b569901d8ce938c9b943fe4f69cb8f8bcb599",
+      "decision\/id": "partial-fill-ac165f60650f13c1",
+      "decision\/preimage": "{:haircut {}, :artifact\/kind :yield\/partial-fill-decision, :module\/id :yield.provider\/liquid-lending, :evidence {:schema-version \"partial-fill-decision.v1\", :available-liquidity 500, :total-requested 1000, :shortage 500, :fill-mode :waterfall, :rounding-policy :floor-and-carry, :fill-order [:principal :realized-yield :deferred-yield]}, :schema-version \"partial-fill-decision.v1\", :position\/id \"0xOwnerA\", :policy {:mode :waterfall, :fill-order [:principal :realized-yield :deferred-yield], :unrealized-yield-treatment :not-claimable, :residual-treatment :defer, :post-partial-fill-accrual :accrue-residual-as-unrealized, :rounding-policy :floor-and-carry}, :deferred {:principal 500}, :decision\/source :yield-withdraw, :token :USDC, :settlement-mode :partial-fill, :requested {:principal 1000}, :filled {:principal 500}, :unrealized {}}",
+      "decision\/source": "yield-withdraw",
+      "deferred": {
+        "principal": 500
+      },
+      "evidence": {
+        "available-liquidity": 500,
+        "fill-mode": "waterfall",
+        "fill-order": [
+          "principal",
+          "realized-yield",
+          "deferred-yield"
+        ],
+        "rounding-policy": "floor-and-carry",
+        "schema-version": "partial-fill-decision.v1",
+        "shortage": 500,
+        "total-requested": 1000
+      },
+      "filled": {
+        "principal": 500
+      },
+      "haircut": {},
+      "module\/id": "yield.provider\/liquid-lending",
+      "policy": {
+        "fill-order": [
+          "principal",
+          "realized-yield",
+          "deferred-yield"
+        ],
+        "mode": "waterfall",
+        "post-partial-fill-accrual": "accrue-residual-as-unrealized",
+        "residual-treatment": "defer",
+        "rounding-policy": "floor-and-carry",
+        "unrealized-yield-treatment": "not-claimable"
+      },
+      "position\/id": "0xOwnerA",
+      "requested": {
+        "principal": 1000
+      },
+      "schema-version": "partial-fill-decision.v1",
+      "settlement-mode": "partial-fill",
+      "token": "USDC",
+      "unrealized": {}
+    }
+  },
+  "post-state": {
+    "withdraw\/after-positions": {
+      "0xOwnerA": {
+        "accrual-dust-remainder": {
+          "$type": "ratio",
+          "$numerator": 0,
+          "$denominator": 1
+        },
+        "capital-event-affected?": false,
+        "current-index": 1,
+        "current-value": 1000,
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "last-accrual-index": 1,
+        "last-accrual-time": 1200000,
+        "module\/id": "yield.provider\/liquid-lending",
+        "oracle-stale-affected?": false,
+        "original-priority": 0,
+        "owner\/id": "0xOwnerA",
+        "partial-fill-affected?": true,
+        "position\/id": "0xOwnerA",
+        "principal": 1000,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 1000,
+          "$denominator": 1
+        },
+        "shortfall": {
+          "as-of-index": 1,
+          "available-ratio": {
+            "$type": "ratio",
+            "$numerator": 1,
+            "$denominator": 2
+          },
+          "basis-amount": 1000,
+          "basis-negative-unrealized": 0,
+          "deferred-amount": 500,
+          "fulfilled-amount": 500,
+          "haircut-amount": 0,
+          "reason": "liquidity-shortfall",
+          "settlement-value": 1000,
+          "started-at": 1200000
+        },
+        "shortfall-affected?": false,
+        "status": "unwinding",
+        "token": "USDC",
+        "unrealized-yield": 0
+      }
+    }
+  },
+  "pre-state": {
+    "withdraw\/before-positions": {
+      "0xOwnerA": {
+        "accrual-dust-remainder": 0,
+        "capital-event-affected?": false,
+        "deferred-yield": 0,
+        "entry-index": {
+          "$type": "ratio",
+          "$numerator": 1,
+          "$denominator": 1
+        },
+        "haircut-yield": 0,
+        "module\/id": "yield.provider\/liquid-lending",
+        "oracle-stale-affected?": false,
+        "original-priority": 0,
+        "owner\/id": "0xOwnerA",
+        "partial-fill-affected?": false,
+        "position\/id": "0xOwnerA",
+        "principal": 1000,
+        "principal-impairment": 0,
+        "realized-yield": 0,
+        "shares": {
+          "$type": "ratio",
+          "$numerator": 1000,
+          "$denominator": 1
+        },
+        "shortfall-affected?": false,
+        "status": "active",
+        "token": "USDC",
+        "unrealized-yield": 0
+      }
+    }
+  },
+  "run\/id": "Y03_vault-risk-override-schedule-shadowing-run",
+  "scenario\/id": "Y03_vault-risk-override-schedule-shadowing",
+  "world\/after-full-hash": "f1ab51f93b5ec3dbd55cdec4c48597a721d2eeed83ae0d227d83b1e0365aff87",
+  "world\/after-hash": "aaef0ee3f4236720b473b23b45ad1dc516802c082951c3b52678ede466f0ade1",
+  "world\/before-full-hash": "af6ce1458330d93f3e5bbb81c4f32cb1ec7a03fb47a898f7bd09a09dcff27333",
+  "world\/before-hash": "c32c970ae7a2755708cd60d4c13706ab5e9b41fec3101793ff5bf3a1aad903e7"
+}
