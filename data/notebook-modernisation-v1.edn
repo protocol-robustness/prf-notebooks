@@ -915,6 +915,20 @@
    :registry-status :experimental,
    :semantic-owner :prf-pro-rata-allocation,
    :source-path "notebooks/over_withdrawal_forensic.clj",
+   :validation-status :local-build-passed}
+  {:dependency-class :prf-hosted,
+   :dependency-owner :prf-core,
+   :disposition :retain,
+   :disposition-reason :new-readable-forensic-reachability-example-on-the-pinned-host,
+   :domain :prf-foundations,
+   :evidence-owner :prf-core,
+   :featured? false,
+   :id :forensic-reachability,
+   :intended-audience [:auditor :researcher :reviewer],
+   :owner-status :provisional-pending-owner-confirmation,
+   :registry-status :experimental,
+   :semantic-owner :prf-core,
+   :source-path "notebooks/forensic_reachability.clj",
    :validation-status :local-build-passed}],
  :execution-evidence
  {:previous-blocker

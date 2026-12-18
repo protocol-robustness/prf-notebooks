@@ -1011,6 +1011,20 @@
                     :audience-level :intermediate
                     :question "Did a participant receive more than their share, and how much is the pool short as a result?"}}
 
+  {:id             :forensic-reachability
+   :path           "notebooks/forensic_reachability.clj"
+   :title          "Following the Evidence: a Readable Reachability Investigation"
+   :summary        "Constructed case: an investigator asks which authorisation led to each payout and whether the challenged payout has any recorded path from a decision. Plain-language paths over a small evidence map, with a check that an undeclared link changes the answer."
+   :categories     [:evidence-artifacts :findings]
+   :audience       [:auditor :researcher :reviewer]
+   :status         :experimental
+   :risk           :informational
+   :protocol-areas [:evidence :allocation]
+   :tags           ["forensics" "reachability" "evidence-graph" "readable" "constructed-case"]
+   :presentation   {:theme :evidence-reproducibility :kind :analysis
+                    :audience-level :intro
+                    :question "Which decision led to this payout, and is there any recorded path to it?"}}
+
   ]
  :archived-notebooks
  [{:id :workbench-production

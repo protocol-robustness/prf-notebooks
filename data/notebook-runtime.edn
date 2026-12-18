@@ -108,4 +108,5 @@
   :independently-examine-allocation :prf-hosted,
   :portable-pro-rata-allocation :package-dependent,
   :cross-application-pro-rata-capability :prf-hosted,
-  :over-withdrawal-forensic :package-dependent}}
+  :over-withdrawal-forensic :package-dependent,
+  :forensic-reachability :prf-hosted}}

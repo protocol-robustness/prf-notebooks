@@ -27,10 +27,10 @@
                                :transitive-closure :not-revalidated}
   :qualification/status :not-qualified
   :registry-summary
-  {:runnable 65
+  {:runnable 66
    :featured 13
    :featured-current-local-build-passes 13
-   :standard-local-build-passes 53
+   :standard-local-build-passes 54
    :external-profile-local-build-passes 11
    :current-local-build-failures 1
    :not-revalidated 0}
