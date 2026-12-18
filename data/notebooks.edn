@@ -997,6 +997,20 @@
                     :audience-level :intermediate
                     :question "Do financial, research and Sew applications use the same allocation capability?"}}
 
+  {:id             :over-withdrawal-forensic
+   :path           "notebooks/over_withdrawal_forensic.clj"
+   :title          "Over-Withdrawal Forensic Examination"
+   :summary        "Constructed case: a withdrawal ledger appears to pay one participant beyond their pro-rata entitlement. Rebuilds entitlements with the pinned allocation package, replays the ledger against the admission rule, and measures the excess and the pool shortfall."
+   :categories     [:economic-analysis :evidence-artifacts]
+   :audience       [:auditor :researcher :developer]
+   :status         :experimental
+   :risk           :informational
+   :protocol-areas [:allocation :evidence]
+   :tags           ["forensics" "over-withdrawal" "pro-rata" "replay" "shortfall" "constructed-case"]
+   :presentation   {:theme :allocation-liquidity :kind :analysis
+                    :audience-level :intermediate
+                    :question "Did a participant receive more than their share, and how much is the pool short as a result?"}}
+
   ]
  :archived-notebooks
  [{:id :workbench-production

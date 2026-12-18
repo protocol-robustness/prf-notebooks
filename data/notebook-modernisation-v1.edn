@@ -901,6 +901,20 @@
    :registry-status :partial,
    :semantic-owner :prf-pro-rata-allocation,
    :source-path "notebooks/cross_application_pro_rata_capability.clj",
+   :validation-status :local-build-passed}
+  {:dependency-class :package-dependent,
+   :dependency-owner :prf-pro-rata-allocation,
+   :disposition :retain,
+   :disposition-reason :new-constructed-forensic-example-on-the-pinned-allocation-package,
+   :domain :prf-foundations,
+   :evidence-owner :prf-pro-rata-allocation,
+   :featured? false,
+   :id :over-withdrawal-forensic,
+   :intended-audience [:auditor :researcher :developer],
+   :owner-status :provisional-pending-owner-confirmation,
+   :registry-status :experimental,
+   :semantic-owner :prf-pro-rata-allocation,
+   :source-path "notebooks/over_withdrawal_forensic.clj",
    :validation-status :local-build-passed}],
  :execution-evidence
  {:previous-blocker
