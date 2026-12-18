@@ -1,132 +1,93 @@
-# Interactive Workbenches (Clerk Notebooks)
+# Notebook Guide (Clerk)
 
-> **PRF-hosted guide:** This document describes using the notebooks inside the
-> `protocol-robustness-framework` integration checkout. Its `clojure -M:clerk`, `bb`,
-> and `make` commands are owned by that checkout. In this standalone repository, use
-> `bin/prf-notebooks list`, `setup`, and `run` as documented in the repository root
-> [README](../../README.md).
+This guide covers the notebooks in this repository: what they are, which ones
+to read first, how to run them, and how to read the evidence they present. For
+setup commands, see the [root README](../../README.md). For term definitions,
+see the [glossary](GLOSSARY.md).
 
-The registry in `data/notebooks.edn` defines the current set of interactive
-workbenches built with [Clerk](https://clerk.vision). They are evidence-oriented, not dashboards —
-each one shows raw data, artifact provenance, and honest confidence levels
-rather than status indicators alone.
+> **PRF integration checkout:** Some notebooks, and the `bb` and `make` tasks
+> they mention, belong to the `protocol-robustness-framework` checkout. This
+> repository does not provide those tasks. Run notebooks here with
+> `bin/prf-notebooks` as described in the root README.
 
-See `data/notebooks.edn` for the full registry with descriptions, maturity
-levels, and per-notebook notes.
+Each notebook is a Clerk page built from one `.clj` file. The registry in
+[`data/notebooks.edn`](../../data/notebooks.edn) holds its title, summary,
+audience, and maturity label. Notebooks are evidence-oriented: each one shows
+the raw data, where that data came from, and how confident the evidence makes
+it, rather than showing only a status badge.
 
-For an instructional sequence covering DAG reachability, authenticated
-ratification, content-addressed evidence nodes, and the boundary between local
-replay and a replicated researcher network, see the
-[Research Network DAG learning path](research-network-dag-learning-path.md).
+## Where to start
 
-Key workbenches include:
+| File | What it shows | Good for |
+|------|---------------|----------|
+| `notebooks/read_only_reachability.clj` | An in-memory evidence graph: declared paths, shortest paths, disconnected nodes, dangling edges, and cycles | First visit; anyone new to PRF |
+| `notebooks/reachability_and_ratification.clj` | Evidence reachability, plus distinct authenticated reviewer acceptance and ratifier adoption | Researchers, reviewers, auditors |
+| `notebooks/prf_manifest_v1.clj` | What a manifest binds, what validation establishes, and how a valid manifest can still describe a defective design | Developers, protocol designers |
+| `notebooks/invariant_failures.clj` | Per-scenario invariant violations, trace replay, and failure classification | Engineers debugging invariant regressions |
+| `notebooks/game_theory_artifact.clj` | A validation story with equilibrium analysis | Protocol researchers |
+| `notebooks/dispute_resolution.clj` | Dispute lifecycle, state machine, adversarial coverage, invariants, escalation, and open gaps (external-application kind) | Protocol reviewers, integrators, security researchers |
+| `notebooks/workbench_v2.clj` | Adversarial validation workbench (v2): generalized scenario exploration (external-application kind) | Engineers, security researchers |
+| `notebooks/xtdb_temporal_explorer.clj` | Bitemporal "effective then" versus "known then" queries and replay failure archaeology over a seeded XTDB | Engineers, operators |
+| `notebooks/pro_rata_programme_progression.clj` | A constructed shortfall case followed through funding, claims, and accounting | Engineers, grant reviewers |
+| `notebooks/withdrawal_policy_comparison.clj` | What changes under a shortfall when participants withdraw in different orders | Security researchers |
+| `notebooks/independently_examine_allocation.clj` | Checking whether a published allocation claim is supported | Independent researchers |
 
-| File | Purpose | Audience |
-|------|---------|----------|
-| `notebooks/blocked/report.clj` | Evidence dashboard — suite-level pass/fail statistics, parameter sweeps, confidence tiers (blocked under the current pinned host) | Project leads, grant reviewers |
-| `notebooks/dispute_resolution.clj` | Dispute resolution validation workbench — lifecycle, state machine, adversarial coverage, invariants, escalation, Kleros integration, open gaps | Protocol reviewers, integrators, security researchers |
-| `notebooks/invariant_failures.clj` | Invariant failure inspector — per-scenario violation drilldown, trace replay, failure classification | Engineers debugging invariant regressions |
-| `notebooks/game_theory_artifact.clj` | Game theory — validation story with equilibrium analysis | Protocol researchers |
-| `notebooks/workbench_v2.clj` | Adversarial validation workbench (v2) — generalized scenario exploration | Engineers, security researchers |
-| `notebooks/xtdb_temporal_explorer.clj` | XTDB Temporal Explorer — bitemporal “effective then” vs “known then” queries, immutable correction history, replay failure archaeology, explicit-scope execution convergence | Engineers, operators, adopters |
-| `notebooks/reachability_and_ratification.clj` | Executable example of evidence reachability and distinct authenticated reviewer acceptance / ratifier adoption | Researchers, reviewers, auditors |
-| `notebooks/read_only_reachability.clj` | Introductory, in-memory graph queries: declared paths, shortest paths, disconnected nodes, dangling edges, and cycles | New PRF users, researchers, reviewers |
+The Evidence Workbook (`notebooks/blocked/report.clj`) is not listed here: its
+registry status is `requires-review`, so it is not a newcomer entry point.
+
+The full catalogue is on the hub page and in the registry.
 
 ---
 
-## Running workbenches
+## Running notebooks
 
-### Via nREPL / REPL (recommended for development)
-
-```clojure
-;; In a Clojure REPL with Clerk on the classpath:
-(require '[nextjournal.clerk :as clerk])
-(clerk/show! "notebooks/dispute_resolution.clj")
-```
-
-### Via CLI
+Start the viewer from the repository root:
 
 ```bash
-clojure -M:clerk notebooks/dispute_resolution.clj
+clojure -M:prf-host:serve
 ```
 
-### Static export (for sharing)
+Then open <http://localhost:7777/notebooks/index.clj>. Notebooks that need
+other setup, such as package, PRF-host, or external-application sources, are
+run with `bin/prf-notebooks`. The root README lists each command.
 
 ```bash
-clojure -M:clerk-build notebooks/dispute_resolution.clj
+bin/prf-notebooks list                       # every notebook and its kind
+bin/prf-notebooks run read-only-reachability --with-prf-host   # run one notebook by registry ID
 ```
 
-This writes a self-contained HTML artifact to `public/build/`.
-
-### XTDB Temporal Explorer (one command)
-
-The explorer demonstrates completion-gated execution indexing, replay failure
-archaeology, bitemporal “effective then” vs “known then” queries, immutable
-correction history, and explicit-scope execution convergence — over a small,
-curated, rebuildable dataset seeded into a live XTDB.
-
-```bash
-bb explorer:demo
-```
-
-This starts XTDB, waits until it is healthy, seeds the curated explorer
-dataset, and serves the notebook in your browser. For manual steps instead:
-
-```bash
-make xtdb          # or: bb xtdb:up
-bb explorer:seed
-clojure -X:clerk :paths '["notebooks/xtdb_temporal_explorer.clj"]'
-```
-
-`bb explorer:seed` truncates and repopulates the explorer `sim_*` tables; it is
-destructive by design (demo data only) and never modifies a completed/rooted PRF
-artifact. See `dev/resolver_sim/db/explorer_seed.clj` for the exact seeded cases.
-
-**Three headline demonstrations:**
-
-1. **Time Travel** — the same run identity, best-known-now vs as-known-at: XTDB
-   system time records a synthetic *derived-index* correction (`bundle_root`
-   changed) while the completed/rooted artifact never changed. This is
-   `FOR SYSTEM_TIME AS OF` / `FOR ALL SYSTEM_TIME`.
-2. **Failure Archaeology** — drill a failed run into its temporal replay: step →
-   action → invariant → violation → halt/outcome → root/evidence checksum.
-3. **Root Convergence / Divergence** — two explicitly comparable executions:
-   same result root (CONVERGENT) or distinct result roots (DIVERGENT), grouped
-   only under an explicit caller-supplied scope (no inferred semantic
-   equivalence).
+The XTDB explorer seeds a live XTDB before it runs. Its setup tasks are part of
+the PRF integration checkout, not this repository.
 
 ---
 
 ## Evidence model
 
-### What these workbenches prove and do not prove
+### What these notebooks prove and do not prove
 
-Workbenches present **simulator-backed evidence**, not formal proofs.
-
-Every claim in a workbench is classified by:
+Notebooks present **simulator-backed evidence**, not formal proofs. Each claim
+is classified by how it was backed:
 
 | Tier | Label | Meaning |
 |------|-------|---------|
 | **High** | `simulator-backed` | Replayed against the live state machine; invariants checked at every transition |
 | **Medium** | `scenario-backed` | Covered by a deterministic or adversarial scenario; limited parameter range |
 | **Low** | `derivation-backed` | Derived analytically or by manual review; not yet backed by a replay run |
-| **Missing** | `not-covered` | No meaningful evidence; the workbench marks these explicitly |
+| **Missing** | `not-covered` | No meaningful evidence; the notebook marks these explicitly |
 
-**A "High" rating means**: this specific scenario passed in the current code at the
+A **High** rating means this specific scenario passed in the current code at the
 current parameter values. It does not guarantee:
+
 - generalization to all parameter ranges,
 - the absence of edge cases not yet modeled,
 - formal correctness.
 
-**A "Missing" rating is intentional and honest**, not a bug in the workbench.
-The workbench is designed to make gaps visible.
+A **Missing** rating is intentional. The notebooks are designed to make gaps
+visible rather than hide them.
 
----
+### Confidence tiers in the dispute resolution notebook
 
-## Confidence tiers in the dispute resolution workbench
-
-The `dispute_resolution.clj` workbench uses a structured summary table with four
-confidence levels:
+`dispute_resolution.clj` uses four confidence levels:
 
 | Level | Criteria |
 |-------|---------|
@@ -134,31 +95,3 @@ confidence levels:
 | **Medium** | Covered by ≥1 scenario; narrow parameter range; no known failures but untested at boundary conditions |
 | **Low** | Derivation only, or single happy-path scenario; no adversarial coverage |
 | **Missing** | No scenario, no test, no derivation; acknowledged open gap |
-
----
-
-## Provenance
-
-All scenarios backed by artifact files:
-
-- Deterministic invariant scenarios: `data/fixtures/` (EDN fixture files)
-- Adversarial scenarios: canonical EDN fixtures under `scenarios/edn/`
-- Golden replay reports: `data/fixtures/traces/` (expected trace outputs)
-- Evidence pack: `docs/evidence/` (reproducibility artifacts for external review)
-
-Each workbench section links to the backing artifact where available.
-
----
-
-## Architecture
-
-Workbenches are pure Clojure files that:
-1. Require the same `protocols/sew/` and `contract_model/` namespaces used by the
-   production simulation — there is no separate "notebook data model."
-2. Call `clerk/html` and `clerk/md` to render results as rich HTML inside the Clerk
-   viewer.
-3. Are evaluated top-to-bottom in Clerk's dependency-aware incremental evaluation
-   engine; cells are memoized.
-
-No notebook has side effects (no file writes, no XTDB writes). The `telemetry.clj`
-workbench reads from XTDB but does not write to it.

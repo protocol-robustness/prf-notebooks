@@ -122,6 +122,29 @@
                  :textDecoration "none" :margin "0 7px 7px 0"}}
      (:title entry)]))
 
+(def ^:private first-route-ids
+  [:read-only-reachability
+   :pro-rata-programme-progression
+   :withdrawal-policy-comparison
+   :independently-examine-allocation])
+
+(defn- first-route-section [entries]
+  [:section {:id "first-route" :style {:marginTop "42px"}}
+   [:h2 {:style {:fontSize "1.45em" :margin "0 0 8px" :color "#f8fafc"}}
+    "New to PRF? Read these four in order"]
+   [:p {:style {:color "#9fb0c4" :lineHeight "1.6" :margin "0 0 18px"}}
+    "Each notebook states what its evidence supports and what it does not show. Terms are defined in the glossary at docs/notebooks/GLOSSARY.md."]
+   [:ol {:style {:color "#d8e2ef" :lineHeight "1.7" :paddingLeft "22px"}}
+    (for [id first-route-ids
+          :let [entry (entry-for entries id)]
+          :when entry]
+      [:li {:key (name id) :style {:marginBottom "10px"}}
+       [:a {:href (notebook-href entry)
+            :style {:color "#66d9c5" :fontWeight "650"}}
+        (:title entry)]
+       [:span {:style {:color "#9fb0c4" :fontSize "0.9em"}}
+        (str " — " (:summary entry))]])]])
+
 (defn- audience-section [entries]
   [:section {:style {:marginTop "42px"}}
    [:h2 {:style {:fontSize "1.45em" :margin "0 0 8px" :color "#f8fafc"}}
@@ -211,6 +234,13 @@
       [:p {:style {:fontSize "0.94em" :lineHeight "1.65" :color "#9fb0c4"
                    :maxWidth "790px" :margin "0"}}
        "Follow real definitions and reproducible examples. Each notebook states what its evidence supports, where the model stops, and which steps remain unqualified."]
+      [:p {:style {:fontSize "0.94em" :lineHeight "1.65" :color "#d5e3ee"
+                   :maxWidth "790px" :margin "14px 0 0"}}
+       "New to PRF? Begin with the "
+       [:a {:href "/notebooks/read_only_reachability.clj"
+            :style {:color "#66d9c5" :fontWeight "650"}}
+        "Read-only Reachability notebook"]
+       ", which needs no prior knowledge. Terms such as pro-rata, manifest and ratification are defined in the repository glossary at docs/notebooks/GLOSSARY.md."]
       [:div {:style {:marginTop "24px" :display "flex" :gap "10px" :flexWrap "wrap"}}
        [:a {:href "#start-here" :style {:background "#66d9c5" :color "#08111f"
                                           :fontWeight "750" :padding "10px 15px"
@@ -262,6 +292,7 @@
                           :color "#aebed0"}}
            (registry-status-label (:status entry))]])]]
 
+     (first-route-section entries)
      (audience-section entries)
      (subject-section entries)
      (catalogue-section registry)

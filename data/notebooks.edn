@@ -71,7 +71,7 @@
 
   {:id             :protocol-provenance
    :path           "notebooks/protocol_provenance.clj"
-   :title          "Execution and Evidence Provenance"
+   :title          "Protocol Provenance"
    :summary        "Inspect run manifests, dependency lineage, replay evidence, benchmark runs, scenario history, and reproducibility status. Application-specific evidence remains identified as such."
    :categories     [:provenance :security-validation]
    :audience       [:auditor :grant-reviewer :researcher]
@@ -81,6 +81,20 @@
     :tags           ["manifest" "provenance" "signing" "reproducibility" "publication"]
     :presentation   {:theme :evidence-reproducibility :kind :report
                      :audience-level :intermediate}}
+
+  {:id             :prf-manifest-v1
+   :path           "notebooks/prf_manifest_v1.clj"
+   :title          "PRF Manifest V1: Definitions, Evidence, and Defects"
+   :summary        "Explains how manifests bind exact concepts and artifacts, what validation establishes, and why a structurally valid manifest can still describe a defective design."
+   :categories     [:provenance :tooling]
+   :audience       [:developer :researcher :reviewer :protocol-designer]
+   :status         :experimental
+   :risk           :informational
+   :protocol-areas [:manifest :concepts :assurance]
+   :tags           ["manifest" "concepts" "validation" "qualification" "defects"]
+   :presentation   {:theme :evidence-reproducibility :kind :tool
+                    :audience-level :intro
+                    :question "What does a manifest prove, and can a valid one still be defective?"}}
 
   {:id             :evm-dependency-provenance
    :path           "notebooks/evm_dependency_provenance.clj"

@@ -1,6 +1,9 @@
 ;; # Read-only Reachability — What Can This DAG Tell Us?
 ;;
 ;; **Audience:** New PRF users, researchers, reviewers.
+;; **Needs:** The pinned PRF host (fetched on first run). No other PRF knowledge.
+;; **Terms used:** graph, node, edge, path, reachability (see docs/notebooks/GLOSSARY.md).
+;; **Next:** `pro_rata_programme_progression.clj`, then the rest of the route on the hub.
 ;;
 ;; This notebook makes a small directed acyclic graph and asks whether paths
 ;; exist between declared artifacts. It performs in-memory queries only: it
@@ -124,8 +127,10 @@
 ;; - It does not authenticate a researcher or validate a signature or policy.
 ;; - It does not show that this is the newest graph another participant knows.
 ;;
-;; Continue with `reachability_and_ratification.clj` to see reachability and
-;; authenticated adoption as separate checks.
+;; Next on the first route: `pro_rata_programme_progression.clj`, a worked
+;; shortfall case.
+;; For authenticated adoption as a separate check, see
+;; `reachability_and_ratification.clj`.
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :hide}}
 (do

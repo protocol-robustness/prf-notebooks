@@ -55,6 +55,7 @@
   :consecutive-concurrency-workbench :prf-hosted,
   :yield-shortfall-partial-withdrawal-fills :prf-hosted,
   :protocol-provenance :prf-hosted,
+  :prf-manifest-v1 :standalone,
   :research-network-work-binding :prf-hosted,
   :benchmark-protocol-robustness :prf-hosted,
   :concept-configuration :prf-hosted,
