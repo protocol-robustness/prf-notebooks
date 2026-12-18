@@ -5,6 +5,7 @@
   "Interactive evidence graph viewer for Clerk.
    Loads graph evidence artifacts from the focused run and renders
    an interactive D3 force-directed graph with node inspection."
+  #:nextjournal.clerk{:visibility {:code :fold}}
   (:require [nextjournal.clerk :as clerk]
             [clojure.java.io :as io]
             [resolver-sim.graph.export :as gex]

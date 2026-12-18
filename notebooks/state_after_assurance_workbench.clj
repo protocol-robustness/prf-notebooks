@@ -19,6 +19,7 @@
   :nextjournal.clerk/dark-mode true
   :nextjournal.clerk/visibility {:code :fold}}
 (ns notebooks.state-after-assurance-workbench
+  #:nextjournal.clerk{:visibility {:code :fold}}
   (:require [nextjournal.clerk :as clerk]
             [resolver-sim.notebook-support.assurance :as assurance]
             [resolver-sim.resubmission.chain :as chain]

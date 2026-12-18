@@ -23,6 +23,7 @@
   :nextjournal.clerk/dark-mode true
   :nextjournal.clerk/visibility {:code :fold :result :show}}
 (ns notebooks.appeal-analysis
+  #:nextjournal.clerk{:visibility {:code :fold, :result :show}}
   (:require [clojure.edn :as edn]
             [clojure.java.io :as io]
             [clojure.string :as str]

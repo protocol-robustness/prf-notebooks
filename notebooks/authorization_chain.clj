@@ -26,6 +26,7 @@
   :nextjournal.clerk/dark-mode true
   :nextjournal.clerk/visibility {:code :fold}}
 (ns notebooks.authorization-chain
+  #:nextjournal.clerk{:visibility {:code :fold}}
   (:require [nextjournal.clerk :as clerk]
             [clojure.data.json :as json]
             [clojure.string :as str]

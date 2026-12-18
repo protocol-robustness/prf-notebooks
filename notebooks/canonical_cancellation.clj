@@ -32,6 +32,7 @@
   :nextjournal.clerk/dark-mode true
   :nextjournal.clerk/visibility {:code :fold}}
 (ns notebooks.canonical-cancellation
+  #:nextjournal.clerk{:visibility {:code :fold}}
   (:require [nextjournal.clerk :as clerk]
             [clojure.string :as str]
             [resolver-sim.assurance.canonical-force-authorisation :as cfa]))

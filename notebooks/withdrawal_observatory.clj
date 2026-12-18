@@ -3,6 +3,7 @@
   :nextjournal.clerk/width :full
   :nextjournal.clerk/dark-mode true}
 (ns notebooks.withdrawal-observatory
+  #:nextjournal.clerk{:visibility {:code :fold, :result :show}}
   (:require [clojure.data.json :as json]
             [clojure.edn :as edn]
             [clojure.java.io :as io]

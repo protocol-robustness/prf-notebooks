@@ -25,6 +25,7 @@
   :nextjournal.clerk/dark-mode true
   :nextjournal.clerk/visibility {:code :fold}}
 (ns notebooks.benchmark-protocol-robustness
+  #:nextjournal.clerk{:visibility {:code :fold}}
   (:require [nextjournal.clerk :as clerk]
             [clojure.string :as str]
             [resolver-sim.benchmark.report :as rpt]

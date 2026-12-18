@@ -7,6 +7,7 @@
   :nextjournal.clerk/dark-mode true
   :nextjournal.clerk/visibility {:code :fold :result :show}}
 (ns notebooks.appealed-escrow-walkthrough
+  #:nextjournal.clerk{:visibility {:code :fold, :result :show}}
   (:require [nextjournal.clerk :as clerk]
             [resolver-sim.notebook-support.ui :as ui]
             [resolver-sim.protocols.sew.types :as types]

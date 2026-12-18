@@ -9,6 +9,7 @@
 ^{:nextjournal.clerk/visibility {:code :fold}
   :nextjournal.clerk/dark-mode true}
 (ns notebooks.stale-index
+  #:nextjournal.clerk{:visibility {:code :fold}}
   (:require [clojure.set :as set]
             [clojure.string :as str]
             [clojure.edn :as edn]

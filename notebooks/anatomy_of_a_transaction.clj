@@ -3,6 +3,7 @@
   :nextjournal.clerk/width :full
   :nextjournal.clerk/dark-mode true}
 (ns notebooks.anatomy-of-a-transaction
+  #:nextjournal.clerk{:visibility {:code :fold, :result :show}}
   (:require [clojure.edn :as edn]
             [clojure.java.io :as io]
             [clojure.string :as str]

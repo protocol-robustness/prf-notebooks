@@ -2,6 +2,7 @@
   :nextjournal.clerk/visibility {:code :fold :result :show}
   :nextjournal.clerk/dark-mode true}
 (ns notebooks.xtdb-overview
+  #:nextjournal.clerk{:visibility {:code :fold, :result :show}}
   (:require [nextjournal.clerk :as clerk]
             [resolver-sim.notebook-support.ui :as ui]
             [resolver-sim.notebook-support.db :as ndb]))

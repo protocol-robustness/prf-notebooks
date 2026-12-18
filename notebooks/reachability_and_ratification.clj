@@ -16,6 +16,7 @@
   :nextjournal.clerk/dark-mode true
   :nextjournal.clerk/visibility {:code :fold}}
 (ns notebooks.reachability-and-ratification
+  #:nextjournal.clerk{:visibility {:code :fold}}
   (:require [nextjournal.clerk :as clerk]
             [resolver-sim.assurance.subject-decisions :as decisions]
             [resolver-sim.evidence.reachability :as reachability]

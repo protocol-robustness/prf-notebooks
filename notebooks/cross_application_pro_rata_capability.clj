@@ -2,6 +2,7 @@
   :nextjournal.clerk/visibility {:code :fold :result :show}
   :nextjournal.clerk/width :full}
 (ns notebooks.cross-application-pro-rata-capability
+  #:nextjournal.clerk{:visibility {:code :fold, :result :show}}
   (:require [clojure.edn :as edn]
             [clojure.java.io :as io]
             [nextjournal.clerk :as clerk]

@@ -3,6 +3,7 @@
   :nextjournal.clerk/visibility {:code :fold}}
 (ns notebooks.evm-dependency-provenance
   "Walks the pinned EVM libraries through the retained PRF partial-fill bundle."
+  #:nextjournal.clerk{:visibility {:code :fold}}
   (:require [clojure.data.json :as json]
             [clojure.java.io :as io]
             [clojure.java.shell :as shell]

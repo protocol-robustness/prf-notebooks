@@ -4,6 +4,7 @@
 ^{:nextjournal.clerk/visibility {:code :fold :result :show}
   :nextjournal.clerk/dark-mode true}
 (ns notebooks.demo-liquidity-shortfall-partial-settlement
+  #:nextjournal.clerk{:visibility {:code :fold, :result :show}}
   (:require [nextjournal.clerk :as clerk]))
 
 (def stress-epochs

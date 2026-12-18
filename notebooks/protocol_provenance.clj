@@ -9,6 +9,7 @@
 
   Answers: what exactly was tested, under which assumptions, against which
   code, producing which evidence — and can it be independently reproduced?"
+  #:nextjournal.clerk{:visibility {:code :fold}}
   (:require [nextjournal.clerk :as clerk]
             [clojure.string :as str]
             [clojure.data.json :as json]

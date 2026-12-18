@@ -28,6 +28,7 @@
   :nextjournal.clerk/dark-mode true
   :nextjournal.clerk/visibility {:code :fold}}
 (ns notebooks.resubmission-chain
+  #:nextjournal.clerk{:visibility {:code :fold}}
   (:require [nextjournal.clerk :as clerk]
             [resolver-sim.allocation.native-evidence :as native-evidence]
             [resolver-sim.benchmark.research-command :as research-command]

@@ -33,9 +33,12 @@
 Every notebook must be **collapsed by default**. Enforced by `bb notebook:visibility`
 (a dependency of `bb notebook:ci`). Rules:
 
-- **Namespace-level default is required.** Declare `{:nextjournal.clerk/visibility {:code :fold}}`
-  on the `ns` form (either as `^{...}` metadata or the first map arg). Clerk otherwise
-  shows all code (`:show`).
+- **Namespace-level default is required, and it must be in the `ns` form's map argument.**
+  Declare `#:nextjournal.clerk{:visibility {:code :fold :result :show}}` (or the full key)
+  inside `(ns ...)`, after the name and any docstring. Clerk reads only this map for the
+  notebook-wide default. A `^{...}` visibility on the `ns` form applies to that form alone,
+  so every later form falls back to `:show`. The `toc` and `dark-mode` settings can stay in
+  `^{...}` metadata.
 - **The namespace-level code default must be `:fold` or `:hide` — never `:show`.**
 - **`:fold`** = collapsed but expandable. This is the default for supporting/content code
   so it stays auditable.

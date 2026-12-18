@@ -14,6 +14,7 @@
   :nextjournal.clerk/dark-mode true
   :nextjournal.clerk/visibility {:code :hide}}
 (ns notebooks.verification-overview
+  #:nextjournal.clerk{:visibility {:code :hide}}
   (:require [nextjournal.clerk :as clerk]))
 
 ;; ## The three questions

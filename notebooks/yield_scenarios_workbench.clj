@@ -2,6 +2,7 @@
   :nextjournal.clerk/dark-mode true}
 (ns notebooks.yield-scenarios-workbench
   "Demo workbench for yield-provider JSON scenarios (workbench v2 visuals)."
+  #:nextjournal.clerk{:visibility {:code :fold}}
   (:require [nextjournal.clerk :as clerk]
             [resolver-sim.notebook-support.workbench-v2-styles :as wb]
             [resolver-sim.notebook-support.yield-scenarios :as ys]))

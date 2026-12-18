@@ -11,6 +11,7 @@
   :nextjournal.clerk/dark-mode true
   :nextjournal.clerk/visibility {:code :fold :result :show}}
 (ns notebooks.notebook-comparison
+  #:nextjournal.clerk{:visibility {:code :fold, :result :show}}
   (:require [nextjournal.clerk :as clerk]
             [resolver-sim.benchmark.research-definition :as research]))
 

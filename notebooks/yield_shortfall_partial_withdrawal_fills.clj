@@ -10,6 +10,7 @@
 
    Targeted at technically curious readers who want to understand
    how a yield module behaves when liquidity drops."
+  #:nextjournal.clerk{:visibility {:code :fold, :result :show}}
   (:require [clojure.java.io :as io]
              [clojure.java.shell :as shell]
              [clojure.string :as str]

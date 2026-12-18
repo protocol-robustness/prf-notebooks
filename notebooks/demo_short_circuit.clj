@@ -18,6 +18,7 @@
   :nextjournal.clerk/visibility {:code :fold}
   :nextjournal.clerk/dark-mode true}
 (ns notebooks.demo-short-circuit
+  #:nextjournal.clerk{:visibility {:code :fold}}
   (:require [nextjournal.clerk :as clerk]
             [resolver-sim.composition.execution :as exec]
             [resolver-sim.composition.fixtures :as fx]))

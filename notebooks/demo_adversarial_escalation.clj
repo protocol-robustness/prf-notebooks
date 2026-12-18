@@ -4,6 +4,7 @@
 ^{:nextjournal.clerk/visibility {:code :fold :result :show}
   :nextjournal.clerk/dark-mode true}
 (ns notebooks.demo-adversarial-escalation
+  #:nextjournal.clerk{:visibility {:code :fold, :result :show}}
   (:require [nextjournal.clerk :as clerk]
             [clojure.string :as str]
             [resolver-sim.notebook-support.common :as common]

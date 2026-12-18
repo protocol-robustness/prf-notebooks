@@ -19,6 +19,7 @@
   :nextjournal.clerk/dark-mode true
   :nextjournal.clerk/visibility {:code :fold :result :show}}
 (ns notebooks.ef-demo-dispute-refund
+  #:nextjournal.clerk{:visibility {:code :fold, :result :show}}
   (:require [nextjournal.clerk :as clerk]
             [clojure.java.io :as io]
             [clojure.data.json :as json]

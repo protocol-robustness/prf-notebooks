@@ -15,6 +15,7 @@
   :nextjournal.clerk/dark-mode true
   :nextjournal.clerk/visibility {:code :fold}}
 (ns notebooks.network-checkpoint-head-observation
+  #:nextjournal.clerk{:visibility {:code :fold}}
   (:require [clojure.edn :as edn]
             [nextjournal.clerk :as clerk])
   (:import [java.nio.file Files LinkOption Paths]))

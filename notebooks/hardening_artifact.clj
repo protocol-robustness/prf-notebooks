@@ -1,6 +1,7 @@
 ^{:nextjournal.clerk/visibility {:code :fold}
   :nextjournal.clerk/dark-mode true}
 (ns notebooks.hardening-artifact
+  #:nextjournal.clerk{:visibility {:code :fold}}
   (:require [nextjournal.clerk :as clerk]))
 
 ;; # Sew Protocol — Technical Validation Story

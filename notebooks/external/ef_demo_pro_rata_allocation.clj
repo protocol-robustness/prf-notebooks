@@ -16,6 +16,7 @@
   :nextjournal.clerk/visibility {:code :fold :result :show}
   :nextjournal.clerk/dark-mode true}
 (ns notebooks.external.ef-demo-pro-rata-allocation
+  #:nextjournal.clerk{:visibility {:code :fold, :result :show}}
   (:require [clojure.java.io :as io]
             [clojure.java.shell :as shell]
             [clojure.string :as str]

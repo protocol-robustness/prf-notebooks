@@ -3,6 +3,7 @@
   :nextjournal.clerk/width :full
   :nextjournal.clerk/dark-mode true}
 (ns notebooks.withdrawal-policy-comparison
+  #:nextjournal.clerk{:visibility {:code :fold, :result :show}}
   (:require [clojure.string :as str]
             [nextjournal.clerk :as clerk]
             [prf.notebooks.simulation :as simulation]

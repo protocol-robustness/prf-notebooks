@@ -2,6 +2,7 @@
   :nextjournal.clerk/visibility {:code :hide :result :show}
   :nextjournal.clerk/width :full}
 (ns notebooks.index
+  #:nextjournal.clerk{:visibility {:code :hide, :result :show}}
   (:require [clojure.edn :as edn]
             [clojure.java.io :as io]
             [clojure.string :as str]

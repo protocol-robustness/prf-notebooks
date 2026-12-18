@@ -4,6 +4,7 @@
 (ns notebooks.yield-demo
   "Yield Shortfall Handling Demo: Data-Driven General Yield.
    Targeted at non-expert readers evaluating the Protocol Robustness Framework."
+  #:nextjournal.clerk{:visibility {:code :fold}}
   (:require [nextjournal.clerk :as clerk]
             [clojure.string :as str]
             [resolver-sim.notebook-support.yield-scenarios :as ys]

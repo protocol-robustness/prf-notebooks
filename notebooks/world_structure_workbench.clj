@@ -11,6 +11,7 @@
   :nextjournal.clerk/dark-mode true
   :nextjournal.clerk/visibility {:code :fold}}
 (ns notebooks.world-structure-workbench
+  #:nextjournal.clerk{:visibility {:code :fold}}
   (:require [clojure.data.json :as json]
             [nextjournal.clerk :as clerk]
             [resolver-sim.protocols.sew :as sew]

@@ -12,6 +12,7 @@
   :nextjournal.clerk/dark-mode true
   :nextjournal.clerk/visibility {:code :fold :result :show}}
 (ns notebooks.consecutive-concurrency-workbench
+  #:nextjournal.clerk{:visibility {:code :fold, :result :show}}
   (:require [nextjournal.clerk :as clerk]
             [resolver-sim.evidence.confidence :as confidence]
             [resolver-sim.hash.sequence :as sequence]

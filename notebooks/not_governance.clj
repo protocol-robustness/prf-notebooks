@@ -9,6 +9,7 @@
   :nextjournal.clerk/visibility {:code :fold :result :show}
   :nextjournal.clerk/no-cache true}
 (ns notebooks.not-governance
+  #:nextjournal.clerk{:visibility {:code :fold, :result :show}}
   (:require [clojure.edn :as edn]
             [clojure.java.io :as io]
             [nextjournal.clerk :as clerk]

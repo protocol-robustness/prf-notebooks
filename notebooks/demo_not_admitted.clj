@@ -11,6 +11,7 @@
   :nextjournal.clerk/dark-mode true
   :nextjournal.clerk/visibility {:code :fold}}
 (ns notebooks.demo-not-admitted
+  #:nextjournal.clerk{:visibility {:code :fold}}
   (:require [nextjournal.clerk :as clerk]
             [resolver-sim.assurance.custody :as custody]
             [resolver-sim.assurance.admission-fixed-point :as afp]

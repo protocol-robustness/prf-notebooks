@@ -2,6 +2,7 @@
   :nextjournal.clerk/visibility {:code :fold :result :show}
   :nextjournal.clerk/width :full}
 (ns notebooks.portable-pro-rata-allocation
+  #:nextjournal.clerk{:visibility {:code :fold, :result :show}}
   (:require [nextjournal.clerk :as clerk]
             [prf.pro-rata.api :as allocation]))
 

@@ -9,6 +9,7 @@
   :nextjournal.clerk/dark-mode true
   :nextjournal.clerk/visibility {:code :fold :result :show}}
 (ns notebooks.research-network-work-binding
+  #:nextjournal.clerk{:visibility {:code :fold, :result :show}}
   (:require [nextjournal.clerk :as clerk]
             [resolver-sim.benchmark.research-definition :as research]
             [resolver-sim.research.analysis-compiler :as compiler]

@@ -11,6 +11,7 @@
    Targeted at technically curious readers who want to understand
    how a yield module can recover partial liquidity and settle
    previously deferred withdrawal claims."
+  #:nextjournal.clerk{:visibility {:code :fold, :result :show}}
   (:require [nextjournal.clerk :as clerk]
              [notebooks.util.yield-demo :as demo]
              [resolver-sim.notebook-support.common :as common]))

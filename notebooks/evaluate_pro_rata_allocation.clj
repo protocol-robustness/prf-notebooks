@@ -4,6 +4,7 @@
 (ns notebooks.evaluate-pro-rata-allocation
   "Pro-Rata Evaluation API — self-contained allocation with content-addressed verification.
    No Sew protocol dependency. Pure evaluation pipeline."
+  #:nextjournal.clerk{:visibility {:code :fold, :result :show}}
   (:require [nextjournal.clerk :as clerk]
             [resolver-sim.hash.canonical :as hc]
             [resolver-sim.pro-rata.evaluation :as pro-rata-evaluation]

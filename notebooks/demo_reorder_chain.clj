@@ -16,6 +16,7 @@
 ^{:nextjournal.clerk/visibility {:code :fold}
   :nextjournal.clerk/dark-mode true}
 (ns notebooks.demo-reorder-chain
+  #:nextjournal.clerk{:visibility {:code :fold}}
   (:require [nextjournal.clerk :as clerk]
             [resolver-sim.demos.reorder-chain.assertions :as assertions]
             [resolver-sim.demos.reorder-chain.demo :as demo]

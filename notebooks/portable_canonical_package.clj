@@ -2,6 +2,7 @@
   :nextjournal.clerk/visibility {:code :fold}}
 (ns notebooks.portable-canonical-package
   "A small runnable example of the extracted prf-canonical library."
+  #:nextjournal.clerk{:visibility {:code :fold}}
   (:require [nextjournal.clerk :as clerk]
             [prf.canonical.codec :as codec]
             [prf.canonical.hash :as canonical-hash]))

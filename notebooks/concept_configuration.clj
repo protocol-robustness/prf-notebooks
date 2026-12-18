@@ -12,6 +12,7 @@
   :nextjournal.clerk/dark-mode true
   :nextjournal.clerk/visibility {:code :fold}}
 (ns notebooks.concept-configuration
+  #:nextjournal.clerk{:visibility {:code :fold}}
   (:require [clojure.string :as str]
             [nextjournal.clerk :as clerk]
             [resolver-sim.concepts.benchmark :as benchmark-concepts]
