@@ -16,9 +16,13 @@
 ;; All amounts are synthetic integer units; this model does not move funds or
 ;; represent a deployed settlement.
 
+;; Load the reference case: the claims, the available cash and the restricted cash.
 (def case-input withdrawal/reference-case)
+;; Run the model for every order in which the six claims could be paid.
 (def order-comparisons (withdrawal/all-orders case-input))
+;; The claim order declared in the reference case.
 (def baseline-order (mapv :owner (:claims case-input)))
+;; The pro-rata allocation for the same case, which does not depend on claim order.
 (def protected (withdrawal/protected-allocation case-input))
 
 ;; The model calls the comparison result :protected. This presentation-only
@@ -32,12 +36,15 @@
                         (assoc accounting :alternative (:protected accounting))))))
         order-comparisons))
 
+;; Look up one participant's payment in an allocation.
 (defn- paid [allocation owner]
   (get-in allocation [:rows owner :paid]))
 
+;; Find the comparison that used the declared claim order.
 (def baseline-comparison
   (some #(when (= baseline-order (:order %)) %) order-comparisons))
 
+;; Find the participant who loses most between the declared order and their worst order.
 (def adversarial-target
   (reduce (fn [best candidate]
             (if (> (:baseline-loss candidate) (:baseline-loss best)) candidate best))
@@ -51,25 +58,30 @@
                     :baseline-loss (- baseline-payment worst-payment)}))
                (:claims case-input))))
 
+;; The claim order that pays that participant the least.
 (def adversarial-comparison
   (apply min-key #(paid (:baseline %) (:owner adversarial-target))
          order-comparisons))
 
+;; Each participant's pro-rata payment.
 (def protected-payment-map
   (into {} (map (fn [owner] [owner (paid protected owner)])
                 (map :owner (:claims case-input)))))
 
+;; True when pro-rata payments are the same for every claim order.
 (def protected-order-independent?
   (every? #(= protected-payment-map
               (into {} (map (fn [owner] [owner (paid (:protected %) owner)])
                             (map :owner (:claims case-input)))))
           order-comparisons))
 
+;; True when at least one participant's first-come-first-served payment changes with the claim order.
 (def order-sensitive-owner?
   (some (fn [owner]
           (> (count (distinct (map #(paid (:baseline %) owner) order-comparisons))) 1))
         (map :owner (:claims case-input))))
 
+;; The checks this notebook must pass: all six orders evaluated, cash conserved, restricted cash unchanged, and the adversarial case is a real worst case.
 (def simulation-checks
   {:all-claim-orders-evaluated (= 6 (count order-comparisons))
    :baseline-and-alternative-payments-conserve-available
@@ -102,6 +114,7 @@
                   {:checks simulation-checks
                    :case case-input})))
 
+;; For one participant, the claim order that pays them least, alongside their pro-rata payment.
 (defn- worst-order-for [owner]
   (let [comparison (apply min-key #(paid (:baseline %) owner) order-comparisons)]
     {:owner owner
@@ -110,9 +123,11 @@
      :alternative-payment (paid (:protected comparison) owner)
      :delta (get (:exact-owner-payment-delta comparison) owner)}))
 
+;; The worst-order result for every participant.
 (def counterexamples
   (mapv worst-order-for (map :owner (:claims case-input))))
 
+;; The data the comparison view renders: parameters, orders, payments, checks and stated limitations.
 (def comparison-projection
   {:scenario-id :withdrawal-order-under-insufficient-liquidity
    :title "When liquidity is short, does claim order decide who gets paid?"

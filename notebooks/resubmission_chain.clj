@@ -88,7 +88,7 @@
 ;; `:chain/head` — a linear chain extends only at the tip. `current-head` is
 ;; the receipt-hash of the tip (`nil` before the first attempt).
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (defn current-head-is
   "Facade read: the receipt-hash at the tip of the chain (nil before the first
    attempt)."
@@ -152,7 +152,7 @@
 ;; fork. And because admission failed, the head stays `sha256:R2`; the slot was
 ;; not consumed.
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (defn admission-cutpoint-holds?
   "Demo C invariant: after the stale-head attempt, the head is unchanged and the
    attempt is :not-admitted with :parent-not-current-head."
@@ -161,7 +161,7 @@
        (= :parent-not-current-head (:reason attempt))
        (= head-before head-after)))
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (def demo-c-invariant
   (admission-cutpoint-holds?
    {:head-before "sha256:R2"
@@ -266,7 +266,7 @@
 
 ;; ### Invariant: every committed rejection recomputes as not-admitted
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (def expected-reasons
   {"idempotent replay (same key + same content)"        :submission-already-observed
    "idempotency-key, different content"                 :idempotency-content-mismatch
@@ -279,7 +279,7 @@
    "receipt already committed under another parent"     :receipt-already-committed
    "commit contention (wrong expected chain version)"   :commit-contention})
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (def rejections-hold
   (every? (fn [{:keys [label reason]}]
             (= (name (get expected-reasons label)) reason))
@@ -307,7 +307,7 @@
 ;; action MUST commit an `event-id`, otherwise the run is NOT ADMITTED. The
 ;; strict flag is `external-log-replay-flags`, not the default.
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (defn chain-ingestion-event-id-required?
   "True when the replay flags are the external-log / chain-ingestion profile,
    which requires event-id on replay-sensitive actions."
@@ -323,7 +323,7 @@
           (str (:require-event-id? rflags/external-log-replay-flags))
           "event-id REQUIRED — an action without one is NOT ADMITTED"]]})
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (def chain-ingestion-strict
   (chain-ingestion-event-id-required?))
 
@@ -339,7 +339,7 @@
    {:policy/hash "sha256:1111111111111111111111111111111111111111111111111111111111111111"
     :key/id "rk-1"}})
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (defn researcher-gate
   "Stage 3a authority check against a pinned policy snapshot.
    `store` is a (policy-hash key-id) -> {:public-hex :status :valid-at-cutpoint}."
@@ -356,7 +356,7 @@
           (name (:reason (researcher-gate (fn [_ _] {:public-hex "x" :status :active :valid-at-cutpoint false}))))
           "NOT ADMITTED — key valid now but not at the cutpoint"]]})
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (def now-gated-holds
   (= :key-not-valid-at-cutpoint
      (:reason (researcher-gate (fn [_ _] {:public-hex "x" :status :active :valid-at-cutpoint false})))))
@@ -389,7 +389,7 @@
    :attempt-receipt/validator {:policy/hash "sha256:1111111111111111111111111111111111111111111111111111111111111111"
                                :key/id "vk-1"}})
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (defn parent-eligibility-gate
   "The direct-parent requirement the transition enforces before admission:
    nil when the parent is eligible, else the disqualifying reason."
@@ -408,7 +408,7 @@
                ["rejected + final + :ineligible" :ineligible]
                ["rejected + final + :retry-same-attempt" :retry-same-attempt]])})
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (def eligibility-holds
   (and (nil? (parent-eligibility-gate (parent-receipt :eligible)))
        (= :parent-not-resubmittable (parent-eligibility-gate (parent-receipt :ineligible)))
@@ -416,7 +416,7 @@
 
 ;; ### Invariant: all three gates hold
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (def gates-hold
   (and chain-ingestion-strict now-gated-holds eligibility-holds))
 

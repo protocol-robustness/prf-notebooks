@@ -225,7 +225,7 @@
 
 ;; ## Executable assertions
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (def assertions
   {:exact-scope-comparable (= :equal (get-in comparisons [:identical :reproduction/status]))
    :identical-results (= :equal (get-in comparisons [:identical :reproduction/status]))
@@ -235,7 +235,7 @@
    :out-of-scope-rejected out-of-scope-rejected?
    :incomplete-rejected incomplete-rejected?})
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (do
   (assert (every? true? (vals assertions)) assertions)
   (clerk/table

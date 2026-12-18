@@ -80,7 +80,7 @@
 
 ;; ## Assertions
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (def assertions
   {:same-scope-identical
    (= :equal (:reproduction/status (compare-loaded baseline exact)))
@@ -89,7 +89,7 @@
    :changed-scope-not-comparable
    (= :not-comparable (:reproduction/status (compare-loaded baseline changed-cases)))})
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (do
   (assert (every? true? (vals assertions)) assertions)
   (clerk/table

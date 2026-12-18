@@ -290,7 +290,7 @@
 ;; For inclusion in evidence packs and reports, use the static SVG renderer
 ;; which produces a standalone SVG file with deterministic layout.
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (clerk/md "## CLI Usage
 
 ```bash

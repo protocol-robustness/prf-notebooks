@@ -256,7 +256,7 @@
 ;; 7. Standing disclaimer
 ;; ---------------------------------------------------------------------------
 
-^{::clerk/visibility {:code :show}}
+^{::clerk/visibility {:code :fold}}
 (clerk/md
  "```text
 Derived index

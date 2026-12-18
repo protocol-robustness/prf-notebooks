@@ -21,6 +21,7 @@
 
 (def ^:private evidence-root "examples/partial-fill/evidence")
 
+;; Find a pinned PRF host resource by path, or fail loudly if it is missing.
 (defn- host-resource [path]
   (or (io/resource path)
       (let [file (io/file path)]
@@ -28,51 +29,60 @@
       (throw (ex-info "Pinned PRF host resource is missing"
                       {:resource/path path}))))
 
+;; Read one JSON file from the retained evidence folder.
 (defn- read-json [relative-path]
   (with-open [reader (io/reader (host-resource (str evidence-root "/" relative-path)))]
     (json/read reader :key-fn keyword)))
 
+;; Load the protected-capital withdrawal fixture: expected inputs and source artifacts.
 (def protected-capital-fixture
   (-> "data/reference-fixtures/protected-capital-withdrawal-v1.edn"
       io/resource
       slurp
       edn/read-string))
 
+;; Load the protected-capital reservation fixture.
 (def protected-reservation-fixture
   (-> "data/reference-fixtures/protected-capital-reservation-v1.edn"
       io/resource
       slurp
       edn/read-string))
 
+;; Load the local run report for the reservation demo.
 (def protected-reservation-report
   (with-open [reader (io/reader (io/resource
                                 "data/reference-fixtures/protected-capital-reservation-local-run-v1.json"))]
     (json/read reader :key-fn keyword)))
 
+;; Load the constructed missing-payment case and its expected investigation results.
 (def incident-forensic-fixture
   (-> "data/reference-fixtures/incident-forensic-v1.edn"
       io/resource
       slurp
       edn/read-string))
 
+;; Load the independent-examination fixture.
 (def independent-examination-fixture
   (-> "data/reference-fixtures/independent-examination-v1.edn"
       io/resource
       slurp
       edn/read-string))
 
+;; Compute a file's SHA-256 digest from the host checkout.
 (defn- sha256-file [path]
   (with-open [input (io/input-stream (host-resource path))]
     (let [digest (.digest (MessageDigest/getInstance "SHA-256")
                           (.readAllBytes input))]
       (apply str (map #(format "%02x" (bit-and 0xff %)) digest)))))
 
+;; Compute a bundled resource's SHA-256 digest.
 (defn- sha256-resource [path]
   (with-open [input (io/input-stream (io/resource path))]
     (let [digest (.digest (MessageDigest/getInstance "SHA-256")
                           (.readAllBytes input))]
       (apply str (map #(format "%02x" (bit-and 0xff %)) digest)))))
 
+;; Check that the reservation run matches its pinned fixture: digests, the sequence of states, and the rejected and successful transactions.
 (def protected-reservation-report-checks
   (let [expected (:observed-sequence protected-reservation-fixture)
         observed (:states protected-reservation-report)
@@ -112,6 +122,7 @@
           (= :candidate-adaptation-passed
              (get-in protected-reservation-fixture [:execution :runner-status])))}))
 
+;; Check each pinned protected-capital artifact against its recorded SHA-256.
 (def protected-capital-artifact-checks
   (mapv (fn [{:keys [artifact/id path sha256]}]
           (let [observed (sha256-file path)]
@@ -119,6 +130,7 @@
              :observed observed :matches? (= sha256 observed)}))
         (get-in protected-capital-fixture [:source :artifacts])))
 
+;; Check each pinned independent-examination artifact against its recorded SHA-256.
 (def independent-examination-artifact-checks
   (mapv (fn [{:keys [artifact/id path sha256]}]
           (let [observed (sha256-file path)]
@@ -126,6 +138,7 @@
              :observed observed :matches? (= sha256 observed)}))
         (get-in independent-examination-fixture [:source :artifacts])))
 
+;; Load the qualification record and the v3 live-context evidence files.
 (def qualification (read-json "qualification.json"))
 (def v3-manifest (read-json "v3-live-context/manifest.json"))
 (def clojure-replay (read-json "v3-live-context/clojure-replay.json"))
@@ -138,6 +151,7 @@
 (def negative-source-results (read-json "negative-source/results.json"))
 (def reserve-identity (read-json "v3-live-context/identity.json"))
 
+;; The fields compared between the Clojure and Rust replays.
 (def replay-fields
   [:prepared-operation-root
    :realized-statement-root
@@ -150,16 +164,19 @@
    :reserve-state-commitment
    :entitlement-representation-descriptor-root])
 
+;; True when the Clojure and Rust replays agree on those fields.
 (def replay-matches?
   (and (:independentReplayEqual v3-manifest)
        (= (select-keys clojure-replay replay-fields)
           (select-keys rust-replay replay-fields))))
 
+;; Expected payment to each participant, from the qualification record.
 (def claim-payments
   (into {}
         (map (juxt :beneficiary :allocated))
         (:participants qualification)))
 
+;; Payments observed on-chain from the settlement address to each participant.
 (def observed-claim-payments
   (into {}
         (map (fn [{:keys [to amount]}] [to amount]))
@@ -167,6 +184,7 @@
                       (some #{(:to %)} (keys claim-payments)))
                 observed-transfers)))
 
+;; Reconciliation checks: capital, requests, claim settlement, restricted capital, terminal custody and journal balances.
 (def accounting-checks
   {:source-capital (get-in reconciliation [:sourceCapital :holds])
    :requests (get-in reconciliation [:requests :holds])
@@ -176,10 +194,12 @@
    :journal-custody (get-in accounting-journal [:reconciliation :custody_at_every_observation])
    :claim-liabilities (get-in accounting-journal [:reconciliation :claim_liability_at_each_activated_state])})
 
+;; The state in which the operation was activated (funded).
 (def activated-state
   (some #(when (= "activated" (get-in % [:observation :stage])) %)
         (:states accounting-states)))
 
+;; True when the requested, available, unmet and allocated totals are consistent.
 (def inputs-and-allocation-match?
   (and (= 100 (:requested qualification))
        (= 70 (:available qualification))
@@ -187,12 +207,14 @@
        (= 70 (reduce + 0 (map :allocated (:participants qualification))))
        (= 70 (:entitlementTotal v3-manifest))))
 
+;; True when the activated liability and the observed claim payments match the allocation.
 (def activation-match?
   (and (= 70 (get-in activated-state [:observation :outstandingLiability]))
        (= 70 (get-in reconciliation [:claimSettlement :fundedToAllocator]))
        (= claim-payments observed-claim-payments)
        (= 70 (reduce + 0 (vals observed-claim-payments)))))
 
+;; True when the operation closed with no outstanding liability, the reserve was finalised, and all accounting checks held.
 (def terminal-match?
   (and (= "Closed" (:operationState terminal-observation))
        (zero? (:outstandingLiability terminal-observation))
@@ -200,19 +222,24 @@
        (= 8 (count (:states accounting-states)))
        (every? true? (vals accounting-checks))))
 
+;; The participant record for the Carol example used in the forensic case.
 (def carol-participant
   (some #(when (= "Carol" (:name %)) %) (:participants qualification)))
+;; The address the settlement transfers were sent from.
 (def settlement-address (:to (first observed-transfers)))
+;; The observed claim transfer to Carol's beneficiary address.
 (def carol-claim-transfer
   (some #(when (and (= settlement-address (:from %))
                     (= (:beneficiary carol-participant) (:to %))
                     (= (:allocated carol-participant) (:amount %))) %)
         observed-transfers))
+;; The observed refund of restricted capital, sent to the same address after closure.
 (def carol-restricted-refund
   (some #(when (and (= (:reserve terminal-observation) (:from %))
                     (= (:refundBeneficiary terminal-observation) (:to %))
                     (= (:protectedCapitalRefunded terminal-observation) (:amount %))) %)
         observed-transfers))
+;; Checks that the forensic case's expected amounts and states match the evidence.
 (def forensic-checks
   {:carol-allocation-matches-fixture
    (= (get-in incident-forensic-fixture [:case :allegation :amount])
@@ -241,6 +268,7 @@
    (= (get-in incident-forensic-fixture
               [:expected-investigation :unmet-request])
       (:unmet qualification))})
+;; The finding text: what was paid, and what was refunded separately.
 (def forensic-finding
   {:scenario (get-in incident-forensic-fixture [:case :classification])
    :subject (str (get-in incident-forensic-fixture [:case :allegation :subject])
@@ -257,6 +285,7 @@
                  "The retained evidence does not support a complete finding; inspect failed checks.")
    :limits (:limitations incident-forensic-fixture)})
 
+;; Every check the progression must pass. The notebook stops if any fails.
 (def required-checks
   {:independent-replay replay-matches?
    :protected-reservation-local-observation

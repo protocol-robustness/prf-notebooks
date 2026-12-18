@@ -280,7 +280,7 @@
 ;; protocol scope consistent. The following is a schema-shaped teaching
 ;; template; replace the placeholder values with reviewed content before use.
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (clerk/md "```clojure\n;; data/concepts/allocation/new_concept.edn\n{:concept/id :allocation/replace-with-reviewed-id\n :concept/type :allocation\n :concept/layer :stakeholder\n :concept/name \"Reviewed stakeholder-facing name\"\n :concept/summary \"Explain the protocol outcome in plain language.\"\n :concept/stakeholder-question \"What should a stakeholder be able to understand?\"\n :concept/protocols #{:protocol/prf}\n :concept/roles {}\n :concept/entities {}\n :concept/actions {}\n :concept/outcomes {}\n :concept/failure-modes []\n :concept/metrics {}\n :concept/assumptions []\n :concept/out-of-scope []\n :concept/related []}\n```\n\nThen add a matching entry to `data/concepts/registry.edn`:\n\n```clojure\n{:concept/id :allocation/replace-with-reviewed-id\n :concept/type :allocation\n :concept/layer :stakeholder\n :concept/file \"data/concepts/allocation/new_concept.edn\"\n :concept/name \"Reviewed stakeholder-facing name\"\n :concept/status :draft\n :concept/protocols #{:protocol/prf}}\n```\n\nUse a new qualified ID. Related references should point to registered concepts. Mapping labels should be described honestly; approximate or absent mappings must not be presented as native protocol capabilities.")
 
 ;; ## 10. Validate and use the new definition

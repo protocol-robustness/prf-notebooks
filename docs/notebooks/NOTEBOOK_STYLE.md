@@ -41,17 +41,27 @@ Every notebook must be **collapsed by default**. Enforced by `bb notebook:visibi
   so it stays auditable.
 - **`:hide`** = code never shown, not expandable. Reserved for plumbing only
   (data loading, `:result :hide`).
-- **`:show`** = code shown by default. Reserved for key invariants and formulas.
+- **`:show`** = code shown by default. Avoid. Do not use it on the first route
+  (see [Where to start](../../README.md#where-to-start)); a reader new to Clojure
+  should see prose and results first and open code on request.
+
+### Describe every folded block
+
+A folded block shows only a "show code" link, so each folded form needs a visible
+description above it: a `;;` line that says what the code does, in plain words.
+Clerk renders it as prose. Keep it to one sentence and say what the code checks or
+computes, not how. Docstrings and metadata are not rendered by Clerk 0.18, so they
+do not replace this line.
 
 Use Clerk visibility metadata to guide reader attention. The rule for each section type:
 
 | Section | Code visibility | Result visibility | Reason |
 |---------|----------------|-------------------|--------|
 | Title / prose | hidden | shown | Reader orientation |
-| Scenario parameters | shown or folded | shown | Important assumptions |
-| Data loading | hidden | hidden | Plumbing |
+| Scenario parameters | folded | shown | Important assumptions |
+| Data loading | folded, with description | hidden | Plumbing; description says what it loads |
 | Data normalization | folded | shown only if relevant | Audit trail |
-| Key invariant / formula | shown | shown | Must be inspectable |
+| Key invariant / formula | folded, with description | shown | Inspectable on request |
 | Main result table / chart | folded | shown | Result matters most |
 | Raw evidence dump | folded | shown with budget | Available but not dominant |
 | Debugging section | folded | folded / hidden | Optional |
@@ -65,8 +75,8 @@ Use Clerk visibility metadata to guide reader attention. The rule for each secti
 (ns notebooks.my-notebook
   ...)
 
-;; Show formulas and invariants
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+;; Check that requested amounts equal debited, unmet and waived amounts.
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (defn conservation-holds?
   [{:keys [requested debited unmet waived]}]
   (= requested (+ debited unmet waived)))
@@ -140,8 +150,9 @@ Before committing notebook changes:
 - [ ] Notebook namespace loads without error.
 - [ ] No simulation/protocol logic was added to the notebook.
 - [ ] All loaded artifacts pass shape checks.
-- [ ] Important formulas are visible (`:code :show`).
-- [ ] Plumbing/setup code is hidden (`:code :hide`).
+- [ ] No `:code :show` overrides; code is folded (`:code :fold`) by default.
+- [ ] Every folded block has a `;;` description line above it.
+- [ ] Plumbing/setup code is hidden (`:code :hide`) or folded with a description.
 - [ ] Supporting code is folded (`:code :fold`), not deleted.
 - [ ] Large nested data uses selected projections or a Clerk budget.
 - [ ] Tables have deterministic ordering (`sort-by`).

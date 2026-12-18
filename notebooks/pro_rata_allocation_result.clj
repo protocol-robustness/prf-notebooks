@@ -44,7 +44,7 @@
 ;; Two resolvers each stake 1000 in the protocol. A 300-unit slash obligation
 ;; must be recovered from their stake.
 
-^{:nextjournal.clerk/visibility {:code :show :result :hide}}
+^{:nextjournal.clerk/visibility {:code :fold :result :hide}}
 (def world
   (-> (types/empty-world 1000)
       (assoc-in [:resolver-stakes "0xAlice"] 1000)
@@ -61,7 +61,7 @@
 ;; The allocation input defines the liable parties, their slashable stake
 ;; (weight), and their available-slashable (cap).
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (def allocation-input
   {:slash-obligation 300
    :liable-parties [{:id "0xAlice" :slashable-stake 1000 :available-slashable 1000}
@@ -73,7 +73,7 @@
 ;; This is the *ex-ante* projection — it records what the allocation *would*
 ;; look like under the current basis, before the protocol executes.
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (def projection-artifact
   (sew-econ/build-sew-slash-projection-artifact allocation-input))
 
@@ -106,7 +106,7 @@
 ;; the same projection used by the claims evaluator so the direct result
 ;; matches the projection — all claims pass.
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (def allocation-result
   (sew-econ/calculate-sew-slash-allocation-from-projection projection-artifact))
 
@@ -131,7 +131,7 @@
 ;; round-trace-coherent, residual-valid, canonical-remainder-assignment),
 ;; and a compact evidence reference for cross-linking.
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (def direct-allocation
   (sew-econ/calculate-sew-slash-allocation allocation-input))
 
@@ -176,7 +176,7 @@
 ;; This is the *ex-post* outcome artifact. It captures the actual allocation
 ;; and links it to the projection frame, world state hashes, and the action.
 
-^{:nextjournal.clerk/visibility {:code :show :result :hide}}
+^{:nextjournal.clerk/visibility {:code :fold :result :hide}}
 (def attribution
   {:ctx/scenario-id "pro-rata-demo"
    :ctx/run-id "demo-001"
@@ -206,7 +206,7 @@
                         :step 1
                         :block-time 1000}))
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (def result-artifact
   (pro-rata-evaluation/build-pro-rata-allocation-result-artifact
    {:projection-artifact projection-artifact
@@ -239,7 +239,7 @@
 ;; frame, allocation result, and claim evaluations into a single hash-addressed
 ;; envelope.
 
-^{:nextjournal.clerk/visibility {:code :show :result :hide}}
+^{:nextjournal.clerk/visibility {:code :fold :result :hide}}
 (def evidence-result
   (slashing/build-prorata-slash-evidence
    {:world world
@@ -287,7 +287,7 @@
 ;; a content-addressed result package whose hash commits to the full
 ;; evaluation outcome.
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (def evaluation-request
   {:allocation/id :demo-evaluation
    :use-case :slashing
@@ -301,7 +301,7 @@
             :cap-treatment :redistribute}
    :source {:type :slashing-demo}})
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (def evaluation
   (pro-rata-evaluation/evaluate-pro-rata-allocation evaluation-request))
 
@@ -319,7 +319,7 @@
 ;; The builder verifies the content-addressed hash and cross-checks the
 ;; projection artifact hash against the evaluation's projection.
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (def result-artifact-via-evaluation
   (pro-rata-evaluation/build-pro-rata-allocation-result-artifact
    {:projection-artifact (get-in evaluation [:projection :artifact/value])
@@ -346,7 +346,7 @@
 
 ;; ## 6. Result table — who received what
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (clerk/html
  [:pre {:style {:background "#0f172a" :color "#e2e8f0" :padding "16px"
                 :font-family "monospace" :font-size "13px" :line-height "1.5"
@@ -355,7 +355,7 @@
 
 ;; ## 7. Proof panel — hashes needed to verify the claim
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (clerk/html
  [:pre {:style {:background "#0f172a" :color "#e2e8f0" :padding "16px"
                 :font-family "monospace" :font-size "13px" :line-height "1.5"

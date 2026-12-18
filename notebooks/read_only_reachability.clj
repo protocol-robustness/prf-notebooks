@@ -49,7 +49,7 @@
 
 ;; ## 2. Ask read-only path questions
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (def reachability-results
   {:structure-errors (reachability/dag-structural-errors graph)
    :question-reaches-finding?
@@ -87,7 +87,7 @@
                                (= :reproduction (:edge/to %)))
                          edges)))))
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (def changed-graph-results
   {:structure-errors
    (reachability/dag-structural-errors graph-without-evidence-to-reproduction)

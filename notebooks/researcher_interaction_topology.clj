@@ -66,7 +66,7 @@
 ;; The keys commit into the review-round hash — they are not derived
 ;; from string sorting.
 
-^{:nextjournal.clerk/visibility {:code :show :result :hide}}
+^{:nextjournal.clerk/visibility {:code :fold :result :hide}}
 (def keyed-members
   [{:review-member/key 0, :researcher/id "researcher-a", :role :model-steward}
    {:review-member/key 1, :researcher/id "researcher-b", :role :independent-reproducer}
@@ -269,7 +269,7 @@
 ;; `{0 → researcher-x, 1 → researcher-y, 2 → researcher-z}`
 ;; produces the same approval and dissent vectors by key.
 
-^{:nextjournal.clerk/visibility {:code :show :result :hide}}
+^{:nextjournal.clerk/visibility {:code :fold :result :hide}}
 (def round-iso-a
   (rr/build-review-round
    {:benchmark/content-root "sha256:iso"
@@ -281,7 +281,7 @@
     :review-round/membership-frozen-at "2026-07-01T00:00:00Z"
     :review-round/policy-root "sha256:policy"}))
 
-^{:nextjournal.clerk/visibility {:code :show :result :hide}}
+^{:nextjournal.clerk/visibility {:code :fold :result :hide}}
 (def round-iso-b
   (rr/build-review-round
    {:benchmark/content-root "sha256:iso"
@@ -338,7 +338,7 @@
 ;; Unkeyed rounds (no `:review-member/key` on any member) continue to
 ;; validate, hash, and build certificates without emitting key vectors.
 
-^{:nextjournal.clerk/visibility {:code :show :result :hide}}
+^{:nextjournal.clerk/visibility {:code :fold :result :hide}}
 (def legacy-members
   [{:researcher/id "researcher-a" :role :model-steward}
    {:researcher/id "researcher-b" :role :independent-reproducer}

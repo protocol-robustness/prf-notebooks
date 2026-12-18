@@ -384,7 +384,7 @@
 (def aggregate
   (rac/run-review-aggregate-checks review-round))
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (def aggregate-check-result
   (select-keys aggregate [:holds? :checks]))
 

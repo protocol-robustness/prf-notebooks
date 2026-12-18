@@ -338,7 +338,7 @@
 ;;   reward obligation creation are separate. Nothing here accepts a claim or
 ;;   creates a reward obligation.
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (def assertions
   {:all-work-bound (= (count (:observation/work-units plan))
                       (count (:assignments schedule-ab)))
@@ -362,7 +362,7 @@
    (and (= :pseudonymous (:runner/disclosure-mode runner-a))
         (not= (:runner/reference runner-a) (:runner/reference runner-b)))})
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (do
   (assert (every? true? (vals assertions)) assertions)
   (clerk/table

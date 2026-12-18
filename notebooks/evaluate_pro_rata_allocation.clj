@@ -23,7 +23,7 @@
 ;; protocol-specific accessors. The `:policy` selects rounding, tie-breaking,
 ;; and cap-redistribution behavior.
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (def request
   {:allocation/id :demo
    :use-case :slashing
@@ -45,7 +45,7 @@
 ;; canonical request, projection hash, full allocation witness, and validation
 ;; results — all committed under a domain-hash.
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (def evaluation
   (pro-rata-evaluation/evaluate-pro-rata-allocation request))
 
@@ -69,7 +69,7 @@
 ;; The result hash commits to the full evaluation outcome. `validate-pro-rata-evaluation-package!`
 ;; recomputes the domain hash and throws on mismatch — demonstrating the integrity guarantee.
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (def verified-evaluation
   (pro-rata-evaluation/validate-pro-rata-evaluation-package! evaluation))
 
@@ -83,7 +83,7 @@
 ;; Tampering with any field in the result value produces a different hash.
 ;; The validation function detects this immediately:
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (def tampered-hash-check
   (try
     (let [tampered-value (assoc-in evaluation [:result :artifact/value :amount] 999)
@@ -108,7 +108,7 @@
 ;; via the `:evaluation` key. The builder verifies the content-addressed hash and
 ;; cross-checks the projection hash against the evaluation's projection.
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (def artifact
   (pro-rata-evaluation/build-pro-rata-allocation-result-artifact
    {:projection-artifact (get-in evaluation [:projection :artifact/value])

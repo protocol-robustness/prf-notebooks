@@ -204,7 +204,7 @@
                {:edge/from (:artifact/root review-policy) :edge/to ratification-root}
                {:edge/from (:artifact/root accept-event) :edge/to ratification-root}]})
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (def reachability-checks
   {:graph-valid? (empty? (reachability/dag-structural-errors evidence-graph))
    :evidence-reaches-ratification?

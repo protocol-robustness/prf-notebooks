@@ -28,24 +28,24 @@
 ;; That ambiguity is semantic, not a parser bug.  `bound-sequence` fixes it by
 ;; committing the purpose, count, and component structure in one canonical value.
 
-^{:nextjournal.clerk/visibility {:code :show :result :hide}}
+^{:nextjournal.clerk/visibility {:code :fold :result :hide}}
 (def components
   [{:subject-hash "sha256:subject-a" :role :required
     :level :high :status :final :scope :unbounded}
    {:subject-hash "sha256:subject-b" :role :required
     :level :medium :status :provisional :scope :bounded}])
 
-^{:nextjournal.clerk/visibility {:code :show :result :hide}}
+^{:nextjournal.clerk/visibility {:code :fold :result :hide}}
 (def bare-consecutive-bytes
   (sequence/encode-sequence components))
 
-^{:nextjournal.clerk/visibility {:code :show :result :hide}}
+^{:nextjournal.clerk/visibility {:code :fold :result :hide}}
 (def confidence-bound
   (sequence/bound-sequence {:purpose :confidence-composition
                            :expected-component-count 2}
                           components))
 
-^{:nextjournal.clerk/visibility {:code :show :result :hide}}
+^{:nextjournal.clerk/visibility {:code :fold :result :hide}}
 (def evidence-bound
   (sequence/bound-sequence {:purpose :evidence-chain
                            :expected-component-count 2}
@@ -73,7 +73,7 @@
 ;; sorting a set would make its commitment indistinguishable from a caller that
 ;; deliberately supplied the corresponding vector.
 
-^{:nextjournal.clerk/visibility {:code :show :result :hide}}
+^{:nextjournal.clerk/visibility {:code :fold :result :hide}}
 (defn rejection-reason
   [value]
   (try
@@ -98,18 +98,18 @@
 ;; use `:all-required`, so the weaker/provisional/bounded component constrains
 ;; the result; a supporting component cannot silently lower it.
 
-^{:nextjournal.clerk/visibility {:code :show :result :hide}}
+^{:nextjournal.clerk/visibility {:code :fold :result :hide}}
 (def confidence-components
   (conj components
         {:subject-hash "sha256:diagnostic-only" :role :supporting
          :level :low :status :provisional :scope :trace-bounded}))
 
-^{:nextjournal.clerk/visibility {:code :show :result :hide}}
+^{:nextjournal.clerk/visibility {:code :fold :result :hide}}
 (def confidence-composition
   (confidence/compose-confidence confidence-components
                                  :prf.confidence/all-required-v1))
 
-^{:nextjournal.clerk/visibility {:code :show :result :hide}}
+^{:nextjournal.clerk/visibility {:code :fold :result :hide}}
 (def confidence-commitment
   (confidence/concatenate-bound confidence-components :by-subject))
 
@@ -203,7 +203,7 @@
             (= 1 @signer-count)
             (= 1 (:family/version final-state)))})))
 
-^{:nextjournal.clerk/visibility {:code :show :result :show}}
+^{:nextjournal.clerk/visibility {:code :fold :result :show}}
 (def parallel-contention-result
   (parallel-workflow-contention! 12))
 

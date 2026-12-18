@@ -17,43 +17,59 @@
 ;; result table as a challenge case. The challenge is a constructed negative
 ;; test, not a report from a real researcher.
 
+;; Path to the frozen allocation vector.
 (def vector-path "data/reference-fixtures/portable-allocation-rounding-v1.edn")
+;; The pinned revision of the allocation package.
 (def allocation-package-revision
   "cf38de1ea4ef03654ee3de8bead56c32ef078b10")
+;; Load the frozen vector: the request and the expected result.
 (def allocation-vector
   (-> vector-path io/resource slurp edn/read-string))
+;; The request from that vector.
 (def request (:request allocation-vector))
 (def expected (:expected allocation-vector))
 
+;; Turn a result into a list of (row, amount) pairs.
 (defn- result-rows [result]
   (mapv (juxt :row/id :allocated) (:rows result)))
 
+;; The expected (row, amount) pairs from the frozen result.
 (def expected-rows
   (mapv (juxt :row/id :allocated) (:allocations expected)))
 
+;; Recompute the allocation from the request, using the PRF contract implementation.
 (def observed (portable-contract/allocate request))
+;; The same request with its rows in reverse order.
 (def reordered-request (update request :rows #(vec (reverse %))))
+;; Recompute the allocation from the reversed request.
 (def reordered-observed (portable-contract/allocate reordered-request))
 
+;; The recomputed (row, amount) pairs for the original and reversed requests.
 (def observed-rows (result-rows observed))
 (def reordered-rows (result-rows reordered-observed))
+;; True when the recomputed hash, rows, total and residual match the expected result.
 (def result-matches?
   (and (= (:allocation/hash expected) (:allocation/hash observed))
        (= expected-rows observed-rows)
        (= (:allocated-total expected) (:allocated-total observed))
        (= (:unallocated-residual expected) (:unallocated-residual observed))))
+;; True when reversing the input rows leaves the result and its hash unchanged.
 (def row-order-invariant?
   (and (= observed-rows reordered-rows)
        (= (:allocation/hash observed) (:allocation/hash reordered-observed))))
 
+;; A deliberately wrong result table: every amount is changed.
 (def challenged-rows
   (mapv (fn [[row-id amount]]
           [row-id (- 5N amount)])
         expected-rows))
+;; True if the wrong table would match the recomputation. It should not.
 (def challenge-reproduced?
   (= challenged-rows observed-rows))
 
+;; The request's hash, used as the content root for the positions below.
 (def content-root (str "sha256:" (:request/hash expected)))
+;; The claim being examined: this exact small request gets this exact result, and nothing wider.
 (def allocation-conclusion
   (conclusion/build-conclusion
    {:conclusion/id :claim/portable-pro-rata-rounding
@@ -71,6 +87,7 @@
     :conclusion/falsifiers [{:falsifier/id :mutated-result-table
                              :status :not-observed}]}))
 
+;; Build an illustrative researcher position on the claim.
 (defn- researcher-position [researcher-id reproduction target-status rationale]
   (position/build-position
    {:benchmark/content-root content-root
@@ -83,6 +100,7 @@
                         :status target-status
                         :rationale rationale}]}))
 
+;; Two supporting reproductions and one challenge.
 (def positions
   [(researcher-position :reproducer-original :reproduced :supported
                         "Fresh execution matches the frozen result rows and total.")
@@ -91,6 +109,7 @@
    (researcher-position :mutated-table-challenge :unable-to-reproduce :challenged
                         "The deliberately swapped result table does not match the recomputed allocation.")])
 
+;; The checks that must hold for the examination to pass.
 (def checks
   {:frozen-result-matches? result-matches?
    :input-row-order-does-not-change-result-root row-order-invariant?
@@ -103,6 +122,7 @@
                                             :claim/portable-pro-rata-rounding)))
            positions)})
 
+;; Stop the notebook if any check fails.
 (when-not (every? true? (vals checks))
   (throw (ex-info "Independent allocation examination failed"
                   {:checks checks
