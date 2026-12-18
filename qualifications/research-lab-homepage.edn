@@ -1,5 +1,5 @@
 {:source/registry-sha256
- "5a78451c879cd7fe7462519650623183e3640af97fda39446edf78eae096af7a",
+ "260caab0f35fe1930eb97a9d5d005fb45384e8aebd9cf09d40006b17d7865052",
  :evaluation/output
  {:html-files ["index.html"],
   :edn-output-files ["index.edn"],
@@ -14,7 +14,7 @@
   :canonical/example-root nil,
   :sha256
   {"index.edn"
-   "05642274f9b6a8848fcb4692ca985f2111b2fa2f346a52c6d3c6f87fd5999571",
+   "257581e26273c8a427d808ca079c7a386a6723d9ed0ef746bcbbc02354fe0316",
    "index.html"
    "781f773d01081c2ac6bf05da7cd1cf5239907530b0da2861715d1826a103eb52"}},
  :resource/root
@@ -43,11 +43,11 @@
   "maven:org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar"
   "maven:org/slf4j/slf4j-simple/1.7.36/slf4j-simple-1.7.36.jar"
   "managed:prf-host-runtime/v2/1b78c9a1d18be920539a40eb10130a3428a66376/framework/packages/accounting-reductions/clj/src"
-  "/tmp/prf-gitlibs/libs/prf/canonical/5e2b520feca812b049ba397b7b3681963c66a48c/clj/src"
+  "gitlibs:prf/canonical/5e2b520feca812b049ba397b7b3681963c66a48c/clj/src"
   "repo:"
   "repo:src"
   "repo:resources"
-  "/tmp/prf-gitlibs/libs/prf/pro-rata-allocation/cf38de1ea4ef03654ee3de8bead56c32ef078b10/clj/src"
+  "gitlibs:prf/pro-rata-allocation/cf38de1ea4ef03654ee3de8bead56c32ef078b10/clj/src"
   "managed:prf-host-runtime/v2/1b78c9a1d18be920539a40eb10130a3428a66376/framework/src"
   "managed:prf-host-runtime/v2/1b78c9a1d18be920539a40eb10130a3428a66376/yield_runtime_src"
   "managed:prf-host-runtime/v2/1b78c9a1d18be920539a40eb10130a3428a66376/pro-rata/contract-source"
@@ -92,7 +92,7 @@
   "maven:org/clojure/tools.analyzer.jvm/1.3.3/tools.analyzer.jvm-1.3.3.jar"
   "maven:org/checkerframework/checker-qual/3.42.0/checker-qual-3.42.0.jar"
   "maven:org/bouncycastle/bcprov-jdk18on/1.86/bcprov-jdk18on-1.86.jar"
-  "/tmp/prf-gitlibs/libs/org.protocol-robustness/prf-concepts/0078ab6c8e4b07d281629ce78a20a76fa8624bd4/concepts/resources"
+  "gitlibs:org.protocol-robustness/prf-concepts/0078ab6c8e4b07d281629ce78a20a76fa8624bd4/concepts/resources"
   "maven:cnuernber/dtype-next/10.111/dtype-next-10.111.jar"
   "maven:com/cnuernber/charred/1.034/charred-1.034.jar"
   "maven:com/cnuernber/ham-fisted/2.017/ham-fisted-2.017.jar"
@@ -149,17 +149,17 @@
   "maven:org/nibor/autolink/autolink/0.11.0/autolink-0.11.0.jar"
   "maven:org/clojure/core.cache/1.1.234/core.cache-1.1.234.jar"
   "maven:org/clojure/data.priority-map/1.2.0/data.priority-map-1.2.0.jar"],
- :source/revision "f39edb1403544aa99c920890025e9b6bf2d89468",
+ :source/revision "7753531b4d67daf1d9902725d5bbbf4ebf4938f9",
  :resource/root-source-revision
  "1b78c9a1d18be920539a40eb10130a3428a66376",
  :notebook/class :prf-hosted-homepage,
  :prf-host/revision "1b78c9a1d18be920539a40eb10130a3428a66376",
  :notebook/id :research-lab-homepage,
  :source/notebook-sha256
- "fc64060dfb6cb5de2fcf9dc8fbaf3d476cf49ebd26642d2b844a0389f7b5ac0e",
+ "14b4384c8e0f0a90c5c492f5d9ef06b788ded466c37384b9bdd2fe2efb6d4461",
  :notebook/path "notebooks/index.clj",
  :dependency/source-pins
  {:prf-host "1b78c9a1d18be920539a40eb10130a3428a66376"},
  :source/runtime-lock-sha256
- "5bd2c9f4cf874047f39b0485f08c55edfaa26185f2c3b4b784c7eac8d0794afd",
+ "268e3f488893d5ac068235e86c731256de5e71f3632619ddc8f23ac96264b201",
  :evaluation/status :passed}

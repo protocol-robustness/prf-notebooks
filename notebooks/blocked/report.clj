@@ -1,10 +1,5 @@
 ;; # Protocol Robustness Framework — Validation Report
 ;;
-;; **In plain words:** The validation report across the Sew and yield-bearing
-;; scenarios. Its registry status is requires-review, so its results are not
-;; yet approved for use.
-;;
-;;
 ;; **Audience:** Protocol reviewers, security researchers, contributors.
 ;;
 ;; **Purpose:** Unified evidence surface across the two protocol domains:
@@ -43,7 +38,6 @@
   :nextjournal.clerk/dark-mode true
   :nextjournal.clerk/visibility {:code :fold}}
 (ns notebooks.blocked.report
-  #:nextjournal.clerk{:visibility {:code :fold}}
   (:require [nextjournal.clerk :as clerk]
             [clojure.java.io :as io]
             [clojure.java.shell :as sh]

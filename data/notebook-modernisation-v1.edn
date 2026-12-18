@@ -943,6 +943,20 @@
    :registry-status :experimental,
    :semantic-owner :prf-core,
    :source-path "notebooks/research_conclusion_therefore.clj",
+   :validation-status :local-build-passed}
+  {:dependency-class :standalone,
+   :dependency-owner :prf-core,
+   :disposition :retain,
+   :disposition-reason :keep-pending-inventory-review,
+   :domain :prf-foundations,
+   :evidence-owner :prf-core,
+   :featured? false,
+   :id :prf-manifest-v1,
+   :intended-audience [:developer :researcher :reviewer :protocol-designer],
+   :owner-status :provisional-pending-owner-confirmation,
+   :registry-status :experimental,
+   :semantic-owner :prf-core,
+   :source-path "notebooks/prf_manifest_v1.clj",
    :validation-status :local-build-passed}],
  :execution-evidence
  {:previous-blocker

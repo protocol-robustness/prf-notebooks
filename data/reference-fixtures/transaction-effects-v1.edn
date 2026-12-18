@@ -20,15 +20,15 @@
  {:artifacts
   [{:artifact/id :transaction-effects-notebook
     :path "notebooks/anatomy_of_a_transaction.clj"
-    :sha256 "4694b8d8afc1a5f8eb4be85498a54a43cc44a9d2131739541e5e8e5c25d64cb1"
+    :sha256 "7d2de63582328773c2335827ced2bda69fc9de8c12c11c820c63cdf6b16d4834"
     :category :executable-presentation}
    {:artifact/id :transaction-effects-notebook-render
     :path "qualifications/anatomy-of-a-transaction.edn"
-    :sha256 "b0cd0de239023bc27d6e0f9e2ab2ba727351c17ce944b66977b25c3204478e29"
+    :sha256 "2602cbb17c5b8a1175ef9262fbe2be3da13b26f08762be105e93b6a76175ca4f"
     :category :local-render-evidence}
    {:artifact/id :protected-capital-reservation-progression
     :path "notebooks/pro_rata_programme_progression.clj"
-    :sha256 "eb273947f5a6d03f4a0cde0a589a5e3a107f830e9e0c11597bccbb0244b957b0"
+    :sha256 "70f598a6900d9efe430962f193df5eaed1199f561c40abf94bd51450c74c417d"
     :category :executable-presentation}
    {:artifact/id :protected-capital-reservation-fixture
     :path "data/reference-fixtures/protected-capital-reservation-v1.edn"
@@ -44,7 +44,7 @@
     :category :candidate-runner-adaptation}
    {:artifact/id :protected-capital-reservation-progression-render
     :path "qualifications/pro-rata-programme-progression.edn"
-    :sha256 "6fc8c8ac4fb816f6d6324b59b9da919f560136804a0aca0e53e0f8e70e6fd1bc"
+    :sha256 "cb4ce9458b04ed8ea745043a5497755713f99a1571171fecedc54dbf432676c4"
     :category :local-render-evidence}]}
  :histories
  [{:history/id :transaction-a

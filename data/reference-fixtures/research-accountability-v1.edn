@@ -9,23 +9,23 @@
   :artifacts
   [{:artifact/id :authenticated-ratification-demo
     :path "notebooks/reachability_and_ratification.clj"
-    :sha256 "3df407d227cc349ebe7d30711b0a20482d62987657e36fabe000e2d416b37c87"
+    :sha256 "95d1dc6b20fcb61ac358c59d75199e38059bdc6dd5e37fe1d452036cb8ea7222"
     :category :learning}
    {:artifact/id :researcher-interaction-topology
     :path "notebooks/researcher_interaction_topology.clj"
-    :sha256 "b9accd72536cb9e7b2218c31ce0bb16e0f601e6575995f7ac278b765ee8c682f"
+    :sha256 "6cea33b2bcefc01f4254dba14122194cef22c3f1408c751fa944f9e6ff162a20"
     :category :application}
    {:artifact/id :research-network-work-binding
     :path "notebooks/research_network_work_binding.clj"
-    :sha256 "05de50ac3a61590755b3b0ce6dfe2bcf6a5ae791b975d945e238b56239b32a0c"
+    :sha256 "4a8c1570c20506ca7d4529881a944e39b75f13b562957d67cfcc1ca51240f945"
     :category :application}
    {:artifact/id :sew-appeal-bond-analysis
     :path "notebooks/appeal_analysis.clj"
-    :sha256 "f49e5672bb8f396abad3e04a20d34fcce5f83afb03796cdc03dcaf25e72a9b4d"
+    :sha256 "8b57310e90e58523fe22f321fb612c104bbffb208d278da25dd7a5925e6ea14e"
     :category :external-application}
    {:artifact/id :research-reproduction-comparability
     :path "notebooks/reproduction_comparability.clj"
-    :sha256 "d0fb086b3d409ee003fc06e51da4ab5950ba6f6328042efc22c49042f3ffa15c"
+    :sha256 "893c4231289ea4a985ff4e5a343235c31b5ee87914370921fd3372b4936f4ba1"
     :category :conformance}]}
  :relationships
  [{:fixture/id :ratification

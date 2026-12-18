@@ -181,7 +181,7 @@
                               :local-build-failed-missing-sew-namespace
                               :local-build-failed-missing-sew-invariant-scenarios}
                             (:validation-status %)) entries))
-    (is (= 55 (count (filter #(= :local-build-passed (:validation-status %)) entries))))
+    (is (= 56 (count (filter #(= :local-build-passed (:validation-status %)) entries))))
     (is (= 11 (count (filter #(= :local-build-passed-external-profile
                                (:validation-status %)) entries))))
     (is (= 0 (count (filter #(= :not-revalidated-against-current-runtime

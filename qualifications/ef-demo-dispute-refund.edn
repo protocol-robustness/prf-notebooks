@@ -1,5 +1,5 @@
 {:source/registry-sha256
- "5a78451c879cd7fe7462519650623183e3640af97fda39446edf78eae096af7a",
+ "260caab0f35fe1930eb97a9d5d005fb45384e8aebd9cf09d40006b17d7865052",
  :evaluation/output
  {:html-files ["index.html"],
   :edn-output-files ["index.edn"],
@@ -8,7 +8,7 @@
   :canonical/example-root nil,
   :sha256
   {"index.edn"
-   "0368b0d832f1e02799f2f4b125f985705870d83439ac8368b16030840c03f5a5",
+   "2b7db453f2b5311b3c7034cdc2889e98abd59ddfdefaeb8313b6eafa1a2c00a8",
    "index.html"
    "62e3b9be1e49dd4dc6c1fea75a00eb625221be9bc30c4bf02ecd68f9a0d206f9"}},
  :resource/root
@@ -45,11 +45,11 @@
   "maven:org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar"
   "maven:org/slf4j/slf4j-simple/1.7.36/slf4j-simple-1.7.36.jar"
   "managed:prf-host-runtime/v3/4c4b9ac4b3bbbac3e44a47cb4df7d5197bee7dc3/packages/accounting-reductions/clj/src"
-  "/tmp/prf-gitlibs/libs/prf/canonical/5e2b520feca812b049ba397b7b3681963c66a48c/clj/src"
+  "gitlibs:prf/canonical/5e2b520feca812b049ba397b7b3681963c66a48c/clj/src"
   "repo:"
   "repo:src"
   "repo:resources"
-  "/tmp/prf-gitlibs/libs/prf/pro-rata-allocation/cf38de1ea4ef03654ee3de8bead56c32ef078b10/clj/src"
+  "gitlibs:prf/pro-rata-allocation/cf38de1ea4ef03654ee3de8bead56c32ef078b10/clj/src"
   "managed:prf-host-runtime/v3/4c4b9ac4b3bbbac3e44a47cb4df7d5197bee7dc3/src"
   "managed:prf-host-runtime/v3/4c4b9ac4b3bbbac3e44a47cb4df7d5197bee7dc3/yield_runtime_src"
   "managed:prf-host-runtime/v3/4c4b9ac4b3bbbac3e44a47cb4df7d5197bee7dc3/pro-rata/contract-source"
@@ -157,7 +157,7 @@
   "maven:org/nibor/autolink/autolink/0.11.0/autolink-0.11.0.jar"
   "maven:org/clojure/core.cache/1.1.234/core.cache-1.1.234.jar"
   "maven:org/clojure/data.priority-map/1.2.0/data.priority-map-1.2.0.jar"],
- :source/revision "f39edb1403544aa99c920890025e9b6bf2d89468",
+ :source/revision "7753531b4d67daf1d9902725d5bbbf4ebf4938f9",
  :resource/root-source-revision
  "4c4b9ac4b3bbbac3e44a47cb4df7d5197bee7dc3",
  :namespace-check nil,
@@ -165,11 +165,11 @@
  :prf-host/revision "4c4b9ac4b3bbbac3e44a47cb4df7d5197bee7dc3",
  :notebook/id :ef-demo-dispute-refund,
  :source/notebook-sha256
- "04cd2fdebab14ace9ef133e971e32468e746570cb72609e000f1b76f5121ae01",
+ "962d9402640d7a0132028da2dda5ae633eb13b0cb2f0a344dd521dc9eaa5483c",
  :notebook/path "notebooks/ef_demo_dispute_refund.clj",
  :dependency/source-pins
  {:prf-host "4c4b9ac4b3bbbac3e44a47cb4df7d5197bee7dc3",
   :sew-model-extensions "ec84dc9831329a77bdf3a23d720c167fb83314f6"},
  :source/runtime-lock-sha256
- "5bd2c9f4cf874047f39b0485f08c55edfaa26185f2c3b4b784c7eac8d0794afd",
+ "268e3f488893d5ac068235e86c731256de5e71f3632619ddc8f23ac96264b201",
  :evaluation/status :passed}
