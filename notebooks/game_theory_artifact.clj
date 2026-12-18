@@ -6,6 +6,11 @@
             [resolver-sim.notebook-support.common :as common]))
 
 ;; # Sew Protocol — Technical Validation Story
+;;
+;; **In plain words:** A bounded game-theory analysis: whether a participant
+;; gains by deviating, and whether incentives line up under adversarial
+;; conditions. Results are limited to the traces that were evaluated.
+;;
 ;; ## Game Theory & Incentive Compatibility Surface (bounded)
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :show}

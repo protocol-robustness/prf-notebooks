@@ -1,5 +1,11 @@
 ;; # Decisions Stay Bound to Their Verified State
 ;;
+;; **In plain words:** A short public guide. A result is accepted only in the
+;; exact state and history it was verified for; stale, substituted or
+;; conflicting attempts are refused. It links to the notebooks that recompute
+;; each claim.
+;;
+;;
 ;; **A public guide to the executable evidence.**
 ;;
 ;; > A result is accepted only in the exact state and history it was verified

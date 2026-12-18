@@ -1,5 +1,11 @@
 ;; # Sew Protocol -- Security Validation Notebook
 ;;
+;; **In plain words:** A structured, falsifiable check of Sew security
+;; properties. Each section states the property, how it could fail, how it was
+;; tested, and what evidence supports it. Known limitations are listed at the
+;; end.
+;;
+;;
 ;; **Audience:** Auditors, security researchers, grant reviewers, governance participants.
 ;;
 ;; **Purpose:** Structured, falsifiable validation of Sew Protocol security properties.

@@ -28,6 +28,11 @@
 
 ;; # Yield Module Liquidity Shortfall
 ;;
+;; **In plain words:** Shows what happens when a yield module holds less
+;; liquidity than users have asked to withdraw. Each user receives a partial
+;; fill, and the rest is deferred.
+;;
+;;
 ;; ## What happens when a yield module cannot return all deposited funds?
 ;;
 ;; A **liquidity shortfall** occurs when a yield-bearing module holds less

@@ -1,5 +1,10 @@
 ;; # World Structure Workbench
 ;;
+;; **In plain words:** Follows one escrow from creation to automatic refund. It
+;; shows the protocol state before and after the transition, and how that state
+;; is represented and checked.
+;;
+;;
 ;; How does protocol state change—and how can we check that its different
 ;; representations still agree?
 ;;

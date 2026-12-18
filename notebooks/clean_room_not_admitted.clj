@@ -1,5 +1,11 @@
 ;; # Clean-Room Conformance Corpus
 ;;
+;; **In plain words:** Recomputes a fixed set of conformance cases with the
+;; repository's bundle verifier and compares each result with its expected
+;; outcome. A pass means the verifier agrees with the frozen expectations; it
+;; is not an application workflow.
+;;
+;;
 ;; **Headline:** All 5 applicable bundle cases recompute without error and
 ;; match committed status, claimability, and issue-code contract -- CORPUS CONFORMANCE HOLDS
 ;;

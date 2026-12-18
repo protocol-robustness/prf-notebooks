@@ -12,6 +12,11 @@
 
 ;; # One Pro-Rata Capability Across Applications
 ;;
+;; **In plain words:** Runs one pro-rata capability on a financial example and
+;; a research example, on the pinned host. The Sew adapter is described but not
+;; loaded, because its pinned core revision does not match the host.
+;;
+;;
 ;; Financial and research paths execute under the pinned notebook host. The
 ;; Sew adapter has a separately pinned package test, but its declared PRF-core
 ;; revision conflicts with this host lock, so it is not loaded here.

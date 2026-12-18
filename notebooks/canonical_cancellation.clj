@@ -1,5 +1,11 @@
 ;; # Canonical Cancellation
 ;;
+;; **In plain words:** Asks whether a valid approval can be reused to cancel
+;; the wrong thing. A cancellation is authorised only when it names the
+;; complete target, action and state; incomplete or swapped requests are
+;; refused.
+;;
+;;
 ;; **Audience:** Newcomers → technical. No PRF vocabulary required to follow the
 ;; story.
 ;;

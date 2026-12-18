@@ -13,6 +13,11 @@
 
 ;; # EVM dependency provenance
 ;;
+;; **In plain words:** Checks that the retained EVM bundle's file hashes match
+;; its record and lists the exact library revisions used. It does not rebuild
+;; the contracts or show that the source tarball contains those bytes.
+;;
+;;
 ;; This is a reproducibility walkthrough for the PRF → `prf-evm` integration.
 ;; It checks the retained bundle's file hashes and displays the exact library
 ;; submodule revisions recorded by the qualification. It does not claim that

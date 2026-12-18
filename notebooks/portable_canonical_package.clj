@@ -1,3 +1,8 @@
+;;
+;; **In plain words:** Runs the canonical encoding library on a small example
+;; value and shows the exact bytes and a domain-separated hash. It shows the
+;; encoding that the other commitments rely on.
+;;
 ^{:nextjournal.clerk/toc true
   :nextjournal.clerk/visibility {:code :fold}}
 (ns notebooks.portable-canonical-package

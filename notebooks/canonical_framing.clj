@@ -1,5 +1,10 @@
 ;; # Consecutive Concatenation, Made Visible
 ;;
+;; **In plain words:** Shows why a stream of concatenated values has only one
+;; possible reading. Each encoded value is self-delimiting, so the same bytes
+;; always decode to the same ordered list of parts.
+;;
+;;
 ;; **Audience:** Protocol reviewers, conformance testers, implementers of the
 ;; canonical hash ABI.
 ;;

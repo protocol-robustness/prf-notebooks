@@ -1,5 +1,11 @@
 ;; # Reachability and Ratification — What Is Connected, and What Was Adopted?
 ;;
+;; **In plain words:** Builds a small evidence chain, has a reviewer accept a
+;; subject, and has a separate ratifier adopt that exact accepted subject. It
+;; separates 'is it connected?' from 'was it adopted?'. The keys are public
+;; test vectors.
+;;
+;;
 ;; **Audience:** Researchers, reviewers, auditors, protocol implementers.
 ;;
 ;; This executable example builds a tiny evidence-to-subject chain, has a

@@ -1,5 +1,10 @@
 ;; # Ethereum Foundation Demo — Protocol State Transition with Evidence
 ;;
+;; **In plain words:** Walks one escrow through a dispute that ends in a
+;; refund, recording evidence at each state change and checking that replay is
+;; deterministic. It demonstrates the framework's evidence capture.
+;;
+;;
 ;; **Scenario:** Escrow → Dispute → Resolution (Refund)
 ;;
 ;; **Framework:** Protocol Robustness Framework (PRF) — adversarial multi-actor scenario testing

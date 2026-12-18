@@ -1,5 +1,10 @@
 ;; # Counterfactual Pairs — Simulation Correctness Demo
 ;;
+;; **In plain words:** Runs pairs of scenarios that differ in one respect
+;; ('what if x had been y') and checks that the simulator produces the expected
+;; difference. It is a correctness check on the simulator itself.
+;;
+;;
 ;; Purpose: show "what if x had been y" with concrete paired scenarios.
 
 ^{:nextjournal.clerk/visibility {:code :fold :result :show}

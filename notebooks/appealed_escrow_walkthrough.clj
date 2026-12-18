@@ -1,5 +1,11 @@
 ;; # Appealed Escrow Walkthrough — A Third-Party Challenge
 ;;
+;; **In plain words:** Follows one escrow from start to finish: a third party
+;; challenges the outcome, the challenge is resolved, and the funds move
+;; accordingly. It is a small, deterministic example written for this notebook,
+;; not a benchmark run.
+;;
+;;
 ;; A deterministic, notebook-local example of challenge-resolution. This is not
 ;; a scenario-registry entry or a canonical benchmark run.
 

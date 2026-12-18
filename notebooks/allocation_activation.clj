@@ -1,5 +1,10 @@
 ;; # Allocation Activation v1 — Receipt, All-Active No-Churn, and the Prohibited Boundary
 ;;
+;; **In plain words:** Shows how an allocation result becomes a receipt. A
+;; passing result can be activated; a rejected one can only produce a
+;; 'prohibited' receipt that never authorises anything.
+;;
+;;
 ;; **Audience:** Protocol reviewers, conformance testers, implementers of the
 ;; allocation activation ABI.
 ;;

@@ -19,6 +19,12 @@
 
 ;; # Multi-Actor Pro-Rata: Shared Liquidity, Caps and Rounding
 ;;
+;; **In plain words:** Combines the portable allocator's test vectors with
+;; shared-pool yield scenarios, to show how rounding and caps change when
+;; several providers share liquidity. It is an allocation result, not a
+;; settlement.
+;;
+;;
 ;; This notebook composes existing portable allocator vectors with retained
 ;; shared-pool yield scenarios. The portable package remains authoritative for
 ;; rounding and caps; the yield model supplies the multi-provider execution.

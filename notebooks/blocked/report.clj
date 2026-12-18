@@ -1,5 +1,10 @@
 ;; # Protocol Robustness Framework — Validation Report
 ;;
+;; **In plain words:** The validation report across the Sew and yield-bearing
+;; scenarios. Its registry status is requires-review, so its results are not
+;; yet approved for use.
+;;
+;;
 ;; **Audience:** Protocol reviewers, security researchers, contributors.
 ;;
 ;; **Purpose:** Unified evidence surface across the two protocol domains:

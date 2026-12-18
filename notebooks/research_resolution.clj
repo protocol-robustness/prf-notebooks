@@ -1,5 +1,10 @@
 ;; # Research Resolution
 ;;
+;; **In plain words:** Asks whether a research claim is actually established. A
+;; claim is the end of a chain of checks rather than a single verdict, and the
+;; notebook walks through each link.
+;;
+;;
 ;; **Audience:** Newcomers → technical. The story needs no PRF vocabulary to
 ;; follow.
 ;;

@@ -11,6 +11,11 @@
             [resolver-sim.pro-rata.evidence :as pro-rata-evidence]))
 
 ;; # Pro-Rata Evaluation API
+;;
+;; **In plain words:** Runs the self-contained pro-rata evaluation API on a
+;; sample request. It returns a content-addressed result, replays it to check
+;; determinism, and shows that a tampered result is detected.
+;;
 ;; ## Content-Addressed Allocation with Deterministic Replay
 
 ;; The `evaluate-pro-rata-allocation` function is a self-contained evaluation

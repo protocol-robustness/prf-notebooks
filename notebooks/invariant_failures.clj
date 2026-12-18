@@ -1,3 +1,8 @@
+;;
+;; **In plain words:** An interactive browser of invariant violations across
+;; the simulation scenarios. Filter by invariant, severity or scenario to see
+;; which rule broke and in which run.
+;;
 ^{:nextjournal.clerk/toc true
   :nextjournal.clerk/visibility {:code :fold :result :show}
   :nextjournal.clerk/dark-mode true}

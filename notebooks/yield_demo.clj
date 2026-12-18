@@ -14,6 +14,12 @@
 
 ;; # Yield Shortfall Handling Demo: Data-Driven General Yield
 ;;
+;; **In plain words:** Runs a yield module through a deposit, accrual,
+;; shortfall and withdrawal, with its behaviour driven by external market data.
+;; It shows what was expected, what was available, what was paid now, what was
+;; deferred, and what evidence was recorded.
+;;
+;;
 ;; This notebook demonstrates how the **Protocol Robustness Framework** handles yield shortfall situations using the **General Yield Module**.
 ;;
 ;; Unlike basic simulation models that use hardcoded "if/then" logic, our framework uses a **fully data-driven yield engine**. This means the behavior of the yield source—including its interest rates, liquidity constraints, and withdrawal policies—is injected via external data artifacts (like market schedules or risk monitors) rather than fixed in code.

@@ -1,5 +1,11 @@
 ;; # Protocol Robustness Framework — Benchmark Report
 ;;
+;; **In plain words:** Reports how the protocol scored on the robustness
+;; benchmark: resolver accountability, liveness under attack, fund safety and
+;; evidence integrity. The reference workload is the Sew scenario set, so the
+;; scores describe that workload only.
+;;
+;;
 ;; **Audience:** Protocol reviewers, security researchers, contributors.
 ;;
 ;; **Purpose:** This PRF benchmark evaluates protocol robustness across

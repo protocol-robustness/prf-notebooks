@@ -1,3 +1,8 @@
+;;
+;; **In plain words:** A health check for the live XTDB database: record counts
+;; and outcome breakdowns. It is the default landing page for the live stack
+;; and needs a running XTDB instance.
+;;
 ^{:nextjournal.clerk/toc true
   :nextjournal.clerk/visibility {:code :fold :result :show}
   :nextjournal.clerk/dark-mode true}

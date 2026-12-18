@@ -1,5 +1,10 @@
 ;; # Notebook Comparison
 ;;
+;; **In plain words:** Shows how two executable notebooks are compared by their
+;; rooted results rather than by source text or HTML. The comparison reports
+;; whether the results are equal, disagree, or are not comparable.
+;;
+;;
 ;; **Question:** Can two executable notebooks be compared without comparing their
 ;; source text or rendered HTML?
 ;;

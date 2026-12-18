@@ -1,5 +1,10 @@
 ;; # XTDB Temporal Explorer
 ;;
+;; **In plain words:** Shows what a bitemporal database makes easy: what is
+;; effective now, what the index knew at an earlier time, and how indexed
+;; knowledge changed without altering the original artifacts.
+;;
+;;
 ;; **Purpose:** Show what an immutable, bitemporal database makes *unusually easy*
 ;; for the PRF execution index:
 ;;

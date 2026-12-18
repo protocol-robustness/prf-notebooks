@@ -5,6 +5,11 @@
   (:require [nextjournal.clerk :as clerk]))
 
 ;; # Sew Protocol — Technical Validation Story
+;;
+;; **In plain words:** Shows how the protocol holds up against dispute
+;; flooding, and which defensive changes reduce its attack surface. It analyses
+;; this workload; it is not a security audit.
+;;
 ;; ## Governance Hardening: Dispute Flooding Resilience
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :show}

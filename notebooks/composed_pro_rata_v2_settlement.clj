@@ -9,6 +9,12 @@
   (:import [java.nio.file Path Paths]))
 
 ;; # From Shortfall to Settlement
+;;
+;; **In plain words:** Replays a retained shortfall settlement from the prf-evm
+;; fixture and runs its read-only validator. It shows how a 100-unit request is
+;; reduced to what can be paid. The local chain run is not a public-chain
+;; receipt.
+;;
 ;; ## What does the composed pro-rata execution enforce?
 ;;
 ;; This notebook reads the retained `prf-evm/evidence/composed-pro-rata-v2-settlement`

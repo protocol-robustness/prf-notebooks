@@ -15,6 +15,11 @@
   (:import [java.security MessageDigest]))
 
 ;; # Pro-Rata Allocation Result Artifact
+;;
+;; **In plain words:** Traces one slashing event into a pro-rata allocation:
+;; the shortfall is computed, the allocation is hashed as an artifact, and that
+;; artifact is linked into an evidence record with its provenance.
+;;
 ;; ## Demo: live artifact trail from slashing through verification
 
 ;; This notebook demonstrates how the framework produces a canonical

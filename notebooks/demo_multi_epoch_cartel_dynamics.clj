@@ -1,4 +1,9 @@
 ;; # Demo 3 — Multi-Epoch Cartel Dynamics
+;;
+;; **In plain words:** Simulates several epochs of resolver behaviour to see
+;; whether a cartel stays stable over time, and how its incentives change along
+;; the way.
+;;
 ;; Long-Horizon Incentive Stability (screenshot-first)
 
 ^{:nextjournal.clerk/visibility {:code :fold :result :show}

@@ -8,6 +8,11 @@
 
 ;; # Portable Pro-Rata Allocation
 ;;
+;; **In plain words:** Calls the pro-rata allocation package directly on
+;; illustrative request data, and shows the result and its validation. It needs
+;; no PRF host checkout.
+;;
+;;
 ;; This notebook calls the extracted `prf-pro-rata-allocation` API directly.
 ;; The request below is illustrative notebook data, not a copied normative
 ;; fixture. Arithmetic, canonical ordering, result construction and validation

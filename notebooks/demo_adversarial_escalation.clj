@@ -1,4 +1,9 @@
 ;; # Demo 1 — Adversarial Dispute Escalation
+;;
+;; **In plain words:** A walkthrough in which an adversarial agent escalates a
+;; dispute to try to extract value, and the protocol's defences respond. It
+;; shows that coordination can fail even when every individual step is valid.
+;;
 ;; Coordination Failure Under Valid Execution
 
 ^{:nextjournal.clerk/visibility {:code :fold :result :show}

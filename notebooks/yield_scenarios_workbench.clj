@@ -9,6 +9,11 @@
 
 ;; # Yield Provider Scenarios — Demo Workbench
 ;;
+;; **In plain words:** Presents six yield provider scenarios (Y01 to Y06) as
+;; cards. Each card replays its JSON scenario and shows the event sequence and
+;; headline metrics; no Sew escrow context is needed.
+;;
+;;
 ;; **Purpose:** Present Y01–Y06 at a glance for demos and reviews — no Sew escrow context required.
 ;;
 ;; Each card replays its JSON scenario live via `yield-v1` and shows the event spine + headline metrics.

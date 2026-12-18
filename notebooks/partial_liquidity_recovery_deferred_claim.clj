@@ -24,6 +24,11 @@
 
 ;; # Partial Liquidity Recovery and Deferred-Claim Settlement
 ;;
+;; **In plain words:** Continues a liquidity shortfall. The module recovers
+;; from 40% to 90% liquidity, and users with deferred claims can then withdraw
+;; more of their principal.
+;;
+;;
 ;; ## What happens when a yield module gets some liquidity back?
 ;;
 ;; A **liquidity shortfall** reserves a portion of deposited funds. Users who

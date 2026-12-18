@@ -1,4 +1,9 @@
 ;; # Demo 2 — Liquidity Shortfall & Partial Settlement
+;;
+;; **In plain words:** Shows a yield-bearing module that cannot pay everyone in
+;; full. Users receive partial settlements and the remainder is shown as
+;; deferred.
+;;
 ;; Yield-Enabled Settlement Under Liquidity Stress (screenshot-first)
 
 ^{:nextjournal.clerk/visibility {:code :fold :result :show}

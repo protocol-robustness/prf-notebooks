@@ -1,5 +1,10 @@
 ;; # Sew Application — Pro-Rata Allocation with Evidence DAG
 ;;
+;; **In plain words:** Applies PRF's allocation and evidence components to a
+;; Sew slashing example: a pro-rata allocation from a slashing event, with
+;; attestation records. It needs the external Sew profile.
+;;
+;;
 ;; **Scenario:** Slashing → Pro-Rata Allocation → Attestation DAG → Resolution
 ;;
 ;; **Framework:** PRF evidence and allocation components applied to a Sew-specific

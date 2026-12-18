@@ -23,6 +23,11 @@
             [resolver-sim.notebook-support.manifest.publication :as pub]))
 
 ;; # Protocol Provenance
+;;
+;; **In plain words:** A cockpit for inspecting run manifests, dependency
+;; lineage, replay evidence, benchmark runs and reproducibility status.
+;; Application-specific evidence is labelled as such.
+;;
 ;; ## Manifest Management Cockpit
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :show}

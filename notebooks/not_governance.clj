@@ -1,4 +1,9 @@
 ;; # Sew Protocol Research Quickstart
+;;
+;; **In plain words:** A quickstart for using PRF's simulation and evidence
+;; features in a Sew application: run a scenario, trace its events, measure
+;; outcomes and check invariants. Parameters come from a config file.
+;;
 ;; ### Using PRF simulation and evidence capabilities in a Sew application
 ;;
 ;; **Pipeline:**

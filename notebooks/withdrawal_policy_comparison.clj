@@ -11,6 +11,11 @@
 
 ;; # When liquidity is short, does claim order decide who gets paid?
 ;;
+;; **In plain words:** Shows that under a shortfall, first-come-first-served
+;; payouts depend on who claims first, while pro-rata payouts do not. It runs
+;; all six claim orders on one reference case; amounts are synthetic.
+;;
+;;
 ;; This notebook runs the pinned Economic and Assurance Simulation withdrawal
 ;; model. It compares first-come-first-served outcomes across every claimant
 ;; ordering with the model's protected pro-rata allocation for the same case.

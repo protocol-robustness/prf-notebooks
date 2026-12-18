@@ -1,5 +1,10 @@
 ;; # Not Admitted — admission boundary, not application workflow
 ;;
+;; **In plain words:** Shows the generic admission checks the framework
+;; provides for a record. The application decides what happens after a
+;; rejection.
+;;
+;;
 ;; ## How do generic admission boundaries behave?
 ;;
 ;; The framework provides small, composable checks. An application configures

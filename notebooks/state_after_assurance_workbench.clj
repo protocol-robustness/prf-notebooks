@@ -1,5 +1,10 @@
 ;; # State-after assurance workbench
 ;;
+;; **In plain words:** A runnable assurance surface for maintainers. It shows
+;; that a state's integrity, derivation and authority are separate checks, each
+;; reported as a status map rather than a yes or no.
+;;
+;;
 ;; **Audience:** framework maintainers. No narrative — this is a runnable
 ;; assurance surface, not a walkthrough.
 ;;

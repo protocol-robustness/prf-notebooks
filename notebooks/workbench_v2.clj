@@ -17,6 +17,11 @@
             [resolver-sim.protocols.sew.projection :as sew-proj]))
 
 ;; # Sew Protocol — Evidence Workbench
+;;
+;; **In plain words:** An evidence workbench that aggregates results across
+;; simulation phases: adversarial metrics and phase summaries, on the Sew
+;; workload.
+;;
 ;; ## High-Assurance Protocol Robustness & Adversarial Telemetry
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :show}}

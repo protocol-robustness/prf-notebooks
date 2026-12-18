@@ -1,5 +1,9 @@
 ;; # PRF Research Lab
 ;;
+;; **In plain words:** An older navigation page for the research lab. The
+;; registry marks it as stale; the hub is the current entry point.
+;;
+;;
 ;; **Start with a research question, then follow the evidence.**
 ;;
 ;; Navigate by: security area · threat category · audience role · status

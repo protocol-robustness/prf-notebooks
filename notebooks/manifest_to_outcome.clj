@@ -16,6 +16,11 @@
 
 ;; # From Manifest to Outcome
 ;;
+;; **In plain words:** Follows the pro-rata use-case definition from the pinned
+;; concept manifest to a named allocation vector. The verifier checks
+;; identities but does not execute the application's capabilities.
+;;
+;;
 ;; Inspect the pinned PRF concept-catalogue manifest, then follow the actual
 ;; pro-rata use-case definition to a named allocation-kernel vector. The host
 ;; has an application-binding verifier, but the pinned examples do not include

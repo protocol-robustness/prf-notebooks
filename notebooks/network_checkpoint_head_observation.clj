@@ -1,5 +1,10 @@
 ;; # Network Checkpoint Walkthrough — Observe a Conflicting Head
 ;;
+;; **In plain words:** Runs two local sources that report different signed
+;; successors to the same genesis, and shows PRF classifying the two heads as
+;; conflicting. It is a local demonstration, not a live network.
+;;
+;;
 ;; This guided walkthrough runs the existing `prf-network-dag-learning`
 ;; checkpoint demo and inspects the exact evidence bundle it writes. It does
 ;; not reimplement checkpoint construction, signing, reconstruction, or PRF's

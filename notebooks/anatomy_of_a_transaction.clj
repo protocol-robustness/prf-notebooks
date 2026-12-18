@@ -13,6 +13,11 @@
 
 ;; # Anatomy of a transaction
 ;;
+;; **In plain words:** Takes one set of operations and shows that their order
+;; matters: two valid orders reach the same balances, and an invalid order is
+;; rejected. All balances are synthetic; no real token is involved.
+;;
+;;
 ;; A transaction is an ordered set of operations, not just its final balance
 ;; changes. This notebook uses PRF's canonical effect and bounded transaction
 ;; witness implementations to compare two valid histories and one invalid order.

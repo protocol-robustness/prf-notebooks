@@ -1,5 +1,11 @@
 ;; # Authorization Chain — from allocation proof to bounty payout, with a visibility guarantee
 ;;
+;; **In plain words:** Follows one decision through four steps: the allocation
+;; is computed, authorised by a receipt, attested by a review certificate, and
+;; paid out. At each step a verifier can recompute the same object from its
+;; commitment.
+;;
+;;
 ;; **Audience:** Protocol reviewers, conformance testers, implementers of the
 ;; provability / authorization pipeline.
 ;;

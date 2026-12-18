@@ -1,5 +1,11 @@
 ;; # Sew Protocol — Appeal Subsystem Analysis
 ;;
+;; **In plain words:** Walks through how an appeal against a dispute ruling
+;; works in the Sew protocol, why appeal bonds matter, and how the rules are
+;; tested at their edges. It runs Sew application code, so it needs the
+;; separate external-application setup.
+;;
+;;
 ;; **Audience:** Grant reviewers · Protocol researchers · Auditors · Security reviewers
 ;;
 ;; **Purpose:** Explain, exercise, and visualize the protocol's appeal subsystem.

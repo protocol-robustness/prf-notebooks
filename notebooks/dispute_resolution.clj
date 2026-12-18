@@ -1,5 +1,10 @@
 ;; # Sew Protocol — Decentralized Dispute Resolution Validation Workbench
 ;;
+;; **In plain words:** A validation workbench for the Sew dispute-resolution
+;; process: scenarios, adversarial tests, escalation behaviour and known gaps.
+;; Each status shows what it means, what it does not mean, and its source.
+;;
+;;
 ;; **Subtitle:** Scenario evidence, adversarial testing, escalation behavior, and open validation gaps.
 ;;
 ;; ---

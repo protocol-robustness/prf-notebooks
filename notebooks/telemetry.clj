@@ -1,3 +1,8 @@
+;;
+;; **In plain words:** A live view of telemetry from the XTDB database: trial
+;; outcomes, escrow events and performance metrics. It needs a running XTDB
+;; instance.
+;;
 ^{:nextjournal.clerk/toc true
   :nextjournal.clerk/visibility {:code :fold :result :show}
   :nextjournal.clerk/dark-mode true}

@@ -1,5 +1,10 @@
 ;; # Read-only Reachability — What Can This DAG Tell Us?
 ;;
+;; **In plain words:** Builds a small graph of research artifacts and asks
+;; which ones connect. Removing a link or adding a cycle changes the answer.
+;; Everything runs in memory; no evidence is saved.
+;;
+;;
 ;; **Audience:** New PRF users, researchers, reviewers.
 ;; **Needs:** The pinned PRF host (fetched on first run). No other PRF knowledge.
 ;; **Terms used:** graph, node, edge, path, reachability (see docs/notebooks/GLOSSARY.md).

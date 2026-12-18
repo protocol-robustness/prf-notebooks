@@ -1,5 +1,10 @@
 ;; # Researcher Interaction Topology
 ;;
+;; **In plain words:** Shows how three-member research rounds record who
+;; interacted with whom, using compact integer keys so that rounds can be
+;; grouped and compared.
+;;
+;;
 ;; **Audience:** Protocol reviewers, security researchers, model validators.
 ;;
 ;; **Purpose:** Demonstrate integer-keyed researcher interaction topology

@@ -1,5 +1,11 @@
 ;; # PRF Manifest V1: Exact Definitions, Evidence, and Defects
 ;;
+;; **In plain words:** Explains what a manifest is: an index that commits to
+;; exact artifacts and makes their intended relationships visible. It does not
+;; make those definitions sound or prove that an operation happened. It also
+;; shows defects a valid manifest can still contain.
+;;
+;;
 ;; A manifest connects existing PRF definitions. It commits to exact artifacts
 ;; and makes their intended relationships inspectable; it does not make those
 ;; definitions sound, authorize an operation, or prove an execution occurred.

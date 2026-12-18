@@ -1,5 +1,11 @@
 ;; # The Chain Decides: current-head and the Resubmission Admission Cutpoint
 ;;
+;; **In plain words:** A researcher can resubmit after rejection, but the chain
+;; admits at most one successor per parent, and only when that parent is the
+;; current head. A child built on a stale head is refused, however well formed
+;; it is.
+;;
+;;
 ;; **Audience:** Protocol reviewers, security researchers, implementers of the
 ;; resubmission chain, grant reviewers.
 ;;

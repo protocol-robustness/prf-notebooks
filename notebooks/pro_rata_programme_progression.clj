@@ -14,6 +14,12 @@
 
 ;; # Pro-Rata Programme Progression
 ;;
+;; **In plain words:** Starts from a constructed missing-payment allegation and
+;; follows the retained shortfall case through funding, claims and accounting,
+;; checking each step against the evidence. The allegation is illustrative, not
+;; a historical incident.
+;;
+;;
 ;; Start with a constructed missing-payment allegation, then follow the retained
 ;; shortfall fixture from its committed source through reconstruction, proof
 ;; admission, local funding, claims and accounting. The allegation is not a

@@ -1,5 +1,10 @@
 ;; # Consecutive Commitments & Concurrency Workbench
 ;;
+;; **In plain words:** A hands-on workbench. It shows that a parseable byte
+;; stream is not the same as a bound commitment, then tests concurrent
+;; admission attempts to show that finishing first does not confer authority.
+;;
+;;
 ;; **Purpose:** experiment with the boundary between a parseable consecutive
 ;; byte stream and a *bound* protocol commitment, then demonstrate that
 ;; concurrent admission attempts do not let completion order confer authority.

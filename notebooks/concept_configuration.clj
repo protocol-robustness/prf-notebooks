@@ -1,5 +1,11 @@
 ;; # Concepts: configuration, extension, and effect
 ;;
+;; **In plain words:** Loads PRF's registry of concepts and follows one
+;; shortfall concept into a benchmark report. It also shows the files and
+;; checks needed to add a concept. Concepts explain results; they do not change
+;; how the protocol runs.
+;;
+;;
 ;; How does PRF turn a concept definition into useful explanations—and what
 ;; does adding one actually change? This notebook loads the authoritative PRF
 ;; registry, follows a real shortfall concept into benchmark report resolution,

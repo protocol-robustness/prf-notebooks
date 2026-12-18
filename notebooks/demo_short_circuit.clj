@@ -1,5 +1,10 @@
 ;; # Short-Circuit Execution — Composition Demo
 ;;
+;; **In plain words:** Runs the same three-step plan twice. In the second run,
+;; step 2 stops the plan early, so step 3 never runs and no further amounts are
+;; deducted.
+;;
+;;
 ;; **What this demonstrates:** a compiled composition plan is a sequential
 ;; pipeline. When a node signals `:short-circuit?` at runtime, execution halts
 ;; immediately — every later node is skipped, so no further amounts are

@@ -12,6 +12,11 @@
             [resolver-sim.notebook-support.common :as common]))
 
 ;; # Evidence Graph Viewer
+;;
+;; **In plain words:** An interactive graph of evidence artifacts. Nodes are
+;; records and edges are typed references or attestations; load a run to see
+;; how the records relate.
+;;
 ;; ## Interactive D3 Force-Directed Graph
 
 ;; Load graph evidence artifact from the focused run or latest results.

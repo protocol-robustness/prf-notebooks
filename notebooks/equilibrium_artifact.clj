@@ -6,6 +6,10 @@
             [resolver-sim.notebook-support.common :as common]))
 
 ;; # Sew Protocol — Technical Validation Story
+;;
+;; **In plain words:** Shows how stable the protocol's equilibrium is as its
+;; parameters change, and which parameter combinations destabilise it.
+;;
 ;; ## Equilibrium Failure Observatory: Multi-Epoch Reputation Dynamics
 
 ^{:nextjournal.clerk/visibility {:code :hide :result :show}

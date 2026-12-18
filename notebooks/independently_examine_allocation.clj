@@ -12,6 +12,11 @@
 
 ;; # Can We Reproduce This Pro-Rata Allocation?
 ;;
+;; **In plain words:** Checks whether a published pro-rata allocation can be
+;; reproduced. It recomputes the frozen result, repeats it with the input rows
+;; reversed, and tests a deliberately altered table that should be rejected.
+;;
+;;
 ;; This examination starts from the portable allocation package's frozen
 ;; largest-remainder vector. It checks the exact request and result, repeats
 ;; the computation with input rows reordered, and tests a deliberately swapped

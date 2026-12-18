@@ -1,5 +1,11 @@
 ;; # Can a Committed Evidence Record Be Silently Changed?
 ;;
+;; **In plain words:** Asks whether a committed evidence record can be changed
+;; without detection. An example record (a 1,000 USDC escrow deposit) is
+;; altered, and the verifier refuses the altered version. What the record means
+;; belongs to the application.
+;;
+;;
 ;; One integrity question, one user-supplied example, one consequence.
 ;;
 ;; This is deliberately a **notebook-only** demo. An adopter supplies its own

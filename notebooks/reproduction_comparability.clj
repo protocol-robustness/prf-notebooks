@@ -1,5 +1,10 @@
 ;; # Reproduction Comparability
 ;;
+;; **In plain words:** Shows when two research runs can be compared: only when
+;; both commit to the same frozen definition, cases and measures. Otherwise a
+;; difference in results means nothing.
+;;
+;;
 ;; ## Question: When can two research runs legitimately be compared?
 ;;
 ;; A result delta has scientific meaning only after the two runs commit to the

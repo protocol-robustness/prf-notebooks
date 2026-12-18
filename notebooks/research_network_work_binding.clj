@@ -1,5 +1,10 @@
 ;; # Research Network: Work Binding, Stealing & Comparability
 ;;
+;; **In plain words:** A tour of research-only APIs for scheduling work across
+;; a network: rooted work, pull and steal scheduling, pseudonymous attribution,
+;; and when results are not comparable. It creates no rewards or challenges.
+;;
+;;
 ;; This notebook is an executable tour of the existing research-only APIs.
 ;; It demonstrates rooted coordinate work, local pull/steal scheduling,
 ;; pseudonymous attribution, and the boundary between disagreement and

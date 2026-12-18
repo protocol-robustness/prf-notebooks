@@ -1,5 +1,10 @@
 ;; # Does the Same Evidence in a Different Order Mean the Same Thing?
 ;;
+;; **In plain words:** Verifies the same three evidence items in one order,
+;; then in another, and shows that the chain verifier reaches a different
+;; result. For evidence, order matters, not just which items are present.
+;;
+;;
 ;; One question. One change. One consequence.
 ;;
 ;; The same three evidence items are verified in one order, then presented in

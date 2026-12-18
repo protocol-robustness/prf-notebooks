@@ -19,6 +19,12 @@
             [resolver-sim.research.withdrawal :as withdrawal]))
 
 ;; # Protected Withdrawal
+;;
+;; **In plain words:** Compares retained outputs from the withdrawal research
+;; model with a separate local EVM reservation sequence, which shows custody
+;; and rejected transitions. The two parts are distinct; the second is not the
+;; model's allocations.
+;;
 ;; This observatory compares retained outputs from the deterministic
 ;; withdrawal research model. Its local EVM reservation progression is a
 ;; separate candidate reference: it illustrates custody and rejected
