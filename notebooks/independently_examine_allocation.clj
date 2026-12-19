@@ -19,9 +19,11 @@
 ;;
 ;; This examination starts from the portable allocation package's frozen
 ;; largest-remainder vector. It checks the exact request and result, repeats
-;; the computation with input rows reordered, and tests a deliberately swapped
-;; result table as a challenge case. The challenge is a constructed negative
-;; test, not a report from a real researcher.
+;; the computation with input rows reordered, and tries a deliberately swapped
+;; result table as a candidate counterexample. That falsification attempt is a
+;; constructed negative test, not a report from a real researcher; because the
+;; swapped table is rejected, it supports the original result and is not a
+;; successful challenge.
 
 ;; Path to the frozen allocation vector.
 (def vector-path "data/reference-fixtures/portable-allocation-rounding-v1.edn")
@@ -73,8 +75,13 @@
 (def challenge-reproduced?
   (= challenged-rows observed-rows))
 
-;; The request's hash, used as the content root for the positions below.
-(def content-root (str "sha256:" (:request/hash expected)))
+;; The request hash the contract implementation computes from the request
+;; itself, for both row orders, compared with the hash the fixture supplies.
+(def request-identity-recomputed?
+  (and (= (:request/hash expected) (:request/hash observed))
+       (= (:request/hash expected) (:request/hash reordered-observed))))
+;; The request's recomputed hash, used as the content root for the positions below.
+(def content-root (str "sha256:" (:request/hash observed)))
 ;; The claim being examined: this exact small request gets this exact result, and nothing wider.
 (def allocation-conclusion
   (conclusion/build-conclusion
@@ -106,18 +113,25 @@
                         :status target-status
                         :rationale rationale}]}))
 
-;; Two supporting reproductions and one challenge.
+;; Two supporting reproductions and one failed falsification attempt. The
+;; swapped table was a candidate counterexample; recomputation rejected it, so
+;; the attempt supports the original conclusion rather than challenging it.
 (def positions
   [(researcher-position :reproducer-original :reproduced :supported
                         "Fresh execution matches the frozen result rows and total.")
    (researcher-position :reproducer-reordered :reproduced :supported
                         "Reordered request rows produce the same canonical result root.")
-   (researcher-position :mutated-table-challenge :unable-to-reproduce :challenged
-                        "The deliberately swapped result table does not match the recomputed allocation.")])
+   (researcher-position :mutated-table-falsification-attempt :reproduced :supported
+                        "A deliberately swapped result table was tried as a counterexample and does not match the recomputed allocation, so the attempt to falsify the original result failed.")])
 
 ;; The checks that must hold for the examination to pass.
 (def checks
   {:frozen-result-matches? result-matches?
+   :request-identity-recomputed-matches-fixture? request-identity-recomputed?
+   :no-successful-challenge-recorded?
+   (not-any? #(= :challenged (:status (position/find-target % :conclusion
+                                                            :claim/portable-pro-rata-rounding)))
+             positions)
    :input-row-order-does-not-change-result-root row-order-invariant?
    :mutated-result-table-is-not-reproducible? (not challenge-reproduced?)
    :illustrative-position-records-valid?
@@ -145,12 +159,12 @@
   :row-keys [:source :package-revision :profile :request-root :expected-allocation-root :observed-root]})
 
 (clerk/table
- {:head [:row :expected :recomputed :reordered-recomputation :mutated-challenge]
+ {:head [:row :expected :recomputed :reordered-recomputation :mutated-candidate-counterexample]
   :rows (mapv (fn [[[row-id expected-amount] [_ observed-amount] [_ reordered-amount]
                    [_ challenged-amount]]]
                 [row-id expected-amount observed-amount reordered-amount challenged-amount])
               (map vector expected-rows observed-rows reordered-rows challenged-rows))
-  :row-keys [:row :expected :recomputed :reordered-recomputation :mutated-challenge]})
+  :row-keys [:row :expected :recomputed :reordered-recomputation :mutated-candidate-counterexample]})
 
 (clerk/table
  {:head [:illustrative-researcher :reproduction :position-on-claim :finding]
@@ -172,4 +186,4 @@
   [:h2 "What this examination establishes"]
   [:p "The source vector is the pinned portable allocation package's canonical fixture. The notebook executes the PRF host's portable Clojure contract implementation and compares every executable row, total, residual and result root. The separate Rust conformance test at the pinned allocation-package revision checks the same frozen allocation root. Reproduce it from a checkout of that exact package revision with: cargo test --manifest-path rust/Cargo.toml result_roots_match_frozen_allocation_vectors -- --nocapture."]
   [:h2 "Scope and independence"]
-  [:p "The two supporting positions are reproducible executions through the same authoritative Clojure implementation, not independent researcher attestations. The challenge is an explicit mutation test, not a live disagreement. Cross-language conformance is separately evidenced by the pinned Rust test. No real-world independence, governance approval, universal fairness, token movement or deployed settlement is claimed."]])
+  [:p "The two supporting positions are reproducible executions through the same authoritative Clojure implementation, not independent researcher attestations. The swapped table is a candidate counterexample in an explicit mutation test, not a live disagreement; its rejection is a failed falsification attempt that supports the original result. A successful challenge would need an incorrect committed result that the authoritative recomputation reproduces, or a challenge to the claim's scope; neither is present here. Cross-language conformance is separately evidenced by the pinned Rust test. No real-world independence, governance approval, universal fairness, token movement or deployed settlement is claimed."]])

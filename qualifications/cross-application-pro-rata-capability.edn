@@ -1,5 +1,5 @@
 {:source/registry-sha256
- "c3992dd63bd5a75032b1f8c1643ab08dbd3f3bf878649e2157b0cf6d2c76f6d2",
+ "260caab0f35fe1930eb97a9d5d005fb45384e8aebd9cf09d40006b17d7865052",
  :evaluation/output
  {:html-files ["index.html"],
   :edn-output-files ["index.edn"],
@@ -7,10 +7,10 @@
   :markers-found? true,
   :canonical/example-root nil,
   :sha256
-  {"index.html"
-   "312404be8300bc81687ce56f886897078490427542529b63734392b30b1719df",
-   "index.edn"
-   "a3983fe24e7d762d1187dccb3badf3657d31372fdae9ff9f80001427b0a176eb"}},
+  {"index.edn"
+   "39ee38dbfcf6e6cc255cb97b1e37809c33e30ab14f7561b6ef889571e02d3a5b",
+   "index.html"
+   "312404be8300bc81687ce56f886897078490427542529b63734392b30b1719df"}},
  :resource/root
  "managed:prf-host/1b78c9a1d18be920539a40eb10130a3428a66376",
  :source/runner-sha256
@@ -40,6 +40,7 @@
   "gitlibs:prf/canonical/5e2b520feca812b049ba397b7b3681963c66a48c/clj/src"
   "repo:"
   "repo:src"
+  "repo:resources"
   "gitlibs:prf/pro-rata-allocation/cf38de1ea4ef03654ee3de8bead56c32ef078b10/clj/src"
   "managed:prf-host-runtime/v2/1b78c9a1d18be920539a40eb10130a3428a66376/framework/src"
   "managed:prf-host-runtime/v2/1b78c9a1d18be920539a40eb10130a3428a66376/yield_runtime_src"
@@ -142,7 +143,7 @@
   "maven:org/nibor/autolink/autolink/0.11.0/autolink-0.11.0.jar"
   "maven:org/clojure/core.cache/1.1.234/core.cache-1.1.234.jar"
   "maven:org/clojure/data.priority-map/1.2.0/data.priority-map-1.2.0.jar"],
- :source/revision "14b1103173a67299fbcf09fe2209e408d0167351",
+ :source/revision "b00bb494d9f78682df433b7e270d8696805b7e65",
  :resource/root-source-revision
  "1b78c9a1d18be920539a40eb10130a3428a66376",
  :namespace-check nil,
@@ -150,10 +151,10 @@
  :prf-host/revision "1b78c9a1d18be920539a40eb10130a3428a66376",
  :notebook/id :cross-application-pro-rata-capability,
  :source/notebook-sha256
- "1ffef42a26bdb59e29e5104eff31f9f5303fcdfd4e0eb164bf83a2142b192dfc",
+ "52a694ef79cd94f0bdd79fd4210fd25c28ca673535228d13bf9ebdce1c74c7d2",
  :notebook/path "notebooks/cross_application_pro_rata_capability.clj",
  :dependency/source-pins
  {:prf-host "1b78c9a1d18be920539a40eb10130a3428a66376"},
  :source/runtime-lock-sha256
- "4950a2068df98843c7b74c25d086409f00f1c44f5d7d05922a666dc8eea70da6",
+ "268e3f488893d5ac068235e86c731256de5e71f3632619ddc8f23ac96264b201",
  :evaluation/status :passed}

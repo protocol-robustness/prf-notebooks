@@ -24,7 +24,7 @@
 
 ;; Load the reference case: the claims, the available cash and the restricted cash.
 (def case-input withdrawal/reference-case)
-;; Run the model for every order in which the six claims could be paid.
+;; Run the model for every order in which the claims could be paid.
 (def order-comparisons (withdrawal/all-orders case-input))
 ;; The claim order declared in the reference case.
 (def baseline-order (mapv :owner (:claims case-input)))
@@ -87,9 +87,25 @@
           (> (count (distinct (map #(paid (:baseline %) owner) order-comparisons))) 1))
         (map :owner (:claims case-input))))
 
+;; Every ordering of the participants, generated here independently of the model.
+(def expected-orders
+  (letfn [(permutations [xs]
+            (if (empty? xs)
+              [[]]
+              (for [x xs, suffix (permutations (remove #{x} xs))]
+                (into [x] suffix))))]
+    (set (permutations (mapv :owner (:claims case-input))))))
+;; The orders the model actually evaluated, in the order it returned them.
+(def observed-orders (mapv :order order-comparisons))
+
 ;; The checks this notebook must pass: all six orders evaluated, cash conserved, restricted cash unchanged, and the adversarial case is a real worst case.
 (def simulation-checks
-  {:all-claim-orders-evaluated (= 6 (count order-comparisons))
+  {:all-claim-orders-evaluated
+   ;; Counting results is not enough: a duplicated ordering could hide a
+   ;; missing one. Require no duplicates and exact agreement with the full set
+   ;; of permutations.
+   (and (= (count observed-orders) (count (set observed-orders)))
+        (= (set observed-orders) expected-orders))
    :baseline-and-alternative-payments-conserve-available
    (every? (fn [{:keys [baseline protected accounting]}]
              (and (= (:available case-input) (:liability baseline))

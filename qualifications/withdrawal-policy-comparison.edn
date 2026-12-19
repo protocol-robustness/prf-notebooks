@@ -8,7 +8,7 @@
   :canonical/example-root nil,
   :sha256
   {"index.edn"
-   "327a567acea9ce93c8868049ed54242ab2d50ca0d9dcdca3540f1637a56b013d",
+   "abf7c83f13c86b773b2d82acbebe670fc0074e0e7dfbea77c50f048e539d19e2",
    "index.html"
    "e240d6a27c3dfaf87c7473cf61b2e76d04c3745e907d800fe3852e7b622087a3"}},
  :resource/root
@@ -143,7 +143,7 @@
   "maven:org/nibor/autolink/autolink/0.11.0/autolink-0.11.0.jar"
   "maven:org/clojure/core.cache/1.1.234/core.cache-1.1.234.jar"
   "maven:org/clojure/data.priority-map/1.2.0/data.priority-map-1.2.0.jar"],
- :source/revision "7753531b4d67daf1d9902725d5bbbf4ebf4938f9",
+ :source/revision "b00bb494d9f78682df433b7e270d8696805b7e65",
  :resource/root-source-revision
  "1b78c9a1d18be920539a40eb10130a3428a66376",
  :namespace-check nil,
@@ -151,7 +151,7 @@
  :prf-host/revision "1b78c9a1d18be920539a40eb10130a3428a66376",
  :notebook/id :withdrawal-policy-comparison,
  :source/notebook-sha256
- "10fa8a2637fc7f91a3895d1dd57e2409d20d97d865b4df9c63a21cfdb3ea282f",
+ "3c5b653b55d20a5df9a10039eb2671a4e01de4254364a25ca637c1be237ac20c",
  :notebook/path "notebooks/withdrawal_policy_comparison.clj",
  :dependency/source-pins
  {:prf-host "1b78c9a1d18be920539a40eb10130a3428a66376"},

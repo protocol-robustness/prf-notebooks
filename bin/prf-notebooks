@@ -2,4 +2,12 @@
 set -eu
 repo_root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 cd "$repo_root"
+case "${1:-}" in
+  status|verify-qualifications)
+    # Read-only freshness check; never executes a notebook.
+    command=status
+    [ "$1" = verify-qualifications ] && command=verify
+    PRF_NOTEBOOKS_REPO="$repo_root" exec bb -cp src -m prf.notebooks.qualification "$command"
+    ;;
+esac
 PRF_NOTEBOOKS_REPO="$repo_root" exec bb -cp src -m prf.notebooks.runner "$@"

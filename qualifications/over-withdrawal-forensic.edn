@@ -1,5 +1,5 @@
 {:source/registry-sha256
- "010a461ea9f134b88a40ecdf05e318720f24c5f7263c490370acdd89bfe737b3",
+ "260caab0f35fe1930eb97a9d5d005fb45384e8aebd9cf09d40006b17d7865052",
  :evaluation/output
  {:html-files ["index.html"],
   :edn-output-files ["index.edn"],
@@ -8,7 +8,7 @@
   :canonical/example-root nil,
   :sha256
   {"index.edn"
-   "3c0c4ef36e3968b30830702d80d5a7c38927942155aae9b05e9fc10985a7122f",
+   "06f64be6dcd5acb1eebe0201bdee92e6abdcc9b86da85b1615e21e21e99c760c",
    "index.html"
    "4a32e21fc9d6017002908c8069d21f8134bf7a17f845638db07b61c1207c539b"}},
  :resource/root "repo:",
@@ -67,7 +67,7 @@
   "maven:org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar"
   "maven:com/taoensso/truss/1.11.0/truss-1.11.0.jar"
   "maven:org/nibor/autolink/autolink/0.11.0/autolink-0.11.0.jar"],
- :source/revision "2cf3f58f6695fe26db1b2a254a99b200390393ef",
+ :source/revision "b00bb494d9f78682df433b7e270d8696805b7e65",
  :resource/root-source-revision nil,
  :namespace-check {:prf.canonical :unique-on-classpath},
  :notebook/class :package-dependent,
@@ -80,5 +80,5 @@
  {:canonical "5e2b520feca812b049ba397b7b3681963c66a48c",
   :allocation "cf38de1ea4ef03654ee3de8bead56c32ef078b10"},
  :source/runtime-lock-sha256
- "080176f3abea88843fa1deea2c0f51ba83bb1036587c52ae12659cfce771a5c9",
+ "268e3f488893d5ac068235e86c731256de5e71f3632619ddc8f23ac96264b201",
  :evaluation/status :passed}

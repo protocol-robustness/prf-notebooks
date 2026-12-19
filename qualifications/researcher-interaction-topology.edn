@@ -1,5 +1,5 @@
 {:source/registry-sha256
- "ea44cdd263feea91deb65fc8998b3130f8c73eaf73a53ea062c69a9454ad73cd",
+ "260caab0f35fe1930eb97a9d5d005fb45384e8aebd9cf09d40006b17d7865052",
  :evaluation/output
  {:html-files ["index.html"],
   :edn-output-files ["index.edn"],
@@ -8,13 +8,13 @@
   :canonical/example-root nil,
   :sha256
   {"index.edn"
-   "74ff869e7821c9a355a6d6218ee55f4a6e03a70846c0ecd8c936eab88c44b00d",
+   "d59d21d22b430bbe51e3111114613a26b5faae19d9610a8eb6af9b011c5dbc70",
    "index.html"
    "9b2b12aa6ac04ef05cd6127327e05b20f10b0f3bc9a55af28ab4d5ff965aa44c"}},
  :resource/root
  "managed:prf-host/1b78c9a1d18be920539a40eb10130a3428a66376",
  :source/runner-sha256
- "36f20624b5070029b07c50adcf9c43210762adbeefc42875381587b55d6a993c",
+ "1d761f875bc63b52b2ab419a750a2bb560e946faa08a8c2bdafe66867acd20d9",
  :fixture/identities
  {"data/notebooks.edn" "ab12244a1267bb508d9526c09156f2ec86f59dcb",
   "data/fixtures/traces" "22c4a3b96a1ce49ebeda179dd89d86c37b8508d3",
@@ -40,6 +40,7 @@
   "gitlibs:prf/canonical/5e2b520feca812b049ba397b7b3681963c66a48c/clj/src"
   "repo:"
   "repo:src"
+  "repo:resources"
   "gitlibs:prf/pro-rata-allocation/cf38de1ea4ef03654ee3de8bead56c32ef078b10/clj/src"
   "managed:prf-host-runtime/v2/1b78c9a1d18be920539a40eb10130a3428a66376/framework/src"
   "managed:prf-host-runtime/v2/1b78c9a1d18be920539a40eb10130a3428a66376/yield_runtime_src"
@@ -142,7 +143,7 @@
   "maven:org/nibor/autolink/autolink/0.11.0/autolink-0.11.0.jar"
   "maven:org/clojure/core.cache/1.1.234/core.cache-1.1.234.jar"
   "maven:org/clojure/data.priority-map/1.2.0/data.priority-map-1.2.0.jar"],
- :source/revision "14b1103173a67299fbcf09fe2209e408d0167351",
+ :source/revision "b00bb494d9f78682df433b7e270d8696805b7e65",
  :resource/root-source-revision
  "1b78c9a1d18be920539a40eb10130a3428a66376",
  :namespace-check nil,
@@ -150,10 +151,10 @@
  :prf-host/revision "1b78c9a1d18be920539a40eb10130a3428a66376",
  :notebook/id :researcher-interaction-topology,
  :source/notebook-sha256
- "b9accd72536cb9e7b2218c31ce0bb16e0f601e6575995f7ac278b765ee8c682f",
+ "6cea33b2bcefc01f4254dba14122194cef22c3f1408c751fa944f9e6ff162a20",
  :notebook/path "notebooks/researcher_interaction_topology.clj",
  :dependency/source-pins
  {:prf-host "1b78c9a1d18be920539a40eb10130a3428a66376"},
  :source/runtime-lock-sha256
- "6327ebd8c965c7ee5239b6af51b12cbf617b8e14a8721429a51106089d2c4f40",
+ "268e3f488893d5ac068235e86c731256de5e71f3632619ddc8f23ac96264b201",
  :evaluation/status :passed}

@@ -1,6 +1,8 @@
 (ns notebooks.serve
   (:require [nextjournal.clerk :as clerk]
+            [clojure.edn :as edn]
             [clojure.java.io :as io]
+            [clojure.string :as str]
             [resolver-sim.config.hardening :as hardening]
             [resolver-sim.logging :as log])
   (:import [java.nio.file Files LinkOption Path Paths]
@@ -30,53 +32,86 @@
                   "prf-notebooks-route-cleanup"))
         true))))
 
-(defn- show-notebook! [^Path root filename]
+(defn- read-edn-file [^Path root relative]
+  ;; The extracted notebook root is <repo>/notebooks; data files sit beside it.
+  (let [file (.toFile (.resolve (.getParent root) relative))]
+    (when (.exists file)
+      (edn/read-string (slurp file)))))
+
+(def ^:private first-route-ids
+  "Mirrors the ordered newcomer route on the hub (notebooks/index.clj)."
+  [:read-only-reachability
+   :pro-rata-programme-progression
+   :withdrawal-policy-comparison
+   :independently-examine-allocation])
+
+(defn- preload-plan
+  "Registry-driven list of notebooks to evaluate at startup.
+
+  Featured experiences and the newcomer route must initialise; other
+  notebooks are best-effort. External-application notebooks are never
+  evaluated here: they need their own execution profile."
+  [^Path root]
+  (let [registry (read-edn-file root "data/notebooks.edn")
+        runtime (read-edn-file root "data/notebook-runtime.edn")
+        classes (:notebooks runtime)
+        entries (:notebooks registry)
+        by-id (into {} (map (juxt :id identity)) entries)
+        required (distinct
+                  (concat first-route-ids
+                          (map :id (filter #(get-in % [:presentation :featured?]) entries))))
+        eligible? (fn [id]
+                    (let [entry (get by-id id)]
+                      (and entry
+                           (not= :external-application (get classes id))
+                           (not (contains? #{:failed :requires-review :stale :archived}
+                                           (:status entry))))))]
+    {:required (filterv eligible? required)
+     :skipped-external (filterv #(= :external-application (get classes %)) required)
+     :paths (into {} (map (juxt :id #(subs (:path %) (count "notebooks/")))) entries)}))
+
+(defn- show-notebook!
+  "Evaluate one notebook. Returns :ok, :missing or the failure message."
+  [^Path root filename]
   (let [path (.resolve root filename)
         route-path (str (.resolve (Paths/get "notebooks" (make-array String 0)) filename))]
     (if (.exists (.toFile path))
       (try
         (clerk/show! route-path)
+        :ok
         (catch Exception error
-          ;; One legacy notebook may depend on a host feature absent from the
-          ;; pinned PRF revision. Keep the server available for other pages.
           (log/warn! "notebook/server-evaluation-failed"
-                     {:path route-path :error (.getMessage error)})))
-      (log/warn! "notebook/server-skipping-missing" {:path (str path)}))))
+                     {:path route-path :error (.getMessage error)})
+          (or (.getMessage error) (str (class error)))))
+      (do (log/warn! "notebook/server-skipping-missing" {:path (str path)})
+          :missing))))
 
-(defn -main []
-  (let [port (hardening/value :notebook-port {:fallback 7777})
+(defn -main [& args]
+  (let [smoke? (some #{"--smoke"} args)
+        port (hardening/value :notebook-port {:fallback 7777})
         nrepl-port (hardening/value :notebook-api-port {:fallback 7778})
         root (notebook-root)]
     (install-notebook-route! root)
     (log/info! "notebook/server-starting" {:port port})
-    (println (str "Starting Clerk notebook server on http://localhost:" port "/notebooks/xtdr_overview.clj"))
+    (println (str "Starting Clerk notebook server on http://localhost:" port "/notebooks/index.clj"))
     (clerk/serve! {:watch-paths ["src" "data" "protocols_src" "notebooks"]
                    :browse false
                    :port port
                    :render-nrepl {:port nrepl-port}})
-    ;; Pre-evaluate all notebooks so they are reachable by URL without a file-change trigger.
-    ;; show! evaluates the file and registers it; the last call sets the default landing page.
-    (show-notebook! root "xtdb_overview.clj")
-    (show-notebook! root "invariant_failures.clj")
-    (show-notebook! root "telemetry.clj")
-    (show-notebook! root "workbench_v2.clj")
-    (show-notebook! root "yield_scenarios_workbench.clj")
-    (show-notebook! root "canonical_framing.clj")
-    (show-notebook! root "equilibrium_artifact.clj")
-    (show-notebook! root "dispute_resolution.clj")
-    (show-notebook! root "withdrawal_observatory.clj")
-    (show-notebook! root "game_theory_artifact.clj")
-    (show-notebook! root "appeal_analysis.clj")
-    (show-notebook! root "hardening_artifact.clj")
-    (show-notebook! root "protocol_provenance.clj")
-    (show-notebook! root "security_validation.clj")
-    (show-notebook! root "benchmark_protocol_robustness.clj")
-    (show-notebook! root "demo_not_admitted.clj")
-    (show-notebook! root "demo_reorder_chain.clj")
-    (show-notebook! root "demo_short_circuit.clj")
-    (show-notebook! root "network_checkpoint_head_observation.clj")
-    (show-notebook! root "reachability_and_ratification.clj")
-
-    ;; Index is shown last — it becomes the default landing page.
-    (show-notebook! root "index.clj")))
-
+    ;; Pre-evaluate the featured experiences so they are reachable by URL
+    ;; without a file-change trigger, and report any that fail to initialise.
+    (let [{:keys [required skipped-external paths]} (preload-plan root)
+          results (into {} (map (fn [id] [id (show-notebook! root (get paths id))])) required)
+          failures (into {} (remove (comp #{:ok} val)) results)]
+      (when (seq skipped-external)
+        (println "Not evaluated here (external-application profile):"
+                 (str/join ", " (map name skipped-external))))
+      (if (seq failures)
+        (do (println "FEATURED NOTEBOOKS FAILED TO INITIALISE:")
+            (doseq [[id msg] failures]
+              (println (str "  " (name id) ": " msg))))
+        (println (str "All " (count results) " featured notebooks initialised.")))
+      ;; Index is shown last: it becomes the default landing page.
+      (show-notebook! root "index.clj")
+      (when smoke?
+        (System/exit (if (seq failures) 1 0))))))

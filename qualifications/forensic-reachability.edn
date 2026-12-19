@@ -1,5 +1,5 @@
 {:source/registry-sha256
- "2a88274d045530fbe309875f35614261e4040bbd4e5b76154fc422e644e5aa01",
+ "260caab0f35fe1930eb97a9d5d005fb45384e8aebd9cf09d40006b17d7865052",
  :evaluation/output
  {:html-files ["index.html"],
   :edn-output-files ["index.edn"],
@@ -8,7 +8,7 @@
   :canonical/example-root nil,
   :sha256
   {"index.edn"
-   "334bb991e88af508b1919a81d8ce7b973f4de307b0b032179c72f814be73b14d",
+   "205575f04f3c784aa2cde3d142d85eef5c1eb77b91698ac837d082c30ef149ee",
    "index.html"
    "585e8d7c66e8f02dcbdf74bebb9feba68d5639e8f639d2ca7439b4a842f4f946"}},
  :resource/root
@@ -143,7 +143,7 @@
   "maven:org/nibor/autolink/autolink/0.11.0/autolink-0.11.0.jar"
   "maven:org/clojure/core.cache/1.1.234/core.cache-1.1.234.jar"
   "maven:org/clojure/data.priority-map/1.2.0/data.priority-map-1.2.0.jar"],
- :source/revision "edccc4d862296ee78bc86d5c429d8d69ee1b08fa",
+ :source/revision "b00bb494d9f78682df433b7e270d8696805b7e65",
  :resource/root-source-revision
  "1b78c9a1d18be920539a40eb10130a3428a66376",
  :namespace-check nil,
@@ -156,5 +156,5 @@
  :dependency/source-pins
  {:prf-host "1b78c9a1d18be920539a40eb10130a3428a66376"},
  :source/runtime-lock-sha256
- "23f6344efa42243943c62d3f99db673d2c97487bd434a37e18f9f0b47ea1d1b9",
+ "268e3f488893d5ac068235e86c731256de5e71f3632619ddc8f23ac96264b201",
  :evaluation/status :passed}

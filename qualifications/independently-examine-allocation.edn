@@ -8,7 +8,7 @@
   :canonical/example-root nil,
   :sha256
   {"index.edn"
-   "2912089c8a84f366d6dfe189aa78bd6096f95276d5d4cd0bf47b9529455ed0d0",
+   "201d07be8789b7c39b3a821d9255da69f4072566d55d13c837ef1f5c83e24187",
    "index.html"
    "6bdcb930dcd43c82ff479f61039b7d3144f37aad7349cb31fb1ae18e62ac1585"}},
  :resource/root
@@ -143,7 +143,7 @@
   "maven:org/nibor/autolink/autolink/0.11.0/autolink-0.11.0.jar"
   "maven:org/clojure/core.cache/1.1.234/core.cache-1.1.234.jar"
   "maven:org/clojure/data.priority-map/1.2.0/data.priority-map-1.2.0.jar"],
- :source/revision "7753531b4d67daf1d9902725d5bbbf4ebf4938f9",
+ :source/revision "b00bb494d9f78682df433b7e270d8696805b7e65",
  :resource/root-source-revision
  "1b78c9a1d18be920539a40eb10130a3428a66376",
  :namespace-check nil,
@@ -151,7 +151,7 @@
  :prf-host/revision "1b78c9a1d18be920539a40eb10130a3428a66376",
  :notebook/id :independently-examine-allocation,
  :source/notebook-sha256
- "0a466a9abd781fb30e9d073193cc5c80fe046aead8817eea433e171cb61c60b0",
+ "eea4a1551d4598dbcbc7863a75eb53f4dc7e2e449dd266ecc017b46828f00f2a",
  :notebook/path "notebooks/independently_examine_allocation.clj",
  :dependency/source-pins
  {:prf-host "1b78c9a1d18be920539a40eb10130a3428a66376"},

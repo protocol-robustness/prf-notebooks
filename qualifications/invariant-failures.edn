@@ -1,5 +1,5 @@
 {:source/registry-sha256
- "ea44cdd263feea91deb65fc8998b3130f8c73eaf73a53ea062c69a9454ad73cd",
+ "260caab0f35fe1930eb97a9d5d005fb45384e8aebd9cf09d40006b17d7865052",
  :evaluation/output
  {:html-files ["index.html"],
   :edn-output-files ["index.edn"],
@@ -8,13 +8,13 @@
   :canonical/example-root nil,
   :sha256
   {"index.edn"
-   "37a232e5a04d8d705f98e981c1b530eeedde0c1346a9024d5a0f362afc235628",
+   "103853d6355fa009cdf7f4f1349c41ad0813fccf3488f17d44f439a721ee8ef8",
    "index.html"
    "b3b0c1e99a213ce31c644aa377189de3b2bd643344320bbfcbd66d0718458b0f"}},
  :resource/root
  "managed:prf-host/1b78c9a1d18be920539a40eb10130a3428a66376",
  :source/runner-sha256
- "36f20624b5070029b07c50adcf9c43210762adbeefc42875381587b55d6a993c",
+ "1d761f875bc63b52b2ab419a750a2bb560e946faa08a8c2bdafe66867acd20d9",
  :fixture/identities
  {"data/notebooks.edn" "ab12244a1267bb508d9526c09156f2ec86f59dcb",
   "data/fixtures/traces" "22c4a3b96a1ce49ebeda179dd89d86c37b8508d3",
@@ -40,6 +40,7 @@
   "gitlibs:prf/canonical/5e2b520feca812b049ba397b7b3681963c66a48c/clj/src"
   "repo:"
   "repo:src"
+  "repo:resources"
   "gitlibs:prf/pro-rata-allocation/cf38de1ea4ef03654ee3de8bead56c32ef078b10/clj/src"
   "managed:prf-host-runtime/v2/1b78c9a1d18be920539a40eb10130a3428a66376/framework/src"
   "managed:prf-host-runtime/v2/1b78c9a1d18be920539a40eb10130a3428a66376/yield_runtime_src"
@@ -142,7 +143,7 @@
   "maven:org/nibor/autolink/autolink/0.11.0/autolink-0.11.0.jar"
   "maven:org/clojure/core.cache/1.1.234/core.cache-1.1.234.jar"
   "maven:org/clojure/data.priority-map/1.2.0/data.priority-map-1.2.0.jar"],
- :source/revision "14b1103173a67299fbcf09fe2209e408d0167351",
+ :source/revision "b00bb494d9f78682df433b7e270d8696805b7e65",
  :resource/root-source-revision
  "1b78c9a1d18be920539a40eb10130a3428a66376",
  :namespace-check nil,
@@ -150,10 +151,10 @@
  :prf-host/revision "1b78c9a1d18be920539a40eb10130a3428a66376",
  :notebook/id :invariant-failures,
  :source/notebook-sha256
- "7c1f65674ac45274632b325cb118d7ba3fe6a713e805d60f3df7dd82cd6d053f",
+ "424117c9ade707bb419d51b9a499b1553f6d4566edf84604066300d41400314a",
  :notebook/path "notebooks/invariant_failures.clj",
  :dependency/source-pins
  {:prf-host "1b78c9a1d18be920539a40eb10130a3428a66376"},
  :source/runtime-lock-sha256
- "6327ebd8c965c7ee5239b6af51b12cbf617b8e14a8721429a51106089d2c4f40",
+ "268e3f488893d5ac068235e86c731256de5e71f3632619ddc8f23ac96264b201",
  :evaluation/status :passed}
