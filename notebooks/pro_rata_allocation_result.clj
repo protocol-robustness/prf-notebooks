@@ -420,43 +420,29 @@
         {:keys [exit out err]} (apply shell/sh (concat ["jj" "-R" notebook-root] args))]
     (if (zero? exit) (str/trim out) (str "unavailable: " (str/trim err)))))
 
-(defn- source-file [root relative-path]
-  (when-not root
-    (throw (ex-info "Forensic source root is unavailable"
-                    {:relative-path relative-path})))
-  (let [relative-path (str/replace-first relative-path #"^framework/" "")
-        candidates [relative-path (str "framework/" relative-path)]
-        file (some (fn [path]
-                     (let [candidate (io/file root path)]
-                       (when (.isFile candidate) candidate)))
-                   candidates)]
-    (when-not file
-      (throw (ex-info "Forensic source file is unavailable"
-                      {:root root :relative-path relative-path})))
-    (str file)))
-
-(def notebook-root (System/getProperty "prf.notebooks.root"))
-(def host-root (System/getProperty "user.dir"))
-(def sew-model-root (System/getProperty "prf.sew.model.root"))
-(def sew-slashing-root (System/getProperty "prf.sew.pro-rata-slashing.root"))
-
+;; Record label -> classpath-relative path. The labels are the recorded keys and
+;; are unchanged; only the lookup path differs, so the same files are hashed
+;; under both the standalone framework layout and the Sew lane.
 (def forensic-source-files
   {"notebook/notebooks/pro_rata_allocation_result.clj"
-   (source-file notebook-root "notebooks/pro_rata_allocation_result.clj")
+   "notebooks/pro_rata_allocation_result.clj"
    "sew-model/src/resolver_sim/protocols/sew/economics.clj"
-   (source-file sew-model-root "src/resolver_sim/protocols/sew/economics.clj")
+   "resolver_sim/protocols/sew/economics.clj"
    "sew-model/src/resolver_sim/protocols/sew/types.clj"
-   (source-file sew-model-root "src/resolver_sim/protocols/sew/types.clj")
+   "resolver_sim/protocols/sew/types.clj"
    "sew-pro-rata-slashing/src/resolver_sim/protocols/sew/evidence/slashing.clj"
-   (source-file sew-slashing-root "src/resolver_sim/protocols/sew/evidence/slashing.clj")
+   "resolver_sim/protocols/sew/evidence/slashing.clj"
    "prf-host/src/resolver_sim/pro_rata/evaluation.clj"
-   (source-file host-root "src/resolver_sim/pro_rata/evaluation.clj")
+   "resolver_sim/pro_rata/evaluation.clj"
    "prf-host/src/resolver_sim/pro_rata/evidence.clj"
-   (source-file host-root "src/resolver_sim/pro_rata/evidence.clj")
+   "resolver_sim/pro_rata/evidence.clj"
    "prf-host/src/resolver_sim/hash/canonical.clj"
-   (source-file host-root "src/resolver_sim/hash/canonical.clj")
+   "resolver_sim/hash/canonical.clj"
    "prf-host/deps.edn"
-   (source-file host-root "deps.edn")})
+   ;; The host project's own deps.edn is not a classpath resource: a classpath
+   ;; lookup would find another project's deps.edn first. Resolve it from the
+   ;; process working directory, as the host root did before.
+   (str (io/file (System/getProperty "user.dir") "deps.edn"))})
 
 (def forensic-record
   {:forensic-schema "forensic-record.v2"
