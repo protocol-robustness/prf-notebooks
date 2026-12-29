@@ -366,8 +366,8 @@
 (def forensic-source-files
   ["notebooks/yield_shortfall_partial_withdrawal_fills.clj"
    "notebooks/util/yield_demo.clj"
-   "src/resolver_sim/yield/partial_fill.clj"
-   "src/resolver_sim/yield/position.clj"
+   "resolver_sim/yield/partial_fill.clj"
+   "resolver_sim/yield/position.clj"
    "deps.edn"])
 
 (def forensic-record

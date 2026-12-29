@@ -419,9 +419,9 @@
    "resolver_sim/protocols/sew/economics.clj"
    "resolver_sim/protocols/sew/types.clj"
    "resolver_sim/protocols/sew/evidence/slashing.clj"
-   "src/resolver_sim/pro_rata/evaluation.clj"
-   "src/resolver_sim/pro_rata/evidence.clj"
-   "src/resolver_sim/hash/canonical.clj"
+   "resolver_sim/pro_rata/evaluation.clj"
+   "resolver_sim/pro_rata/evidence.clj"
+   "resolver_sim/hash/canonical.clj"
    "deps.edn"])
 
 (def forensic-record

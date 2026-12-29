@@ -598,13 +598,13 @@
   ["notebooks/ef_demo_pro_rata_allocation.clj"
    "resolver_sim/protocols/sew/economics.clj"
    "resolver_sim/protocols/sew/types.clj"
-   "src/resolver_sim/pro_rata/evaluation.clj"
-   "src/resolver_sim/pro_rata/evidence.clj"
-   "src/resolver_sim/hash/canonical.clj"
-   "src/resolver_sim/evidence/attestation.clj"
-   "src/resolver_sim/evidence/attestation_dag.clj"
-   "src/resolver_sim/evidence/attestation_registry.clj"
-   "src/resolver_sim/evidence/attestation_resolver.clj"
+   "resolver_sim/pro_rata/evaluation.clj"
+   "resolver_sim/pro_rata/evidence.clj"
+   "resolver_sim/hash/canonical.clj"
+   "resolver_sim/evidence/attestation.clj"
+   "resolver_sim/evidence/attestation_dag.clj"
+   "resolver_sim/evidence/attestation_registry.clj"
+   "resolver_sim/evidence/attestation_resolver.clj"
    "deps.edn"])
 
 (def forensic-record
